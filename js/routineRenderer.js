@@ -254,7 +254,8 @@ const RoutineRenderer = (() => {
   // ─── Trouver le meilleur produit pour une étape ───────────────
   // excludeIds : Set de product.id déjà utilisés dans la même section (évite les doublons)
   function findBestProductForStep(stepType, excludeIds = null, stepMeta = null) {
-    const catalog  = AppState.products.catalog || [];
+    // « routineEligible: false » : produit de référence (scan, dupes), jamais proposé comme produit de routine
+    const catalog  = (AppState.products.catalog || []).filter(p => p.routineEligible !== false);
     if (!catalog.length) return null;
     const reqActives = _stepRequiredActives(stepMeta);   // actifs promis par le libellé
 
@@ -1427,7 +1428,7 @@ const RoutineRenderer = (() => {
         .map(p => ({ product: _spfAsProduct(p), reason: _altReason(p, chosen, step) }));
     }
     const cats    = STEP_TO_CATEGORIES[step.step] || [step.step];
-    const catalog = AppState.products.catalog || [];
+    const catalog = (AppState.products.catalog || []).filter(p => p.routineEligible !== false);
     const skinType = AppState.face.skinAnalysis?.skinType?.type
                   || AppState.questionnaire.answers?.skinType || null;
     let pool = [];

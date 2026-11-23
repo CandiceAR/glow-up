@@ -968,6 +968,15 @@ const DupeFinder = (() => {
     startSearch();
   }
 
+  // Depuis l'écran « Scanner un produit » : le produit est déjà identifié et confirmé par l'utilisatrice → on lance la recherche directement
+  function startFromScan(p) {
+    if (!p || !((p.brand || '').trim() || (p.name || '').trim())) return;
+    if (typeof showScreen === 'function') showScreen('dupe-finder');
+    S.identified = { recognized: true, brand: p.brand || '', name: p.name || '', range: '', category: p.category || 'other', productType: 'skincare',
+                     shade: '', keyActives: [], texture: '', finish: '', coverage: '', estPrice: 0, confidence: 'manual' };
+    startSearch();
+  }
+
   // ─── Recherche de dupe ────────────────────────────────────────
   function _shortlist(id) {
     const cat = _normCat(id.category);
@@ -1295,7 +1304,7 @@ const DupeFinder = (() => {
   return {
     initScreen, render, goHome, goManual, goBarcode,
     pickCamera, pickGallery, onPhoto, submitManual, startSearch, retry,
-    confirmCompo, skipCompo, skipPrice, goPhoto, onIngredientsPhoto, recompute, editPrice
+    confirmCompo, skipCompo, skipPrice, goPhoto, onIngredientsPhoto, recompute, editPrice, startFromScan
   };
 })();
 

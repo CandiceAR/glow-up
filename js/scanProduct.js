@@ -26,6 +26,78 @@ const ScanProduct = (() => {
   };
   const _norm = s => (s || '').toString().toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
 
+  // ── Actifs expliqués simplement (clé = id de lib/actifs.js) : à quoi ça sert · pour quelle peau · quand ──
+  const ACT_INFO = {
+    txa:        { what: 'Atténue les taches brunes et unifie le teint.', skin: 'peaux avec taches ou teint irrégulier', when: 'matin et soir' },
+    niacinamide:{ what: 'Resserre l’aspect des pores, régule le sébum et unifie le teint.', skin: 'toutes les peaux, surtout mixtes à grasses ou ternes', when: 'matin et soir' },
+    vitc:       { what: 'Illumine, unifie le teint et protège des agressions (antioxydant).', skin: 'peaux ternes ou avec taches', when: 'plutôt le matin, avant la crème solaire' },
+    retinoid:   { what: 'Lisse les rides et affine le grain de peau.', skin: 'peaux matures ou à imperfections (déconseillé pendant la grossesse)', when: 'le soir, avec une crème solaire le lendemain' },
+    bakuchiol:  { what: 'Alternative végétale au rétinol : lisse les ridules en douceur.', skin: 'peaux sensibles ou matures', when: 'matin ou soir' },
+    kojic:      { what: 'Atténue les taches pigmentaires.', skin: 'peaux avec taches', when: 'le soir' },
+    arbutin:    { what: 'Atténue les taches brunes.', skin: 'peaux avec taches', when: 'matin et soir' },
+    ha:         { what: 'Retient l’eau dans la peau : elle est hydratée et repulpée.', skin: 'toutes les peaux, surtout déshydratées', when: 'matin et soir' },
+    glycolic:   { what: 'Exfolie en surface : peau plus lisse et plus lumineuse.', skin: 'peaux ternes ou au grain irrégulier', when: 'le soir, quelques fois par semaine' },
+    lactic:     { what: 'Exfolie en douceur et hydrate.', skin: 'peaux ternes ou sèches', when: 'le soir, quelques fois par semaine' },
+    mandelic:   { what: 'Exfoliant doux qui aide à unifier le teint.', skin: 'peaux sensibles ou ternes', when: 'le soir, quelques fois par semaine' },
+    salicylic:  { what: 'Nettoie l’intérieur des pores : agit sur boutons et points noirs.', skin: 'peaux grasses ou à imperfections', when: 'le soir, quelques fois par semaine' },
+    pha:        { what: 'Exfoliant très doux et hydratant.', skin: 'peaux sensibles', when: 'le soir' },
+    azelaic:    { what: 'Calme les rougeurs et atténue taches et boutons.', skin: 'peaux sensibles, à rougeurs ou à imperfections', when: 'matin et soir' },
+    ferulic:    { what: 'Antioxydant qui renforce l’effet de la vitamine C.', skin: 'peaux ternes ou exposées à la pollution', when: 'le matin' },
+    vite:       { what: 'Antioxydant qui protège la peau et la nourrit.', skin: 'peaux sèches ou matures', when: 'matin et soir' },
+    glutathione:{ what: 'Antioxydant qui aide à unifier le teint.', skin: 'teint terne', when: 'matin et soir' },
+    peptide:    { what: 'Aident la peau à paraître plus ferme et plus lisse.', skin: 'peaux matures ou qui se relâchent', when: 'matin et soir' },
+    pdrn:       { what: 'Aide la peau à se réparer et l’apaise.', skin: 'peaux fatiguées ou sensibilisées', when: 'le soir' },
+    collagen:   { what: 'Hydrate et donne un effet repulpant en surface.', skin: 'peaux sèches ou qui manquent de fermeté', when: 'matin et soir' },
+    adenosine:  { what: 'Aide à lisser les ridules.', skin: 'peaux matures', when: 'matin et soir' },
+    panthenol:  { what: 'Apaise et aide la peau à se réparer.', skin: 'peaux sensibles, sèches ou irritées', when: 'matin et soir' },
+    allantoin:  { what: 'Apaise et adoucit.', skin: 'peaux sensibles ou irritées', when: 'matin et soir' },
+    bisabolol:  { what: 'Apaisant d’origine végétale.', skin: 'peaux sensibles', when: 'matin et soir' },
+    centella:   { what: 'Apaise les rougeurs et aide la peau à se réparer.', skin: 'peaux sensibles, à rougeurs ou à imperfections', when: 'matin et soir' },
+    ceramide:   { what: 'Renforcent la barrière de la peau : elle perd moins d’eau et se protège mieux.', skin: 'peaux sèches ou sensibles', when: 'matin et soir' },
+    phytosphingosine: { what: 'Renforce la barrière de la peau et la calme.', skin: 'peaux sensibles ou à imperfections', when: 'matin et soir' },
+    cholesterol:{ what: 'Aide la barrière de la peau à retenir l’eau.', skin: 'peaux sèches', when: 'matin et soir' },
+    snail:      { what: 'Hydrate et apaise.', skin: 'peaux déshydratées ou sensibilisées', when: 'matin et soir' },
+    urea:       { what: 'Hydrate en profondeur et adoucit.', skin: 'peaux très sèches', when: 'matin et soir' },
+    caffeine:   { what: 'Aide à dégonfler et à réveiller les traits fatigués.', skin: 'peaux fatiguées, contour des yeux', when: 'matin et soir' },
+    resveratrol:{ what: 'Antioxydant qui protège la peau.', skin: 'peaux ternes ou matures', when: 'matin et soir' },
+    q10:        { what: 'Antioxydant qui aide à protéger et à lisser.', skin: 'peaux matures', when: 'matin et soir' },
+    zincpca:    { what: 'Aide à réguler l’excès de sébum.', skin: 'peaux grasses ou mixtes', when: 'matin et soir' },
+    licorice:   { what: 'Apaise et aide à unifier le teint.', skin: 'peaux sensibles ou avec taches', when: 'matin et soir' },
+    bifida:     { what: 'Aide la peau à se réparer pendant la nuit et à mieux résister aux agressions.', skin: 'peaux fatiguées, ternes ou matures', when: 'matin et soir, surtout le soir' },
+    baobab:     { what: 'Extrait de plante qui nourrit et protège.', skin: 'peaux sèches ou fatiguées', when: 'matin et soir' },
+    squalane:   { what: 'Huile légère qui nourrit sans graisser et adoucit.', skin: 'toutes les peaux, surtout sèches', when: 'matin et soir' }
+  };
+  // Mots (FR/EN, sans accent) qui font reconnaître un actif dans un texte libre (nom du produit, actifs « connus » de la marque)
+  const ACT_KW = {
+    ha: /hyaluron/, niacinamide: /niacinamide|nicotinamide|vitamine b3/, vitc: /vitamine c|ascorb/, retinoid: /retinol|retinal|retinoide|retinyl/, bakuchiol: /bakuchiol/,
+    peptide: /peptid|matrixyl|argireline/, ceramide: /ceramid/, caffeine: /cafeine|caffeine/, panthenol: /panthenol|vitamine b5/, centella: /centella|cica\b|madecass/,
+    salicylic: /salicyl/, glycolic: /glycolique|glycolic/, lactic: /lactique|lactic/, mandelic: /mandeli/, txa: /tranexam/, arbutin: /arbutin/, azelaic: /azela/,
+    vite: /vitamine e|tocopher/, urea: /\buree\b|\burea\b/, squalane: /squalane|squalene/, collagen: /collagen/, snail: /escargot|snail|mucin/, bifida: /bifida/,
+    adenosine: /adenosine/, allantoin: /allantoin/, zincpca: /zinc/, q10: /q10|ubiquinone/, resveratrol: /resveratrol/, kojic: /kojique|kojic/, glutathione: /glutathion/
+  };
+  // Ingrédients annoncés par la marque, sans liste INCI complète (fiche `knownInfo`) : explication courte, jamais plus que ce que la marque dit
+  const EXTRA_INFO = [
+    [/padina/, 'Padina pavonica (algue)', 'Algue qui aide à lisser et à hydrater.'],
+    [/avocat|avocado/, "Insaponifiables d'avocat", 'Nourrissent et assouplissent la peau.'],
+    [/prune|plum|camelina|caméline|cameline/, 'Huiles de prune et de caméline', 'Huiles végétales qui nourrissent la peau.'],
+    [/rose noire|black rose/, 'Rose noire', 'Extrait de rose, utilisé pour apaiser et parfumer.'],
+    [/huiles? essentielles?|essential oil/, 'Huiles essentielles', 'Parfument et soignent ; peuvent être irritantes pour les peaux sensibles.']
+  ];
+  // Actif → mot du catalogue (ingredientTags) : permet aux règles existantes (besoins, âge) de fonctionner avec une composition lue
+  const ID2TAG = { ha: 'hyaluronique', niacinamide: 'niacinamide', vitc: 'vitaminec', retinoid: 'retinol', peptide: 'peptides', ceramide: 'ceramides', caffeine: 'cafeine',
+    panthenol: 'panthenol', allantoin: 'allantoin', centella: 'centella', salicylic: 'salicylique', glycolic: 'glycolique', lactic: 'aha', mandelic: 'aha',
+    bakuchiol: 'bakuchiol', txa: 'tranexamicacid', arbutin: 'alphaarbutin', adenosine: 'adenosine', collagen: 'collagene', snail: 'snail', vite: 'tocopherol',
+    urea: 'uree', pdrn: 'sodiumdna', squalane: 'squalane', zincpca: 'zinc' };
+  // Anciennes fiches du catalogue (sans liste INCI) : leurs mots-clés → actifs
+  const TAG2ID = { hyaluronique: 'ha', sodiumhyaluronate: 'ha', hyaluronicacid: 'ha', 'acide-hyaluronique': 'ha', hydrolyzedhyaluronicacid: 'ha', niacinamide: 'niacinamide',
+    vitaminec: 'vitc', ascorbicacid: 'vitc', '3oethylascorbicacid': 'vitc', retinol: 'retinoid', retinal: 'retinoid', peptides: 'peptide', ceramides: 'ceramide', ceramidenp: 'ceramide',
+    cafeine: 'caffeine', panthenol: 'panthenol', allantoin: 'allantoin', centella: 'centella', centellaasiaticaextract: 'centella', madecassoside: 'centella', asiaticoside: 'centella',
+    salicylique: 'salicylic', bha: 'salicylic', glycolique: 'glycolic', aha: 'glycolic', bakuchiol: 'bakuchiol', tranexamicacid: 'txa', tranexamique: 'txa', alphaarbutin: 'arbutin',
+    adenosine: 'adenosine', collagene: 'collagen', hydrolyzedcollagen: 'collagen', snail: 'snail', tocopherol: 'vite', vitaminee: 'vite', uree: 'urea', sodiumdna: 'pdrn',
+    squalane: 'squalane', zinc: 'zincpca' };
+  // « Actifs phares » des 35 ans et plus (à confirmer par Candice) : les 6 actifs de référence contre les signes de l'âge
+  const FLAGSHIP_35 = [['retinoid', 'Rétinoïdes'], ['vitc', 'Vitamine C'], ['niacinamide', 'Niacinamide'], ['ha', 'Acide hyaluronique'], ['peptide', 'Peptides'], ['ceramide', 'Céramides']];
+
   function _answers() { return (AppState.questionnaire && AppState.questionnaire.answers) || {}; }
 
   // Profil nécessaire ? (routine générée OU questionnaire renseigné)
@@ -93,7 +165,7 @@ const ScanProduct = (() => {
     return `
       <div class="scan-wrap scan-wrap--center">
         <div class="scan-spin"></div>
-        <p class="scan-loading-txt">🔍 Glow Up identifie le produit et le compare à ta peau…</p>
+        <p class="scan-loading-txt">${S.searching ? '🔍 Glow Up cherche la composition du produit et la compare à ta peau…<br><small>Cela peut prendre quelques secondes.</small>' : '🔍 Glow Up identifie le produit et le compare à ta peau…'}</p>
       </div>`;
   }
 
@@ -151,7 +223,6 @@ const ScanProduct = (() => {
           <div class="scan-prod-id">
             <span class="scan-prod-brand">${p.brand || ''}</span>
             <span class="scan-prod-name">${p.name || 'Produit'}</span>
-            ${f.activesVerified ? '' : '<span class="scan-unverified">Actifs non vérifiés</span>'}
           </div>
         </div>
 
@@ -170,14 +241,19 @@ const ScanProduct = (() => {
             ${r.expected.forYou ? `<p class="scan-line"><span class="scan-line-ic">👤</span> <span><strong>Pour toi :</strong> ${r.expected.forYou}</span></p>` : ''}
           </div>` : ''}
 
-        ${(v !== 'red' && v !== 'unknown' && (r.timing || r.step)) ? `
+        ${_vActives(f)}
+
+        ${(v !== 'red' && (r.timing || r.step)) ? `
           <div class="scan-block">
             <h3 class="scan-block-h">Comment l'utiliser</h3>
             ${r.timing ? `<p class="scan-line"><span class="scan-line-ic">⏰</span> ${r.timing}</p>` : ''}
             ${r.step   ? `<p class="scan-line"><span class="scan-line-ic">📍</span> ${r.step}</p>` : ''}
           </div>` : ''}
 
+        ${_vFlagship(f)}
+
         ${r.note ? `<div class="scan-note">⚠️ ${r.note}</div>` : ''}
+        ${f.fragranceNote && f.fragranceNote !== r.note ? `<div class="scan-note scan-note--soft">🌸 ${_esc(f.fragranceNote)}</div>` : ''}
 
         ${offer ? `
           <div class="scan-block scan-replace">
@@ -187,11 +263,62 @@ const ScanProduct = (() => {
             <button class="btn btn-outline scan-cta" onclick="ScanProduct.reset()">Non, garder ma routine telle quelle</button>
           </div>` : ''}
 
+        ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">${f.level === 'probable'
+          ? 'Composition trouvée pour un produit très proche : si ta peau est sensible ou si tu es enceinte, vérifie la liste d’ingrédients sur l’emballage.'
+          : 'Actifs estimés d’après les informations connues du produit : si ta peau est sensible ou si tu es enceinte, vérifie la liste d’ingrédients sur l’emballage.'}</p>` : ''}
+        ${f.activesVerified && f.compoDate ? `<p class="scan-estimate">Composition relevée le ${_esc(_dateFr(f.compoDate))}.</p>` : ''}
+
         <div class="scan-result-ctas">
           ${canAdd ? `<button class="btn btn-dark scan-cta" onclick="ScanProduct.addToRoutine()">✦ Ajouter à ma routine${f.slotState === 'suggestion' && f.replacesLabel ? ' (à la place de « ' + _esc(f.replacesLabel) + ' »)' : (f.slotState === 'empty' ? ' (étape libre)' : '')}</button>` : ''}
+          ${_dupeEligible(p) ? `<button class="btn ${canAdd ? 'btn-outline' : 'btn-dark'} scan-cta" onclick="ScanProduct.findDupe()">🔍 Trouver un dupe moins cher</button>${_quotaLine()}` : ''}
           <button class="btn btn-outline scan-cta" onclick="ScanProduct.reset()">📷 Scanner un autre produit</button>
         </div>
       </div>`;
+  }
+
+  const _dateFr = d => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(d || '')); return m ? m[3] + '/' + m[2] + '/' + m[1] : String(d || ''); };
+  // Le dupe ne concerne que le soin (pas le maquillage, ni « autre / je ne sais pas »)
+  function _dupeEligible(p) { const c = _normStep((p && p.category) || 'other'); return !!c && c !== 'other' && !/^(foundation|concealer|powder|blush|mascara|lipstick|eyeliner|eyeshadow|bronzer|highlighter|primer|eyebrow|lipgloss|lipliner)$/.test(c); }
+
+  // Actifs clés : pour chacun, à quoi il sert, pour quelle peau, quand
+  function _vActives(f) {
+    const list = (f.actifsDetail || []).slice(0, 6);
+    if (!list.length) return '';
+    const items = list.map(x => {
+      const info = x.id ? ACT_INFO[x.id] : null;
+      const what = x.what || (info && info.what) || '';
+      const meta = info ? `<span class="scan-act-meta">Pour : ${_esc(info.skin)} · Quand : ${_esc(info.when)}</span>` : '';
+      return `<li><strong>${_esc(x.fr)}</strong>${what ? ' — ' + _esc(what) : ''}${meta}</li>`;
+    }).join('');
+    const h = f.level === 'verified' ? 'Actifs clés' : 'Actifs clés (estimés)';
+    return `<div class="scan-block scan-actives"><h3 class="scan-block-h">${h}</h3><ul class="scan-act-list">${items}</ul></div>`;
+  }
+  // Après 35 ans : lesquels des 6 actifs phares ce produit contient-il ?
+  function _vFlagship(f) {
+    const g = f.flagship;
+    if (!g) return '';
+    const txt = g.have.length
+      ? `Ce produit contient <strong>${g.have.length} des 6 actifs phares</strong> après 35 ans : ${g.have.map(_esc).join(', ')}.`
+      : `Ce produit ne contient <strong>aucun des 6 actifs phares</strong> après 35 ans. Les 6 : ${g.all.map(_esc).join(', ')}.`;
+    return `<div class="scan-block"><h3 class="scan-block-h">Après 35 ans</h3><p class="scan-line"><span class="scan-line-ic">⭐</span> <span>${txt}</span></p></div>`;
+  }
+  function _quotaLine() {
+    const q = S.quota;
+    if (!q || q.limit == null || q.remaining == null) return '';
+    const n = q.remaining;
+    return `<p class="scan-quota">${n > 0 ? `Il te reste <strong>${n}</strong> dupe${n > 1 ? 's' : ''} ce mois-ci` : 'Tu as utilisé tous tes dupes ce mois-ci'}</p>`;
+  }
+  async function _loadQuota() {
+    try {
+      const r = await _post('/api/inci', { mode: 'quota' }, 8000);
+      if (r.ok && r.data && r.data.quota) { S.quota = r.data.quota; if (S.view === 'result') render(); }
+    } catch (e) { /* le compteur est un confort */ }
+  }
+  function findDupe() {
+    const p = S.product; if (!p) return;
+    try { if (window.Analytics && Analytics.event) Analytics.event('dupe_ouvrir', { depuis: 'scan' }); } catch (e) {}
+    if (typeof DupeFinder !== 'undefined' && DupeFinder.startFromScan) DupeFinder.startFromScan(p);
+    else if (typeof showScreen === 'function') showScreen('dupe-finder');
   }
 
   // ─── Navigation ───────────────────────────────────────────────
@@ -315,12 +442,16 @@ const ScanProduct = (() => {
     if (typed && typed !== orig) { prod.brand = ''; prod.name = typed.slice(0, 120); }   // nom corrigé par elle : on le prend tel quel
     prod.category = cat;                                                                  // le type choisi par elle fait foi
     prod.userConfirmedType = true;
-    S.busy = true; S.view = 'identifying'; render();
+    S.busy = true; S.view = 'identifying'; S.searching = true; render();
     try {
-      // 2) Calculer les FAITS (fiables, côté app)
-      const facts = computeFacts(prod);
+      // 2) Trouver la composition (catalogue → recherche automatique → estimation), puis calculer les FAITS
+      const compo = await _findCompo(prod);
+      S.searching = false;
+      S.compo = compo;
+      const facts = computeFacts(prod, compo);
       S.facts = facts;
       S.verdict = facts.verdict;
+      _loadQuota();
 
       // 3) Rédaction du verdict par l'IA (ne décide rien, met en mots)
       const a = _answers();
@@ -331,13 +462,13 @@ const ScanProduct = (() => {
         age: (typeof AgeGuard !== 'undefined' && AgeGuard.age) ? AgeGuard.age(a) : null,
         pregnant: Array.isArray(a.labels) && a.labels.includes('grossesse')
       };
-      // Actifs non vérifiés : pas de verdict tranché, donc pas de texte rédigé par l'IA (texte fixe)
+      // Rien de connu sur le produit : texte fixe (pas de verdict rédigé par l'IA), mais l'écran reste complet (moment, dupe…)
       if (facts.verdict === 'unknown') {
         S.result = _localText(prod, facts);
       } else {
         try {
-          // L'IA ne reçoit plus les « actifs connus » de sa propre mémoire quand ils ne sont pas vérifiés
-          const sendProd = facts.activesVerified ? prod : Object.assign({}, prod, { keyActives: [] });
+          // L'IA ne reçoit que les actifs retenus par l'appli (liste lue, ou estimation signalée), pas sa propre mémoire
+          const sendProd = Object.assign({}, prod, { keyActives: facts.keyActives });
           const vResp = await fetch(apiUrl('/api/identifyProduct'), {
             method: 'POST', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ mode: 'verdict', product: sendProd, verdict: facts.verdict, facts, profile })
@@ -356,6 +487,100 @@ const ScanProduct = (() => {
       S.busy = false; S.view = 'intro'; render();
       try { alert('Analyse impossible : ' + (e && e.message ? e.message : e)); } catch (_) {}
     }
+  }
+
+  // ─── Composition du produit scanné ────────────────────────────
+  // Un produit identifié reçoit TOUJOURS une analyse (jamais de cul-de-sac « actifs non vérifiés »). Ordre :
+  //   1. liste INCI de notre catalogue (nom reconnu malgré accents, casse, nom partiel ou autre nom : « ANR »)    → level 'verified'
+  //   2. recherche automatique de la liste (nos fiches, mémoire des produits déjà cherchés, bases ouvertes, web) → 'verified' ou 'probable'
+  //      (le serveur garde ce qu'il trouve : la fois suivante, le produit est déjà connu)
+  //   3. dernier recours : actifs annoncés par la marque / lus sur l'emballage, estimés                         → 'estimated'
+  //   4. rien du tout                                                                                              → 'none'
+  async function _idToken() {
+    try { const u = (typeof firebase !== 'undefined') && firebase.auth && firebase.auth().currentUser; return u ? await u.getIdToken() : null; }
+    catch (e) { return null; }
+  }
+  async function _post(path, payload, timeoutMs) {
+    const controller = new AbortController();
+    const tid = setTimeout(() => controller.abort(), timeoutMs || 30000);
+    try {
+      const idToken = await _idToken();
+      if (!idToken) return { status: 401, ok: false, data: null };
+      const resp = await fetch(apiUrl(path), {
+        method: 'POST', headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.assign({}, payload, { idToken })), signal: controller.signal
+      });
+      const data = await resp.json().catch(() => null);
+      return { status: resp.status, ok: resp.ok, data };
+    } catch (e) { return { status: 0, ok: false, data: null }; }
+    finally { clearTimeout(tid); }
+  }
+
+  function _ownEntry(prod) {
+    try {
+      if (typeof SameProduct !== 'undefined') return ((AppState.products && AppState.products.catalog) || []).find(p => SameProduct.same(prod, p)) || null;
+    } catch (e) {}
+    return null;
+  }
+  const _A = () => (typeof Actifs !== 'undefined' ? Actifs : null);
+  // Actifs lus dans une liste INCI → [{ id, fr }]
+  function _actifsFromList(list) {
+    const A = _A(); if (!A || !Array.isArray(list) || !list.length) return [];
+    try { return A.detect(list).map(x => ({ id: x.id, fr: x.fr })); } catch (e) { return []; }
+  }
+  // Actifs reconnus dans un texte libre (nom du produit, mots-clés du catalogue, actifs « connus » de la marque)
+  function _actifsFromText(txt) {
+    const h = _norm(txt); const out = [];
+    Object.keys(ACT_KW).forEach(id => { if (ACT_KW[id].test(h)) out.push({ id, fr: (_A() && _A().ACTIFS.find(a => a.id === id) || {}).fr || id }); });
+    return out;
+  }
+  function _extrasFromText(arr) {
+    const out = [];
+    (arr || []).forEach(t => { const h = _norm(t); const e = EXTRA_INFO.find(x => x[0].test(h)); if (e && !out.some(o => o.fr === e[1])) out.push({ id: null, fr: e[1], what: e[2] }); });
+    return out;
+  }
+  function _compo(level, o) {
+    const actifs = (o.actifs || []).slice();
+    return Object.assign({ level, actifs, extras: [], fragrance: { parfum: false, allergens: [] }, essentialOils: false, moment: '', note: '', list: [] }, o, { actifs });
+  }
+
+  async function _findCompo(prod) {
+    const own = _ownEntry(prod);
+    // 1) liste INCI de notre catalogue
+    if (own) {
+      const list = (Array.isArray(own.inciNormalized) && own.inciNormalized.length >= 5 && (!own.inciVerificationStatus || own.inciVerificationStatus === 'verified')) ? own.inciNormalized : null;
+      const tags = Array.isArray(own.ingredientTags) ? own.ingredientTags : [];
+      if (list || tags.length) {
+        let actifs = list ? _actifsFromList(list) : [];
+        tags.forEach(t => { const id = TAG2ID[_norm(t).replace(/[^a-z0-9-]/g, '')]; if (id && !actifs.some(a => a.id === id)) actifs.push({ id, fr: (_A() && _A().ACTIFS.find(a => a.id === id) || {}).fr || id }); });
+        const frag = (list && _A() && _A().fragranceOf) ? _A().fragranceOf(list) : { parfum: false, allergens: [] };
+        return _compo('verified', { actifs, tags, list: list || [], fragrance: frag, own, via: 'catalogue', date: own.inciLastVerifiedAt || '' });
+      }
+    }
+    // 2) recherche automatique de la composition (compte nécessaire, comme pour les dupes)
+    const r = await _post('/api/inci', { mode: 'scan', brand: prod.brand || '', name: prod.name || '' }, 40000);
+    const d = r.ok && r.data;
+    if (d && d.found && Array.isArray(d.inciList) && d.inciList.length >= 8) {
+      const actifs = Array.isArray(d.actifs) ? d.actifs.map(a => ({ id: a.id, fr: a.fr })) : _actifsFromList(d.inciList);
+      return _compo(d.confidence === 'high' ? 'verified' : 'probable', { actifs, list: d.inciList, fragrance: d.fragrance || { parfum: false, allergens: [] },
+        own, via: 'recherche', date: d.retrievedAt || '' });
+    }
+    // Rien de sûr : on garde le produit de côté pour compléter la base (aucune donnée personnelle)
+    if (r.ok || r.status === 0) _post('/api/inci', { mode: 'queue', brand: prod.brand || '', name: prod.name || '', category: prod.category || '', reason: 'scan' }, 8000);
+
+    // 3) dernier recours : ce que la marque annonce (fiche du catalogue) ou ce qui est connu du produit (IA), jamais présenté comme vérifié
+    const ki = own && own.knownInfo;
+    if (ki) {
+      const txt = (ki.actives || []).join(' ');
+      const actifs = _actifsFromText(txt);
+      const extras = _extrasFromText(ki.actives);
+      const essential = (ki.actives || []).some(x => /huiles? essentielles?|essential oil/i.test(_norm(x)));
+      return _compo('estimated', { actifs, extras, fragrance: { parfum: !!ki.fragrance, allergens: ki.allergens || [] }, essentialOils: essential,
+        moment: ki.moment ? (ki.moment.charAt(0).toUpperCase() + ki.moment.slice(1) + (ki.dropsPerUse ? ' (' + ki.dropsPerUse + ')' : '')) : '', own, via: 'marque' });
+    }
+    const guess = _actifsFromText((prod.keyActives || []).join(' ') + ' ' + (prod.name || ''));
+    if (guess.length) return _compo('estimated', { actifs: guess, own, via: 'ia' });
+    return _compo('none', { own });
   }
 
   // ─── Type du produit : jamais « deviné » par l'IA seule ──────────
@@ -386,10 +611,10 @@ const ScanProduct = (() => {
   // Repli texte local si l'IA échoue (toujours cohérent avec les faits)
   function _localText(product, facts) {
     if (facts.verdict === 'unknown') {
-      const reasons = ["Nous n'avons pas pu vérifier la composition de ce produit : nous ne savons pas avec certitude quels actifs il contient.",
-        "Lis la liste d'ingrédients sur l'emballage avant de l'utiliser, surtout si ta peau est sensible ou si tu es enceinte."];
+      // Aucune composition ni actif connu : on le dit simplement, et l'écran propose quand même le moment d'usage et la recherche de dupe
+      const reasons = ["Je n'ai trouvé aucune information sur les actifs de ce produit pour le moment : je préfère ne rien affirmer."];
       if (facts.safety) reasons.unshift(facts.safety);
-      return { title: 'Actifs non vérifiés : pas de verdict tranché', reasons: reasons.slice(0, 3), timing: '', step: '', note: '' };
+      return { title: 'Produit reconnu, composition introuvable', reasons: reasons.slice(0, 3), timing: facts.moment || '', step: facts.stepText || '', note: '' };
     }
     const title = facts.verdict === 'green'  ? 'Oui, ce produit peut te convenir'
                 : facts.verdict === 'orange' ? 'Oui, mais avec quelques précautions'
@@ -400,6 +625,7 @@ const ScanProduct = (() => {
     (facts.conflicts || []).forEach(c => reasons.push(c));
     if (facts.safety)                   reasons.push(facts.safety);
     if (facts.basic) reasons.unshift("C'est un produit de base de la routine : il ne cible pas un besoin précis, il a un rôle (nettoyer, tonifier ou protéger).");
+    if (!reasons.length && (facts.keyActives || []).length) reasons.push('Il apporte surtout : ' + facts.keyActives.slice(0, 3).join(', ') + '. Ce n’est pas un soin ciblé sur un besoin précis de ton profil.');
     if (!reasons.length)                reasons.push("Aucun besoin clair identifié dans ton profil pour ce produit.");
     return { title, reasons: reasons.slice(0, 3), timing: facts.moment || '', step: facts.stepText || '', note: facts.safety || (facts.conflicts || [])[0] || '' };
   }
@@ -487,19 +713,23 @@ const ScanProduct = (() => {
     } catch (e) { return null; }
   }
 
-  function computeFacts(prod) {
+  function computeFacts(prod, compoIn) {
     const a = _answers();
-    // Les actifs ne sont un FAIT que s'ils viennent de notre catalogue (fiche du produit) ou du NOM écrit sur
-    // l'emballage. Les « actifs connus » donnés par l'IA depuis sa mémoire ne fondent plus aucun verdict.
-    let own = null;
-    try {
-      if (typeof SameProduct !== 'undefined') own = ((AppState.products && AppState.products.catalog) || []).find(p => SameProduct.same(prod, p)) || null;
-    } catch (e) {}
-    const factTags = (own && Array.isArray(own.ingredientTags)) ? own.ingredientTags : [];
-    const activesVerified = factTags.length > 0;
+    // compo : composition trouvée par _findCompo (catalogue, recherche automatique ou, en dernier recours, estimation).
+    // Sans elle (appel direct), on retombe sur la seule fiche du catalogue.
+    const own = _ownEntry(prod);
+    const compo = compoIn || (own && Array.isArray(own.ingredientTags) && own.ingredientTags.length
+      ? _compo('verified', { actifs: own.ingredientTags.map(t => TAG2ID[_norm(t).replace(/[^a-z0-9-]/g, '')]).filter(Boolean).map(id => ({ id, fr: id })), tags: own.ingredientTags, own })
+      : _compo('none', { own }));
+    const activesVerified = compo.level === 'verified';
+    const hasActives = compo.level !== 'none';
+    // mots-clés du catalogue (règles besoins / âge) : fiche + actifs lus ou estimés
+    const factTags = (compo.tags || []).slice();
+    compo.actifs.forEach(x => { const t = ID2TAG[x.id]; if (t && !factTags.includes(t)) factTags.push(t); });
     const aiActives = (prod.keyActives || []).map(String);   // mémoire de l'IA : sert seulement à signaler une précaution
     const pseudo = _pseudo(prod, factTags);
-    const prodActives = _actives(pseudo.name + ' ' + factTags.join(' '));
+    // actifs du produit pour les règles de conflit / placement : noms simples des actifs (jamais toute la liste INCI : « butylene glycol » ≠ acide glycolique)
+    const prodActives = _actives(pseudo.name + ' ' + (compo.tags || []).join(' ') + ' ' + compo.actifs.map(x => x.fr).join(' '));
     const curActives  = _actives(_currentHay());
     const owned = _ownedInfo();
     const ownedActives = _actives(owned.hay);
@@ -533,7 +763,7 @@ const ScanProduct = (() => {
     const AVOID = { parfum: /parfum|fragrance/, alcool: /alcool|alcohol denat/, silicones: /silicone|dimethicone/, parabens: /paraben/ };
     let avoidHit = null;
     const prodHay = _norm(pseudo.name + ' ' + factTags.join(' '));
-    avoid.forEach(x => { if (AVOID[x] && AVOID[x].test(prodHay)) avoidHit = x; });
+    avoid.forEach(x => { if ((AVOID[x] && AVOID[x].test(prodHay)) || (x === 'parfum' && compo.fragrance && compo.fragrance.parfum)) avoidHit = x; });
     if (avoidHit && !safety) safety = "Ce produit contient " + avoidHit + ", que tu préfères éviter.";
 
     // 4) Conflits d'actifs avec la routine actuelle
@@ -572,8 +802,17 @@ const ScanProduct = (() => {
     const isBasic  = baseCat === 'cleanser' || baseCat === 'toner' || baseCat === 'spf';
     const sensitive = a.skinType === 'sensible' || (Array.isArray(a.complexes) && a.complexes.includes('rougeurs'))
                       || (typeof a.sensitivity === 'number' && a.sensitivity >= 6);
-    if (isBasic && sensitive && !safety) {
+    if (isBasic && sensitive && !safety && !activesVerified) {
       safety = "Peau sensible : vérifie sur l'emballage qu'il est sans parfum ni alcool — Glow Up n'a pas pu vérifier sa composition.";
+    }
+    // Parfum / allergènes de parfum / huiles essentielles : signalés pour peau sensible et grossesse, sans dramatiser
+    const fr = compo.fragrance || { parfum: false, allergens: [] };
+    let fragranceNote = '';
+    if (fr.parfum || compo.essentialOils) {
+      const what = (compo.essentialOils ? 'des huiles essentielles' : 'du parfum') + (fr.allergens.length ? ' et des allergènes de parfum (' + fr.allergens.join(', ') + ')' : '');
+      if (pregnant) fragranceNote = 'Il contient ' + what + ' : par prudence pendant la grossesse, demande l’avis de ton médecin ou de ta sage-femme avant de l’utiliser.';
+      else if (sensitive) fragranceNote = 'Il contient ' + what + ' : sur une peau sensible, fais d’abord un petit test sur le poignet ou derrière l’oreille.';
+      else fragranceNote = 'Il contient ' + what + ' : sans souci pour la plupart des peaux, à éviter seulement si la tienne réagit facilement.';
     }
     // Précaution (jamais un fait) : l'IA a cité de mémoire un actif sensible alors que nous ne l'avons pas vérifié
     let aiCaution = null;
@@ -591,18 +830,29 @@ const ScanProduct = (() => {
 
     // Verdict : UNIQUEMENT selon la personne (sécurité, préférences, besoins, sensibilité), jamais selon sa routine enregistrée
     // Actifs non vérifiés (produit hors catalogue, actifs seulement « connus » de l'IA) : pas de verdict tranché.
+    // Composition lue (vérifiée / probable) ou estimée : verdict normal. Seul le cas « rien du tout » reste sans verdict tranché.
     const needsActives = !isBasic;
     let verdict;
     if (restricted || avoidHit)                                                   verdict = 'red';
-    else if (!activesVerified && needsActives)                                    verdict = 'unknown';
+    else if (!hasActives && needsActives)                                         verdict = 'unknown';
     else if (prodActives.retinol && (a.skinType === 'sensible'))                  verdict = 'orange';
+    else if (pregnant && compo.essentialOils)                                     verdict = 'orange';
     else if (isBasic)                                                             verdict = sensitive ? 'orange' : 'green';
     else if (addresses.length)                                                    verdict = 'green';
     else                                                                          verdict = 'orange';
 
-    return { verdict, addresses, duplicateOf, conflicts, safety, moment: place.moment, stepText: place.stepText, section: place.section, pos: place.pos,
+    // Après 35 ans : le produit contient-il l'un des 6 actifs phares ?
+    const ageNow = (typeof AgeGuard !== 'undefined' && AgeGuard.age) ? AgeGuard.age(a) : null;
+    let flagship = null;
+    if (ageNow != null && ageNow >= 35) {
+      const have = FLAGSHIP_35.filter(f => compo.actifs.some(x => x.id === f[0])).map(f => f[1]);
+      flagship = { have, all: FLAGSHIP_35.map(f => f[1]) };
+    }
+    return { verdict, addresses, duplicateOf, conflicts, safety, moment: compo.moment || place.moment, stepText: place.stepText, section: place.section, pos: place.pos,
              basic: isBasic, kindFr: _kindFr(prod), replaceKey: place.replaceKey || null, replacesLabel: place.replacesLabel || null,
-             activesVerified,
+             activesVerified, level: compo.level, compoDate: compo.date || '', compoVia: compo.via || '',
+             keyActives: compo.actifs.map(x => x.fr).concat((compo.extras || []).map(x => x.fr)),
+             actifsDetail: compo.actifs.concat(compo.extras || []), fragranceNote, flagship,
              // pas de proposition « remplacer » tant que le verdict n'est pas établi
              replaceOffer: !!(place.replaceKey && verdict !== 'red' && verdict !== 'unknown' && (slotState === 'mine' || slotState === 'suggestion')), slotState };
   }
@@ -682,7 +932,7 @@ const ScanProduct = (() => {
     if (AppState.routine.ruleApplied) showScreen('results');
   }
 
-  return { initScreen, scan, confirmType, onFile, reset, goCreateRoutine, addToRoutine, computeFacts, hasProfile };
+  return { initScreen, scan, confirmType, onFile, reset, goCreateRoutine, addToRoutine, computeFacts, hasProfile, findDupe, _findCompo, _ownEntry };
 })();
 
 if (typeof window !== 'undefined') window.ScanProduct = ScanProduct;

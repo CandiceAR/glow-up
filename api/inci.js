@@ -21,13 +21,19 @@ const { lookup, queueProduct, cleanList, EMPTY } = require('../lib/inciLookup.js
 const MainActive = require('../lib/mainActive.js');
 const WebCompo = require('../lib/webCompo.js');   // recherche web de la composition (niveau 2) et actif probable (niveau 3)
 const _sim = require('../lib/inciSim.js');
+const Actifs = require('../lib/actifs.js');
 const AI = require('../lib/aiGuard.js');   // limite par IP, plafond de coût, quotas par compte
 
 // Actif principal déduit de la composition (jamais de l'IA) : sert à choisir les produits à comparer
 function withActive(r) {
   if (!r || !r.found || !Array.isArray(r.inciList)) return r;
   const fam = MainActive.fromInci(r.inciList, _sim);
-  return Object.assign({}, r, { mainFamily: fam || null, mainLabel: fam ? MainActive.label(fam) : '' });
+  return Object.assign({}, r, {
+    mainFamily: fam || null, mainLabel: fam ? MainActive.label(fam) : '',
+    // actifs lus dans la liste (noms simples en français) + parfum / allergènes : sert à l'écran « Scanner un produit »
+    actifs: Actifs.detect(r.inciList).map(a => ({ id: a.id, fr: a.fr, pos: a.pos })),
+    fragrance: Actifs.fragranceOf(r.inciList)
+  });
 }
 
 // Ce que l'appli reçoit : jamais le nom ni l'adresse du site où une composition a été trouvée (nos sources restent chez nous,
@@ -154,7 +160,9 @@ module.exports = async (req, res) => {
   const G = await AI.guard(req, res, 'inci', { auth: true });
   if (!G) return;
   const uid = G.user.uid;
-  if (_quotaBlocked(res, await AI.quotaStatus(uid, G.cfg, searchId))) return;
+  // Le mode « scan » (écran « Scanner un produit ») ne consomme pas le quota de dupes : il reste limité par IP,
+  // par le plafond de coût du jour et par la limite de produits inconnus.
+  if (body.mode !== 'scan' && _quotaBlocked(res, await AI.quotaStatus(uid, G.cfg, searchId))) return;
 
   // ne lève jamais d'erreur (pas de composition = confiance « none »)
   // Si les bases ouvertes n'ont rien : recherche web vérifiée (niveau 2), puis actif probable (niveau 3) — sans rien demander à la personne

@@ -10756,6 +10756,12 @@ body.drawer-open{ overflow: hidden; }   /* blocage du défilement arrière-plan 
 .scan-line{display:flex;gap:8px;align-items:flex-start;font-size:0.92rem;line-height:1.45;margin:0 0 6px;}
 .scan-line-ic{flex-shrink:0;}
 .scan-note{background:#fdf3e6;border-radius:12px;padding:12px 14px;font-size:0.88rem;line-height:1.45;margin:0 0 16px;}
+.scan-note--soft{background:#f6f1ec;}
+.scan-act-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px;}
+.scan-act-list li{font-size:0.92rem;line-height:1.45;padding:10px 12px;border-radius:12px;background:#f6f1ec;}
+.scan-act-meta{display:block;margin-top:3px;font-size:0.82rem;color:var(--muted,#6b625c);}
+.scan-estimate{font-size:0.78rem;font-style:italic;color:var(--muted,#6b625c);margin:0 0 8px;line-height:1.4;}
+.scan-quota{text-align:center;font-size:0.82rem;color:var(--muted,#6b625c);margin:-4px 0 2px;}
 .scan-result-ctas{display:flex;flex-direction:column;gap:10px;margin-top:18px;}
 
 /* ===== Alternatives repliables (écran routine allégé) ===== */

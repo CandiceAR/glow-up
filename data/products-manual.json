@@ -64993,6 +64993,523 @@
       "priceNote": "60 patchs (0,42 €/patch), prix relevé par Candice sur Amazon.fr",
       "rating": 4.5,
       "reviews": 989
+    },
+    {
+      "id": "m619",
+      "name": "Advanced Night Repair",
+      "brand": "Estée Lauder",
+      "category": "serum",
+      "aliases": [
+        "ANR",
+        "Advanced Night Repair Sérum",
+        "Advanced Night Repair Serum",
+        "Advanced Night Repair Synchronized Multi-Recovery Complex",
+        "Advanced Night Repair Sérum Multi-Récupération",
+        "Advanced Night Repair Sérum Synchronisé Multi-Récupération",
+        "Advanced Night Repair Sérum Réparateur de Nuit"
+      ],
+      "description": "Sérum à utiliser matin et soir. Il hydrate (acide hyaluronique), apaise et aide la peau à se réparer (ferment de levure, tripeptide). Contient de la caféine, de la vitamine E, de l'extrait de baobab et des colorants.",
+      "concernTags": [
+        "rides",
+        "deshydratation",
+        "eclat"
+      ],
+      "ingredientTags": [
+        "hyaluronique",
+        "sodiumhyaluronate",
+        "peptides",
+        "cafeine",
+        "tocopherylacetate",
+        "squalane"
+      ],
+      "price": 250,
+      "priceVerified": true,
+      "priceSource": {
+        "name": "Prix public indiqué par Candice (format 115 ml)",
+        "url": ""
+      },
+      "priceRetrievedAt": "2026-11-23",
+      "priceNote": "115 ml à 250 € ; autres formats : 7, 15, 30, 50, 75 ml",
+      "volumeMl": 115,
+      "volumeSource": {
+        "type": "indiqué par Candice",
+        "retrievedAt": "2026-11-23"
+      },
+      "formatsMl": [
+        7,
+        15,
+        30,
+        50,
+        75,
+        115
+      ],
+      "inciRaw": "Water\\Aqua\\Eau, Bifida Ferment Lysate, PEG-8, Propanediol, Bis-PEG-18 Methyl Ether Dimethyl Silane, Methyl Gluceth-20, Glycereth-26, PEG-75, Butylene Glycol, Adansonia Digitata Seed Extract, Tripeptide-32, Sodium Hyaluronate, Yeast Extract\\Faex\\Extrait De Levure, Lactobacillus Ferment, Cola Acuminata (Kola) Seed Extract, Anthemis Nobilis (Chamomile) Flower Extract, Hydrolyzed Algin, Pantethine, Caffeine, Lecithin, Sodium Rna, Bisabolol, Squalane, Glycerin, Oleth-3 Phosphate, Caprylyl Glycol, Oleth-3, Oleth-5, Choleth-24, Hydrogenated Lecithin, Jojoba Wax PEG-120 Esters, Ceteth-24, Tocopheryl Acetate, Carbomer, Triethanolamine, Tetrasodium EDTA, BHT, Xanthan Gum, Potassium Sorbate, Disodium EDTA, Phenoxyethanol, Red 4 (Ci 14700), Yellow 5 (Ci 19140)",
+      "inciSourceUrl": "https://incidecoder.com/products/estee-lauder-advanced-night-repair-synchronized-multi-recovery-complex",
+      "inciLastVerifiedAt": "2026-10-13",
+      "inciVerificationStatus": "verified",
+      "amazonUrl": "https://www.amazon.fr/s?k=Est%C3%A9e%20Lauder%20Advanced%20Night%20Repair%20s%C3%A9rum&tag=glowupapp-21",
+      "dupeEligible": false,
+      "inciNormalized": [
+        "water\\aqua\\eau",
+        "bifida ferment lysate",
+        "peg-8",
+        "propanediol",
+        "bis-peg-18 methyl ether dimethyl silane",
+        "methyl gluceth-20",
+        "glycereth-26",
+        "peg-75",
+        "butylene glycol",
+        "adansonia digitata seed extract",
+        "tripeptide-32",
+        "sodium hyaluronate",
+        "yeast extract\\faex\\extrait de levure",
+        "lactobacillus ferment",
+        "cola acuminata seed extract",
+        "anthemis nobilis flower extract",
+        "hydrolyzed algin",
+        "pantethine",
+        "caffeine",
+        "lecithin",
+        "sodium rna",
+        "bisabolol",
+        "squalane",
+        "glycerin",
+        "oleth-3 phosphate",
+        "caprylyl glycol",
+        "oleth-3",
+        "oleth-5",
+        "choleth-24",
+        "hydrogenated lecithin",
+        "jojoba wax peg-120 esters",
+        "ceteth-24",
+        "tocopheryl acetate",
+        "carbomer",
+        "triethanolamine",
+        "tetrasodium edta",
+        "bht",
+        "xanthan gum",
+        "potassium sorbate",
+        "disodium edta",
+        "phenoxyethanol",
+        "red 4",
+        "yellow 5"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Water\\Aqua\\Eau",
+          "normalized": "water\\aqua\\eau",
+          "position": 1,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Bifida Ferment Lysate",
+          "normalized": "bifida ferment lysate",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "PEG-8",
+          "normalized": "peg-8",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Propanediol",
+          "normalized": "propanediol",
+          "position": 4,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-PEG-18 Methyl Ether Dimethyl Silane",
+          "normalized": "bis-peg-18 methyl ether dimethyl silane",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Methyl Gluceth-20",
+          "normalized": "methyl gluceth-20",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycereth-26",
+          "normalized": "glycereth-26",
+          "position": 7,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "PEG-75",
+          "normalized": "peg-75",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butylene Glycol",
+          "normalized": "butylene glycol",
+          "position": 9,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Adansonia Digitata Seed Extract",
+          "normalized": "adansonia digitata seed extract",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tripeptide-32",
+          "normalized": "tripeptide-32",
+          "position": 11,
+          "family": "peptide",
+          "function": "peptide",
+          "isActive": true
+        },
+        {
+          "inci": "Sodium Hyaluronate",
+          "normalized": "sodium hyaluronate",
+          "position": 12,
+          "family": "ha",
+          "function": "humectant",
+          "isActive": true
+        },
+        {
+          "inci": "Yeast Extract\\Faex\\Extrait De Levure",
+          "normalized": "yeast extract\\faex\\extrait de levure",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Lactobacillus Ferment",
+          "normalized": "lactobacillus ferment",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cola Acuminata (Kola) Seed Extract",
+          "normalized": "cola acuminata seed extract",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Anthemis Nobilis (Chamomile) Flower Extract",
+          "normalized": "anthemis nobilis flower extract",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrolyzed Algin",
+          "normalized": "hydrolyzed algin",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Pantethine",
+          "normalized": "pantethine",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Caffeine",
+          "normalized": "caffeine",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Lecithin",
+          "normalized": "lecithin",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Rna",
+          "normalized": "sodium rna",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Bisabolol",
+          "normalized": "bisabolol",
+          "position": 22,
+          "family": "soothing",
+          "function": "apaisant",
+          "isActive": true
+        },
+        {
+          "inci": "Squalane",
+          "normalized": "squalane",
+          "position": 23,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 24,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Oleth-3 Phosphate",
+          "normalized": "oleth-3 phosphate",
+          "position": 25,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 26,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Oleth-3",
+          "normalized": "oleth-3",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Oleth-5",
+          "normalized": "oleth-5",
+          "position": 28,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Choleth-24",
+          "normalized": "choleth-24",
+          "position": 29,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrogenated Lecithin",
+          "normalized": "hydrogenated lecithin",
+          "position": 30,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Jojoba Wax PEG-120 Esters",
+          "normalized": "jojoba wax peg-120 esters",
+          "position": 31,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Ceteth-24",
+          "normalized": "ceteth-24",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopheryl Acetate",
+          "normalized": "tocopheryl acetate",
+          "position": 33,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Carbomer",
+          "normalized": "carbomer",
+          "position": 34,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Triethanolamine",
+          "normalized": "triethanolamine",
+          "position": 35,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Tetrasodium EDTA",
+          "normalized": "tetrasodium edta",
+          "position": 36,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "BHT",
+          "normalized": "bht",
+          "position": 37,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 38,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Potassium Sorbate",
+          "normalized": "potassium sorbate",
+          "position": 39,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium EDTA",
+          "normalized": "disodium edta",
+          "position": 40,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 41,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Red 4 (Ci 14700)",
+          "normalized": "red 4",
+          "position": 42,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Yellow 5 (Ci 19140)",
+          "normalized": "yellow 5",
+          "position": 43,
+          "family": "",
+          "function": "",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Tripeptide-32",
+        "Sodium Hyaluronate",
+        "Bisabolol",
+        "Tocopheryl Acetate"
+      ],
+      "currency": "EUR",
+      "active": true,
+      "routineEligible": false,
+      "curatedBy": "scan-references-2026-11-23"
+    },
+    {
+      "id": "m620",
+      "name": "Huile Précieuse à la Rose Noire",
+      "brand": "Sisley",
+      "category": "oil",
+      "aliases": [
+        "Black Rose Precious Face Oil",
+        "Huile Précieuse Rose Noire",
+        "Huile Précieuse à la Rose Noire Sisley",
+        "Black Rose Face Oil"
+      ],
+      "description": "Huile pour le visage, matin ou soir (3 à 7 gouttes). Elle nourrit et apaise la peau. Contient du parfum et des huiles essentielles.",
+      "concernTags": [
+        "secheresse",
+        "rides"
+      ],
+      "ingredientTags": [],
+      "price": 230,
+      "priceVerified": false,
+      "priceSource": {
+        "name": "Prix approximatif indiqué par Candice (25 ml)",
+        "url": ""
+      },
+      "priceRetrievedAt": "2026-11-23",
+      "priceNote": "25 ml, environ 230 €",
+      "volumeMl": 25,
+      "volumeSource": {
+        "type": "indiqué par Candice",
+        "retrievedAt": "2026-11-23"
+      },
+      "knownInfo": {
+        "status": "à confirmer par la liste INCI officielle",
+        "actives": [
+          "Padina pavonica (algue)",
+          "insaponifiables d'avocat",
+          "tocophérols (vitamine E)",
+          "huile de prune",
+          "huile de caméline",
+          "squalane",
+          "rose noire",
+          "huiles essentielles"
+        ],
+        "fragrance": true,
+        "allergens": [
+          "limonène",
+          "géraniol",
+          "citral",
+          "eugénol"
+        ],
+        "moment": "matin ou soir",
+        "dropsPerUse": "3 à 7 gouttes"
+      },
+      "inciVerificationStatus": "missing",
+      "needsReview": true,
+      "dupeEligible": false,
+      "currency": "EUR",
+      "active": true,
+      "routineEligible": false,
+      "curatedBy": "scan-references-2026-11-23"
     }
   ]
 }

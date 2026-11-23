@@ -209,7 +209,7 @@ const RoutineEdit = (() => {
 
   function _candidates() {
     const answers = (AppState.questionnaire && AppState.questionnaire.answers) || {};
-    let pool = ((AppState.products && AppState.products.catalog) || []).filter(p => p.active !== false);
+    let pool = ((AppState.products && AppState.products.catalog) || []).filter(p => p.active !== false && p.routineEligible !== false);
     if (typeof AgeGuard !== 'undefined') { try { pool = AgeGuard.filter(pool, AgeGuard.age(answers)); } catch (e) {} }
     const req = RoutineRenderer.stepRequiredActives(_ctx.step);
     const hasReq = p => req.some(a => RoutineRenderer.productHasActive(p, a));
