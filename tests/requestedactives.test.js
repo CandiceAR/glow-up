@@ -25,7 +25,7 @@ const ctx = { console: { log() {}, warn() {}, error() {}, info() {} }, window: {
   Subscription: { canAccess: () => true, getPlan: () => 'glowplus', canGenerateRoutine: () => true } };   // tout est gratuit : la routine du soir s'affiche en entier
 vm.createContext(ctx);
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
-load('js/rulesEngine.js'); load('js/skinConcern.js'); load('js/routineRenderer.js');
+load('js/rulesEngine.js'); load('js/skinConcern.js'); load('js/skinpedia.js'); load('js/routineRenderer.js');
 vm.runInContext('globalThis.RE = RulesEngine; globalThis.RR = RoutineRenderer;', ctx);
 
 (async () => {
@@ -120,6 +120,20 @@ vm.runInContext('globalThis.RE = RulesEngine; globalThis.RR = RoutineRenderer;',
     check(nom + ' : les ' + produits + ' produits choisis sont bien affichés dans les étapes (' + absents + ' absents)', absents === 0, exemple);
     check(nom + ' : chaque produit coché dans « Ce que tu as demandé » est un produit de la routine (' + coches + ' cochés, ' + cochesAbsentes + ' hors routine)', cochesAbsentes === 0 && coches > 0);
   });
+
+  console.log('\n── « Comprendre … » met en avant la molécule demandée ──');
+  const explain = html => [...html.matchAll(/Comprendre <strong>([^<]+)<\/strong>/g)].map(m => m[1]);
+  let okLink = 0, nLink = 0;
+  for (let i = 0; i < 20; i++) {
+    run(Object.assign({ freeText: ASK }, SENS), 'cmp' + i);
+    holder.innerHTML = ''; ctx.RR.renderResults();
+    const names = explain(holder.innerHTML);
+    nLink++; const low = names.map(n => n.toLowerCase()); if (low.includes('acide hyaluronique') && low.includes('céramides')) okLink++;
+  }
+  check('demande « acide hyaluronique ET céramides » : les deux molécules apparaissent dans les liens « Comprendre … » (' + okLink + '/' + nLink + ')', okLink === nLink);
+  run(Object.assign({}, SENS), 'sansdemande');
+  holder.innerHTML = ''; ctx.RR.renderResults();
+  check('sans demande : le choix de molécule du lien « Comprendre … » reste celui d’avant (aucune erreur)', explain(holder.innerHTML).length > 0);
 
   console.log('\n── Autres cas ──');
   const nothing = run({}, 'x1'), nothing2 = run({ freeText: 'Peau très sensible, je suis fatiguée' }, 'x1');

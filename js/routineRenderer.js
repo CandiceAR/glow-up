@@ -1107,7 +1107,7 @@ const RoutineRenderer = (() => {
           </div>
         </a>
         ${(typeof Skinpedia !== 'undefined' && Skinpedia.renderRoutineImprovement && !product.custom)
-            ? Skinpedia.renderRoutineImprovement(product, (step && step.step) || null, 0) : ''}
+            ? Skinpedia.renderRoutineImprovement(product, (step && step.step) || null, 0, _askedSkinpediaIds(product, step)) : ''}
         <div class="premium-card-ctas">
           ${canCompare ? `<a class="pc-cta pc-cta--compare" href="${compareUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Comparer les prix</a>` : ''}
           <a class="pc-cta pc-cta--buy" href="${url}" target="_blank" rel="noopener nofollow${isAffiliate ? ' sponsored' : ''}"
@@ -1170,6 +1170,19 @@ const RoutineRenderer = (() => {
     for (const a of ACTIVES) if (a.k.some(kw => hay.includes(kw))) found.push(a);
     return found.slice(0, 6);
   }
+  // Molécules DEMANDÉES que ce produit contient (celles exigées pour son étape d'abord), au format des fiches Skinpedia :
+  // le lien « Comprendre … » sous le produit parle alors de la molécule que la personne a demandée.
+  const _SKINPEDIA_ID = { hyaluronic: 'hyaluronic-acid', ceramide: 'ceramides', niacinamide: 'niacinamide', vitaminec: 'vitamin-c', retinoid: 'retinol', peptide: 'peptides' };
+  function _askedSkinpediaIds(product, step) {
+    try {
+      const wanted = _wantedActives();
+      if (!wanted.length || !product) return [];
+      const must = (step && Array.isArray(step.mustHave)) ? step.mustHave : [];
+      const order = [...must.filter(a => wanted.includes(a)), ...wanted.filter(a => !must.includes(a))];
+      return order.filter(a => _productHasActive(product, a)).map(a => _SKINPEDIA_ID[a]).filter(Boolean);
+    } catch (e) { return []; }
+  }
+
   // ─── « Ce que tu as demandé » : chaque molécule écrite dans « Autre chose à me dire » est-elle dans la routine ? ───
   // Coche uniquement si un produit PLACÉ dans la routine la contient vraiment (liste d'ingrédients ou fiche) ; sinon le dit franchement.
   function _renderRequestedRecap() {

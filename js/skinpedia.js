@@ -437,8 +437,21 @@ const Skinpedia = (() => {
   };
 
   // ─── Bloc "Ce que tu verras" pour les étapes de routine ──────
-  function renderRoutineImprovement(product, stepType, molIdx) {
+  // preferredIds (facultatif) : molécules que la personne a DEMANDÉES et que ce produit contient vraiment (ids Skinpedia, la plus
+  // importante d'abord) : « Comprendre … » met alors EN AVANT la molécule demandée, pas une autre du produit.
+  function renderRoutineImprovement(product, stepType, molIdx, preferredIds) {
     if (!product) return '';
+    const asked = (Array.isArray(preferredIds) ? preferredIds : []).map(id => DATA.find(x => x.id === id)).find(x => x && x.tier !== 'caution');
+    if (asked) {
+      return `
+      <div class="step-improvement" onclick="event.stopPropagation(); Skinpedia.openModal('${asked.id}')">
+        <span class="step-improvement-icon">${asked.icon || '🔎'}</span>
+        <div class="step-improvement-text">
+          Comprendre <strong>${asked.name}</strong>
+          <span class="step-improvement-more">Skinpedia →</span>
+        </div>
+      </div>`;
+    }
 
     // 1. Détection : on privilégie les actifs clés du produit (ingredientTags),
     //    puis l'INCI, le nom et la description → identifie la molécule principale.
