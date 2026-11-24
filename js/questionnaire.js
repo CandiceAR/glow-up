@@ -263,6 +263,14 @@ const Questionnaire = (() => {
       subtitle: 'On part de ta routine actuelle. On garde ce qui te va, on remplace seulement ce qui ne convient pas. (Facultatif)'
     },
 
+    // Q-ville — Ville (facultatif) : météo du jour pour « Ma peau aujourd'hui ». On ne garde que le nom de la ville.
+    {
+      id: 'q-city', key: 'city', type: 'city',
+      question: '📍 Dans quelle ville vis-tu ?',
+      subtitle: 'Facultatif — Glow Up adapte tes conseils à la météo du jour (UV, froid, chaleur, pollution).',
+      required: false, skipIf: null
+    },
+
     // Q15 — Champ libre
     {
       id: 'q15', key: 'freeText', type: 'textarea',
@@ -629,6 +637,7 @@ const Questionnaire = (() => {
       case 'face-map':  return _renderFaceMap(q);
       case 'photo-step':return _renderPhotoStep(q);
       case 'textarea':  return _renderTextarea(q);
+      case 'city':      return (typeof DailySkin !== 'undefined') ? DailySkin.cityFieldHtml('dsQCity', true) : '';
       case 'current-routine': return _renderCurrentRoutine(q);
       case 'prefs-group':     return _renderPrefsGroup(q);
       default:          return '';

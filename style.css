@@ -10207,6 +10207,23 @@ em { font-style: italic; color: var(--label); }
 /* Ta peau : lignes */
 .pf-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--sand); font-size: 14px; }
 .pf-row:first-of-type { border-top: none; }
+.pf-row--stack { flex-direction: column; align-items: stretch; }
+.ds-city { display: flex; flex-direction: column; gap: 8px; }
+.ds-city-input { min-height: 0; height: auto; padding: 12px; font-size: 16px; }
+.ds-city-sug { display: flex; flex-direction: column; }
+.ds-city-opt { text-align: left; background: #fff; border: 1px solid var(--sand); border-top: none; padding: 12px; font-size: 15px; cursor: pointer; }
+.ds-city-opt:first-child { border-top: 1px solid var(--sand); }
+.ds-city-hint { margin: 0; font-size: 0.78rem; color: var(--muted); }
+.ds-city-clear { align-self: flex-start; background: none; border: none; color: var(--muted); text-decoration: underline; font-size: 0.82rem; cursor: pointer; padding: 0; }
+.ds-card { background: var(--cream); border: 1px solid var(--sand); border-radius: var(--radius); padding: 16px 18px; margin: 0 0 16px; }
+.ds-card-h { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 4px; }
+.ds-card-line { margin: 0 0 8px; font-weight: 600; color: var(--charcoal); }
+.ds-advices { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 12px; }
+.ds-advice-t { margin: 0 0 2px; font-size: 0.95rem; color: var(--charcoal); }
+.ds-advice-why { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
+.ds-prod { margin: 4px 0 0; font-size: 0.85rem; }
+.ds-card-ok { margin: 0; font-size: 0.9rem; color: var(--muted); }
+.ds-invite-btn { margin-top: 4px; }
 .pf-row-l { color: var(--muted); flex-shrink: 0; }
 .pf-row-v { color: var(--charcoal); font-weight: 600; text-align: right; }
 

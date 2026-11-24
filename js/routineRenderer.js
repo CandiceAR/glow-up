@@ -651,6 +651,9 @@ const RoutineRenderer = (() => {
         ${typeof RoutineEdit !== 'undefined' ? '<button type="button" class="btn btn-outline re-open-btn" onclick="RoutineEdit.open()">✏️ Modifier ma routine</button>' : ''}
       </div>
 
+      <!-- ☀️ Ma peau aujourd'hui : ajustement du jour (météo), ajouté sans toucher à la routine de base -->
+      ${typeof DailySkin !== 'undefined' ? DailySkin.placeholder() : ''}
+
       ${lowBudget ? `<div class="routine-budget-notice">🌱 Routine essentielle · Budget serré · ${lowCount} produits${totalNow > 0 ? ' · ' + totalNow.toFixed(2).replace('.', ',') + ' €' : ''}</div>` : ''}
 
       ${renderWarnings(routine.warnings, hasRetinol)}
@@ -711,6 +714,7 @@ const RoutineRenderer = (() => {
       ${renderDebugLog(routine.log)}
     `;
     if (typeof Contest !== 'undefined') Contest.mount();
+    try { if (typeof DailySkin !== 'undefined') DailySkin.mount(); } catch (e) { /* la routine s'affiche sans la carte */ }
   }
 
   // Bandeau vitrine Premium (résultats, non-abonnées) — au pic d'intention
