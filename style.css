@@ -1239,6 +1239,17 @@ em { font-style: italic; color: var(--label); }
   border: 1px solid var(--sand);
 }
 
+.routine-savings {
+  background: var(--cream);
+  border: 1px solid var(--sand);
+  border-radius: var(--radius);
+  padding: 14px 18px;
+  margin: 0 0 16px;
+  font-size: 0.92rem;
+  color: var(--charcoal);
+}
+.routine-savings-detail { display: block; margin-top: 4px; font-size: 0.78rem; color: var(--muted, #6b625c); line-height: 1.4; }
+
 .routine-warnings {
   background: rgba(230,126,34,0.06);
   border: 1px solid rgba(230,126,34,0.2);

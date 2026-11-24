@@ -253,12 +253,13 @@ const ScanProduct = (() => {
         ${_vFlagship(f)}
 
         ${r.note ? `<div class="scan-note">⚠️ ${r.note}</div>` : ''}
+        ${(f.missingNotes || []).map(m => `<div class="scan-note scan-note--soft">🎯 ${_esc(m)}</div>`).join('')}
         ${f.fragranceNote && f.fragranceNote !== r.note ? `<div class="scan-note scan-note--soft">🌸 ${_esc(f.fragranceNote)}</div>` : ''}
 
         ${offer ? `
           <div class="scan-block scan-replace">
             <h3 class="scan-block-h">🔁 Veux-tu le remplacer ?</h3>
-            <p class="scan-line">Ce produit fait doublon avec <strong>« ${_esc(f.replacesLabel || 'ton produit actuel')} »</strong>, déjà dans ta routine${f.slotState === 'suggestion' ? ' (proposé par Glow Up)' : ''}. Tu peux le remplacer : ta routine sera modifiée et enregistrée.</p>
+            <p class="scan-line">Ce produit ${f.slotKind === 'actifs' ? 'fait doublon avec' : 'joue le même rôle que'} <strong>« ${_esc(f.replacesLabel || 'ton produit actuel')} »</strong>, déjà dans ta routine${f.slotState === 'suggestion' ? ' (proposé par Glow Up)' : ''}. Tu peux le remplacer : ta routine sera modifiée et enregistrée.</p>
             <button class="btn btn-dark scan-cta" onclick="ScanProduct.addToRoutine()">✓ Oui, le remplacer dans ma routine</button>
             <button class="btn btn-outline scan-cta" onclick="ScanProduct.reset()">Non, garder ma routine telle quelle</button>
           </div>` : ''}
@@ -526,7 +527,7 @@ const ScanProduct = (() => {
   // Actifs lus dans une liste INCI → [{ id, fr }]
   function _actifsFromList(list) {
     const A = _A(); if (!A || !Array.isArray(list) || !list.length) return [];
-    try { return A.detect(list).map(x => ({ id: x.id, fr: x.fr })); } catch (e) { return []; }
+    try { return A.detect(list).map(x => ({ id: x.id, fr: x.fr, pos: x.pos })); } catch (e) { return []; }
   }
   // Actifs reconnus dans un texte libre (nom du produit, mots-clés du catalogue, actifs « connus » de la marque)
   function _actifsFromText(txt) {
@@ -561,7 +562,7 @@ const ScanProduct = (() => {
     const r = await _post('/api/inci', { mode: 'scan', brand: prod.brand || '', name: prod.name || '' }, 40000);
     const d = r.ok && r.data;
     if (d && d.found && Array.isArray(d.inciList) && d.inciList.length >= 8) {
-      const actifs = Array.isArray(d.actifs) ? d.actifs.map(a => ({ id: a.id, fr: a.fr })) : _actifsFromList(d.inciList);
+      const actifs = Array.isArray(d.actifs) ? d.actifs.map(a => ({ id: a.id, fr: a.fr, pos: a.pos })) : _actifsFromList(d.inciList);
       return _compo(d.confidence === 'high' ? 'verified' : 'probable', { actifs, list: d.inciList, fragrance: d.fragrance || { parfum: false, allergens: [] },
         own, via: 'recherche', date: d.retrievedAt || '' });
     }
@@ -621,7 +622,7 @@ const ScanProduct = (() => {
                 :                              "Non, ce produit n'est pas idéal pour toi";
     const reasons = [];
     if ((facts.addresses || []).length) reasons.push('Il répond à ' + facts.addresses.join(', ') + '.');
-    if (facts.replaceOffer && facts.replacesLabel) reasons.push('Il fait doublon avec « ' + facts.replacesLabel + ' » : tu peux le remplacer dans ta routine.');
+    if (facts.replaceOffer && facts.replacesLabel) reasons.push((facts.slotKind === 'actifs' ? 'Il fait doublon avec « ' : 'Il joue le même rôle que « ') + facts.replacesLabel + ' » : tu peux le remplacer dans ta routine.');
     (facts.conflicts || []).forEach(c => reasons.push(c));
     if (facts.safety)                   reasons.push(facts.safety);
     if (facts.basic) reasons.unshift("C'est un produit de base de la routine : il ne cible pas un besoin précis, il a un rôle (nettoyer, tonifier ou protéger).");
@@ -676,7 +677,20 @@ const ScanProduct = (() => {
 
   // Étape de la routine où le produit scanné irait : étape libre > suggestion de Glow Up > produit déjà choisi par elle.
   // state : 'empty' (étape libre) | 'suggestion' (suggestion Glow Up, remplaçable sans doublon) | 'mine' (son produit)
-  function _slotFor(prod, prodActives, preferSection) {
+  // Doublon d'actif CONFIRMÉ par les listes d'ingrédients : un même actif parmi les 10 premiers ingrédients des deux produits.
+  // Sans liste d'un côté, ou sans actif commun en tête de liste : pas de doublon (on ne l'affirme jamais sans preuve).
+  function _sharedKeyActive(myActifs, otherProd) {
+    try {
+      const A = _A(); const list = otherProd && Array.isArray(otherProd.inciNormalized) && (!otherProd.inciVerificationStatus || otherProd.inciVerificationStatus === 'verified') ? otherProd.inciNormalized : null;
+      if (!A || !list || list.length < 8) return null;
+      // les actifs « de confort » (panthénol, vitamine E, adénosine, squalane…) ne comptent pas comme actif principal
+      const comfort = new Set(A.ACTIFS.filter(x => x.maxPos).map(x => x.id));
+      const theirs = new Map(A.detect(list).filter(x => x.pos <= 10 && !comfort.has(x.id)).map(x => [x.id, x]));
+      const mine = (myActifs || []).filter(x => x.pos && x.pos <= 10 && !comfort.has(x.id) && theirs.has(x.id));
+      return mine.length ? mine[0].fr : null;
+    } catch (e) { return null; }
+  }
+  function _slotFor(prod, prodActives, preferSection, myActifs) {
     try {
       if (typeof RoutineRenderer === 'undefined' || !RoutineRenderer.resolveSection) return null;
       const cat = _normStep(prod.category || 'other');
@@ -701,11 +715,17 @@ const ScanProduct = (() => {
           }
           const have = txt ? _actives(txt) : {};
           const same = actKeys.some(k => have[k]);
-          // Un produit déjà choisi par elle, d'un autre type d'actif (ex. 2e sérum différent) : on ne le remplace pas
-          if (state === 'mine' && !same && !SINGLE.includes(cat)) return;
+          // Sérum / soin ciblé : « doublon » seulement si les listes d'ingrédients des DEUX produits confirment un même actif en tête de liste.
+          // Sinon ce n'est pas un doublon : le produit s'ajoute, il ne remplace rien.
+          let shared = null;
+          if (!SINGLE.includes(cat) && state !== 'empty') {
+            const slotProd = row.product || (row.kept && row.kept.id ? ((AppState.products && AppState.products.catalog) || []).find(c => c.id === row.kept.id) : null);
+            shared = _sharedKeyActive(myActifs, slotProd);
+            if (!shared) return;
+          }
           const score = state === 'empty' ? 0 : (state === 'suggestion' ? (same ? 1 : 2) : (same ? 3 : 4));
           const rank = secs.indexOf(section) * 10 + score;      // la section préférée passe d'abord
-          if (!best || rank < best.rank) best = { rank, key: row.key, label: label || row.step.label, state, section, pos: i + 1, same };
+          if (!best || rank < best.rank) best = { rank, key: row.key, label: label || row.step.label, state, section, pos: i + 1, same, shared, kind: SINGLE.includes(cat) ? 'role' : 'actifs' };
         });
         if (best && best.rank < 10) break;                       // trouvé dans la section préférée
       }
@@ -777,8 +797,8 @@ const ScanProduct = (() => {
     // 6) Moment + position réelle dans la routine
     const place = _placeInRoutine(prod, prodActives);
     // Étape visée dans la routine (libre / suggestion Glow Up / produit déjà choisi par elle)
-    const slot = _slotFor(prod, prodActives, place.section);
-    let slotState = null;
+    const slot = _slotFor(prod, prodActives, place.section, compo.actifs);
+    let slotState = null, slotKind = null, slotActive = '';
     if (slot) {
       const sl = slot.section === 'soir' ? 'du soir' : 'du matin';
       slotState = slot.state;
@@ -786,12 +806,17 @@ const ScanProduct = (() => {
       if (slot.state === 'empty') {
         place.replacesLabel = null;
         place.stepText = `L'étape ${slot.pos} de ta routine ${sl} est libre : il sera ajouté ici.`;
-      } else if (slot.state === 'suggestion') {
-        duplicateOf = '« ' + slot.label + ' », proposé dans ta routine';
-        place.stepText = `Il ferait doublon avec « ${slot.label} » (étape ${slot.pos} de ta routine ${sl}, proposé par Glow Up) : tu peux le remplacer, mais garde un seul des deux.`;
       } else {
-        duplicateOf = '« ' + slot.label + ' » que tu utilises déjà';
-        place.stepText = `Il ferait doublon avec « ${slot.label} » (étape ${slot.pos} de ta routine ${sl}) : tu peux le remplacer, mais garde un seul des deux.`;
+        // « doublon » = même actif confirmé par les listes d'ingrédients ; « même rôle » = nettoyant / crème / SPF qui se remplacent
+        const mine = slot.state === 'mine';
+        const where = `étape ${slot.pos} de ta routine ${sl}${mine ? '' : ', proposé par Glow Up'}`;
+        slotKind = slot.kind; slotActive = slot.shared || '';
+        if (slot.kind === 'actifs') {
+          duplicateOf = '« ' + slot.label + (mine ? ' » que tu utilises déjà' : ' », proposé dans ta routine');
+          place.stepText = `Il fait doublon avec « ${slot.label} » (${where}) : les deux contiennent ${slot.shared} parmi leurs premiers ingrédients. Tu peux le remplacer, mais garde un seul des deux.`;
+        } else {
+          place.stepText = `Il joue le même rôle que « ${slot.label} » (${where}) : tu peux le remplacer, mais garde un seul des deux.`;
+        }
       }
     } else if (place.replaceKey) { place.replaceKey = null; place.replacesLabel = null; }
 
@@ -813,6 +838,27 @@ const ScanProduct = (() => {
       if (pregnant) fragranceNote = 'Il contient ' + what + ' : par prudence pendant la grossesse, demande l’avis de ton médecin ou de ta sage-femme avant de l’utiliser.';
       else if (sensitive) fragranceNote = 'Il contient ' + what + ' : sur une peau sensible, fais d’abord un petit test sur le poignet ou derrière l’oreille.';
       else fragranceNote = 'Il contient ' + what + ' : sans souci pour la plupart des peaux, à éviter seulement si la tienne réagit facilement.';
+    }
+    // Objectif / besoin du profil dont l'actif de référence n'est PAS dans la liste d'ingrédients (dite seulement si la liste est vérifiée)
+    // Ex. « Rides & ridules » → rétinoïde. Jamais pour un produit de base, jamais un rétinoïde pour une femme enceinte ou trop jeune.
+    const missingNotes = [];
+    if (activesVerified && !isBasic && Array.isArray(compo.list) && compo.list.length >= 8 && typeof SkinConcern !== 'undefined') {
+      try {
+        const ageForRef = (typeof AgeGuard !== 'undefined' && AgeGuard.age) ? AgeGuard.age(a) : null;
+        const tags = a.concerns || a.complexes || [];
+        const holder = { inciNormalized: compo.list.map(x => _norm(x)), ingredientTags: [], actives: [] };
+        SkinConcern.concernsForTags(tags).forEach(k => {
+          const prim = ((SkinConcern.RULES[k] || {}).primary || []);
+          if (missingNotes.length >= 2 || !prim.length || prim[0] === 'spf') return;
+          if (prim.some(p => SkinConcern.hasActive(holder, p))) return;                   // un actif de référence est présent : rien à signaler
+          if (prim[0] === 'retinoid') {
+            if (pregnant) return;
+            if (typeof AgeGuard !== 'undefined' && AgeGuard.isRestricted) { const rr = AgeGuard.isRestricted({ name: 'rétinol', ingredientTags: ['retinol'] }, ageForRef); if (rr && rr.restricted) return; }
+          }
+          const c = SkinConcern.concern(k);
+          missingNotes.push('Pour « ' + ((c && c.label) || k) + ' », l’actif de référence (' + (SkinConcern.ACTIVE_LABEL[prim[0]] || prim[0]) + ') n’est pas dans la liste d’ingrédients de ce produit.');
+        });
+      } catch (e) {}
     }
     // Précaution (jamais un fait) : l'IA a cité de mémoire un actif sensible alors que nous ne l'avons pas vérifié
     let aiCaution = null;
@@ -849,8 +895,8 @@ const ScanProduct = (() => {
       flagship = { have, all: FLAGSHIP_35.map(f => f[1]) };
     }
     return { verdict, addresses, duplicateOf, conflicts, safety, moment: compo.moment || place.moment, stepText: place.stepText, section: place.section, pos: place.pos,
-             basic: isBasic, kindFr: _kindFr(prod), replaceKey: place.replaceKey || null, replacesLabel: place.replacesLabel || null,
-             activesVerified, level: compo.level, compoDate: compo.date || '', compoVia: compo.via || '',
+             basic: isBasic, kindFr: _kindFr(prod), replaceKey: place.replaceKey || null, replacesLabel: place.replacesLabel || null, slotKind, slotActive,
+             missingNotes, activesVerified, level: compo.level, compoDate: compo.date || '', compoVia: compo.via || '',
              keyActives: compo.actifs.map(x => x.fr).concat((compo.extras || []).map(x => x.fr)),
              actifsDetail: compo.actifs.concat(compo.extras || []), fragranceNote, flagship,
              // pas de proposition « remplacer » tant que le verdict n'est pas établi

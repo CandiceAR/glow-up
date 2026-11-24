@@ -248,7 +248,8 @@ const RoutineRenderer = (() => {
   const LOW_BUDGET_PRICE_CAPS = {
     cleanser:    15,
     moisturizer: 20,
-    spf:         17
+    spf:         17,
+    treatment:   20     // sérum du soir (rétinol) en petit budget
   };
 
   // ─── Trouver le meilleur produit pour une étape ───────────────
@@ -523,15 +524,15 @@ const RoutineRenderer = (() => {
     return months + ' mois';
   }
 
-  function renderGlobalTotal(routine, isLocked) {
+  function renderGlobalTotal(routine, isLocked, noteOverride) {
     const { total, duration } = _computeGlobalTotal(routine);
     if (total <= 0) return '';
 
     const perMonth   = (total / duration).toFixed(0);
     const durLabel   = _durationLabel(duration);
-    const routineNote = isLocked
+    const routineNote = noteOverride || (isLocked
       ? 'Routine du matin uniquement'
-      : 'Routine matin + soir complète';
+      : 'Routine matin + soir complète');
 
     return `
       <div class="routine-global-total">
@@ -620,7 +621,12 @@ const RoutineRenderer = (() => {
       : _filterSpfIfIncluded(routine.matin || []);
     // Titres cohérents avec les produits réellement choisis (pas de « rétinol » sans rétinol)
     try { _alignStepsWithProducts(matnSteps, 'matin'); _alignStepsWithProducts(routine.soir, 'soir'); } catch (e) { console.warn('[Routine] alignement titres:', e.message); }
-    const hasRetinol = _routineHasRetinol({ matin: matnSteps, soir: routine.soir });
+    // Petit budget : le soir = nettoyant + crème du matin, plus le sérum rétinol quand la routine en prévoit un (il est affiché, compté et expliqué)
+    const lowSoir = lowBudget ? _lowBudgetSoirStep() : null;
+    const soirForTotal = lowBudget ? (lowSoir ? [lowSoir] : []) : routine.soir;
+    const hasRetinol = _routineHasRetinol({ matin: matnSteps, soir: soirForTotal });
+    const totalNow = _computeGlobalTotal({ ...routine, matin: matnSteps, soir: soirForTotal }).total;
+    const lowCount = matnSteps.length + (lowSoir ? 1 : 0);
 
     container.innerHTML = `
       <div class="results-header">
@@ -631,7 +637,7 @@ const RoutineRenderer = (() => {
         ${typeof RoutineEdit !== 'undefined' ? '<button type="button" class="btn btn-outline re-open-btn" onclick="RoutineEdit.open()">✏️ Modifier ma routine</button>' : ''}
       </div>
 
-      ${lowBudget ? `<div class="routine-budget-notice">🌱 Routine essentielle · Budget serré · Max ~40 € pour les 3 produits</div>` : ''}
+      ${lowBudget ? `<div class="routine-budget-notice">🌱 Routine essentielle · Budget serré · ${lowCount} produits${totalNow > 0 ? ' · ' + totalNow.toFixed(2).replace('.', ',') + ' €' : ''}</div>` : ''}
 
       ${renderWarnings(routine.warnings, hasRetinol)}
 
@@ -648,7 +654,8 @@ const RoutineRenderer = (() => {
       ${_renderAssociationsBlock()}
 
       <!-- Total global -->
-      ${renderGlobalTotal({ ...routine, matin: matnSteps }, isLocked)}
+      ${renderGlobalTotal({ ...routine, matin: matnSteps, soir: soirForTotal }, isLocked, lowBudget ? (lowSoir ? 'Routine du matin + sérum du soir' : 'Routine du matin') : null)}
+      ${_renderSavingsLine(totalNow)}
 
       <!-- ✅ GRATUIT : Routine du matin complète -->
       <div class="free-section-label">
@@ -664,7 +671,7 @@ const RoutineRenderer = (() => {
 
       <!-- 🔒 PREMIUM : Routine du soir -->
       ${lowBudget
-        ? renderLowBudgetSoir()
+        ? renderLowBudgetSoir(lowSoir, hasRetinol)
         : isLocked
           ? renderLockedSection('Routine du soir', routine.soir, '🌙')
           : renderRoutineSection('Routine du soir', routine.soir, '🌙', hasRetinol)}
@@ -1771,7 +1778,11 @@ const RoutineRenderer = (() => {
   }
 
   // ─── Routine du soir simplifiée pour petit budget ─────────────
-  function renderLowBudgetSoir() {
+  function renderLowBudgetSoir(retStep, hasRetinol) {
+    if (retStep) {
+      return renderRoutineSection('Routine du soir', [retStep], '🌙', hasRetinol) + `
+        <div class="routine-budget-soir-tip"><p>💡 <strong>Le soir avec un petit budget :</strong> nettoie avec ton nettoyant du matin, applique ce sérum, puis ta crème du matin. Un seul produit en plus.</p></div>`;
+    }
     return `
       <div class="routine-section">
         <div class="routine-section-header">
@@ -1783,6 +1794,34 @@ const RoutineRenderer = (() => {
           <p style="margin-top:8px;font-size:0.8rem;color:var(--muted);">Quand tu es prête à investir davantage, une routine du soir dédiée peut inclure un sérum actif ciblé.</p>
         </div>
       </div>`;
+  }
+
+  // Sérum rétinol du soir choisi par la routine (petit budget) : l'étape à afficher, sinon null
+  function _lowBudgetSoirStep() {
+    try {
+      const row = (resolveSection('soir') || []).find(r => !r.removed && !r.kept && r.product && _productHasActive(r.product, 'retinoid'));
+      return row ? row.step : null;
+    } catch (e) { return null; }
+  }
+
+  // Économie : produits actuels À REMPLACER dont le prix est vérifié et daté, moins le total de la routine. Jamais sans preuve.
+  function _renderSavingsLine(routineTotal) {
+    try {
+      if (typeof CurrentRoutine === 'undefined' || !CurrentRoutine.list || !(routineTotal > 0)) return '';
+      const cat = (AppState.products && AppState.products.catalog) || [];
+      let sum = 0, unknown = 0; const counted = [];
+      CurrentRoutine.list().forEach(e => {
+        let ev = null; try { ev = CurrentRoutine.evaluate(e); } catch (x) {}
+        if (!ev || ev.verdict !== 'replace') return;
+        const p = e.id ? cat.find(c => c.id === e.id) : null;
+        if (p && p.price > 0 && p.priceVerified === true && p.priceRetrievedAt) { sum += p.price; counted.push(((p.brand && !p.name.toLowerCase().startsWith(p.brand.toLowerCase())) ? p.brand + ' ' : '') + p.name + ' : ' + p.price.toFixed(2).replace('.', ',').replace(',00', '') + ' €'); }
+        else unknown++;
+      });
+      const save = sum - routineTotal;
+      if (!counted.length || save < 1) return '';
+      const eur = v => v.toFixed(2).replace('.', ',').replace(',00', '') + ' €';
+      return `<div class="routine-savings">💸 <strong>Tu économises ${unknown ? 'au moins ' : ''}${eur(save)}</strong> par rapport à tes produits actuels à remplacer.<span class="routine-savings-detail">Comptés (prix vérifiés) : ${counted.map(x => x.replace(/&/g, '&amp;').replace(/</g, '&lt;')).join(' ; ')}. Cette routine : ${eur(routineTotal)}.</span></div>`;
+    } catch (e) { return ''; }
   }
 
   // ─── Retinol présent dans la routine ? ───────────────────────

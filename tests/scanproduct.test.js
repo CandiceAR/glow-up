@@ -114,6 +114,56 @@ const ANS = { skinType: 'seche', ageGroup: '40+', complexes: ['rides', 'deshydra
   const html3 = await scanFlow(ANS, { brand: 'Marque Inconnue', name: 'Produit Mystère', category: 'serum' });
   check('produit sans aucune info : l\'écran propose quand même le moment d\'usage, le dupe et un autre scan', /Comment l'utiliser/.test(html3) && /Trouver un dupe moins cher/.test(html3) && /Scanner un autre produit/.test(html3) && !/Actifs non vérifiés/.test(html3));
 
+  console.log('\n── Noms plus longs : reconnus (règle générale, pas codée pour un produit) ──');
+  const SPx = ctx.SameProduct;
+  check('Sisley « Huile Précieuse à la Rose Noire, Nutrition Anti-Âge, 25 ml » = la fiche « Huile Précieuse à la Rose Noire »', SPx.same({ brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire, Nutrition Anti-Âge, 25 ml' }, { brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire' }));
+  const long1 = await SP._findCompo({ brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire, Nutrition Anti-Âge, 25 ml', category: 'oil', keyActives: [] });
+  check('le scan reconnaît ce nom complet (fiche du catalogue)', long1.via === 'marque', long1.via);
+  check('autre marque : jamais le même produit', !SPx.same({ brand: 'Clarins', name: 'Huile Précieuse à la Rose Noire Nutrition Anti-Âge' }, { brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire' }));
+  check('un mot de variante en plus (Teinté, Intense…) : produit différent',
+    !SPx.same({ brand: 'La Roche-Posay', name: 'Effaclar Duo Unifiant Teinté' }, { brand: 'La Roche-Posay', name: 'Effaclar Duo Unifiant' }) &&
+    !SPx.same({ brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire Nutrition Anti-Âge Intense' }, { brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire' }));
+  check('un pourcentage ou un nombre en plus : produit différent', !SPx.same({ brand: 'The Ordinary', name: 'Niacinamide 10% Zinc 1% Sérum 30' }, { brand: 'The Ordinary', name: 'Niacinamide 10% Zinc 1% Sérum' }));
+
+  console.log('\n── « Doublon » : seulement si les listes d’ingrédients le confirment ──');
+  const mk = (id, name, inci, cat) => ({ id, brand: 'Marque T', name, category: cat || 'serum', price: 20, inciNormalized: inci, inciVerificationStatus: 'verified', ingredientTags: [], active: true });
+  const fill = ['glycerin', 'propanediol', 'xanthan gum', 'phenoxyethanol', 'caprylyl glycol', 'carbomer'];
+  const NIA_A = mk('zt1', 'Sérum Niacinamide A', ['aqua', 'niacinamide'].concat(fill, ['panthenol']));
+  const NIA_B = mk('zt2', 'Sérum Éclat B', ['aqua', 'glycerin', 'niacinamide'].concat(fill.slice(1), ['tocopherol']));
+  const HA_C = mk('zt3', 'Sérum Hydra C', ['aqua', 'sodium hyaluronate'].concat(fill, ['panthenol']));
+  const ctx3 = makeCtx(ANS); ctx3.AppState.products.catalog.push(NIA_A, NIA_B, HA_C);
+  const slotWith = prod => { ctx3.RoutineRenderer = { resolveSection: sec => (sec === 'soir' ? [{ step: { step: 'serum', label: 'Sérum' }, key: 'soir|serum|0', product: prod }] : []) }; };
+  const NIA_PROD = { brand: 'Marque T', name: 'Sérum Niacinamide A', category: 'serum', keyActives: [] };
+  slotWith(NIA_B);
+  const cNiaA = await ctx3.SP._findCompo(NIA_PROD);
+  const fD = ctx3.SP.computeFacts(NIA_PROD, cNiaA);
+  check('deux sérums avec la niacinamide en tête de liste : « doublon », avec l’actif cité', fD.slotKind === 'actifs' && /fait doublon/.test(fD.stepText) && /Niacinamide/.test(fD.stepText), fD.stepText);
+  slotWith(HA_C);
+  const fN = ctx3.SP.computeFacts(NIA_PROD, cNiaA);
+  check('sérums sans actif commun en tête de liste : PAS de doublon, le produit s’ajoute', !fN.slotKind && !fN.replaceOffer && !/doublon/.test(fN.stepText || ''), fN.stepText);
+  const anrC = await ctx3.SP._findCompo({ brand: 'Estée Lauder', name: 'Advanced Night Repair', category: 'serum', keyActives: [] });
+  slotWith({ id: 'zt9', brand: 'Marque T', name: 'Hyaluronic Serum', category: 'serum', inciNormalized: ['aqua', 'sodium hyaluronate'].concat(fill, ['panthenol']), inciVerificationStatus: 'verified', ingredientTags: ['hyaluronique'] });
+  const fA = ctx3.SP.computeFacts({ brand: 'Estée Lauder', name: 'Advanced Night Repair', category: 'serum', keyActives: [] }, anrC);
+  check('ANR (acide hyaluronique en 12e position) face à un sérum hyaluronique : pas de doublon', !fA.slotKind && !/doublon/.test(fA.stepText || ''), fA.stepText);
+  slotWith(Object.assign({}, NIA_B, { inciNormalized: undefined }));
+  const fU = ctx3.SP.computeFacts(NIA_PROD, cNiaA);
+  check('liste d’ingrédients inconnue d’un côté : jamais de doublon affirmé', !fU.slotKind && !/doublon/.test(fU.stepText || ''));
+  ctx3.RoutineRenderer = { resolveSection: sec => (sec === 'matin' ? [{ step: { step: 'moisturizer', label: 'Crème' }, key: 'matin|moisturizer|0', product: NIA_B }] : []) };
+  const CREAM = { brand: 'Marque T', name: 'Sérum Niacinamide A', category: 'moisturizer', keyActives: [] };
+  const fR = ctx3.SP.computeFacts(CREAM, await ctx3.SP._findCompo(CREAM));
+  check('crème / nettoyant / SPF : on parle de « même rôle » (remplacement), pas de « doublon »', fR.slotKind === 'role' && /même rôle/.test(fR.stepText) && !/doublon/.test(fR.stepText), fR.stepText);
+
+  console.log('\n── Actif de référence absent de la liste (objectif rides) ──');
+  check('ANR : « Pour Rides & ridules, l’actif de référence (rétinoïde) n’est pas dans la liste d’ingrédients »', (f.missingNotes || []).some(m => /Rides & ridules/.test(m) && /rétinoïde/.test(m) && /n’est pas dans la liste/.test(m)), JSON.stringify(f.missingNotes));
+  const fPreg = makeCtx(Object.assign({}, ANS, { labels: ['grossesse'] })).SP.computeFacts({ brand: 'Estée Lauder', name: 'Advanced Night Repair', category: 'serum', keyActives: [] }, anr);
+  check('enceinte : jamais de suggestion de rétinoïde', !(fPreg.missingNotes || []).some(m => /rétinoïde/.test(m)), JSON.stringify(fPreg.missingNotes));
+  check('composition non vérifiée (huile Sisley) : aucune affirmation sur l’absence d’un actif', (fs1.missingNotes || []).length === 0);
+  const RET = { id: 'zt7', brand: 'Marque T', name: 'Sérum Rétinol Z', category: 'serum', inciNormalized: ['aqua', 'glycerin', 'retinol'].concat(fill), inciVerificationStatus: 'verified', ingredientTags: ['retinol'], active: true };
+  const ctx4 = makeCtx(ANS); ctx4.AppState.products.catalog.push(RET);
+  const RETP = { brand: 'Marque T', name: 'Sérum Rétinol Z', category: 'serum', keyActives: [] };
+  const fRet = ctx4.SP.computeFacts(RETP, await ctx4.SP._findCompo(RETP));
+  check('produit AVEC rétinol : rien à signaler pour l’objectif rides', !(fRet.missingNotes || []).some(m => /Rides & ridules/.test(m)), JSON.stringify(fRet.missingNotes));
+
   console.log('\n── ANR et huile Sisley : jamais proposés dans une routine ──');
   const refs = CAT.filter(p => /scan-references/.test(p.curatedBy || ''));
   check('les 2 fiches existent, avec « routineEligible: false »', refs.length === 2 && refs.every(p => p.routineEligible === false), refs.map(p => p.id).join(','));
