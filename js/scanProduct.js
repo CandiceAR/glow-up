@@ -65,7 +65,10 @@ const ScanProduct = (() => {
     licorice:   { what: 'Apaise et aide à unifier le teint.', skin: 'peaux sensibles ou avec taches', when: 'matin et soir' },
     bifida:     { what: 'Aide la peau à se réparer pendant la nuit et à mieux résister aux agressions.', skin: 'peaux fatiguées, ternes ou matures', when: 'matin et soir, surtout le soir' },
     baobab:     { what: 'Extrait de plante qui nourrit et protège.', skin: 'peaux sèches ou fatiguées', when: 'matin et soir' },
-    squalane:   { what: 'Huile légère qui nourrit sans graisser et adoucit.', skin: 'toutes les peaux, surtout sèches', when: 'matin et soir' }
+    squalane:   { what: 'Huile légère qui nourrit sans graisser et adoucit.', skin: 'toutes les peaux, surtout sèches', when: 'matin et soir' },
+    squalene:   { what: 'Huile légère présente naturellement dans la peau : elle nourrit et assouplit.', skin: 'peaux sèches ou matures', when: 'matin et soir' },
+    padina:     { what: 'Algue qui aide à lisser et à hydrater.', skin: 'peaux sèches ou fatiguées', when: 'matin et soir' },
+    avocado:    { what: 'Nourrissent et assouplissent la peau.', skin: 'peaux sèches', when: 'matin et soir' }
   };
   // Mots (FR/EN, sans accent) qui font reconnaître un actif dans un texte libre (nom du produit, actifs « connus » de la marque)
   const ACT_KW = {
@@ -555,7 +558,9 @@ const ScanProduct = (() => {
         let actifs = list ? _actifsFromList(list) : [];
         tags.forEach(t => { const id = TAG2ID[_norm(t).replace(/[^a-z0-9-]/g, '')]; if (id && !actifs.some(a => a.id === id)) actifs.push({ id, fr: (_A() && _A().ACTIFS.find(a => a.id === id) || {}).fr || id }); });
         const frag = (list && _A() && _A().fragranceOf) ? _A().fragranceOf(list) : { parfum: false, allergens: [] };
-        return _compo('verified', { actifs, tags, list: list || [], fragrance: frag, own, via: 'catalogue', date: own.inciLastVerifiedAt || '' });
+        const ki = own.knownInfo || null;   // moment d'usage donné par la marque (fiche)
+        const moment = ki && ki.moment ? (ki.moment.charAt(0).toUpperCase() + ki.moment.slice(1) + (ki.dropsPerUse ? ' (' + ki.dropsPerUse + ')' : '')) : '';
+        return _compo('verified', { actifs, tags, list: list || [], fragrance: frag, essentialOils: !!own.containsEssentialOils, moment, own, via: 'catalogue', date: own.inciLastVerifiedAt || '' });
       }
     }
     // 2) recherche automatique de la composition (compte nécessaire, comme pour les dupes)

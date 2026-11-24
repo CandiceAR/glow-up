@@ -26,9 +26,10 @@ const num = s => parseFloat(String(s).replace(',', '.'));
 (async () => {
   await ctx.RE.loadRules();
   const base = { skinType: 'normale', ageGroup: '30-40', complexes: ['rides'], concerns: ['rides'], objectives: 'anti-age', oiliness: 'normale', sensitivity: 'normale', labels: [] };
+  let catOverride = null;
   const run = (answers, seed, current, analysis) => {
     const { routine } = ctx.RE.evaluate(answers); routine.seed = seed;
-    ctx.AppState = { questionnaire: { answers: Object.assign({}, answers, { currentRoutine: current || [] }) }, routine, face: {}, products: { catalog: CAT.map(p => Object.assign({}, p)), recommended: [] }, routineChoice: 'skincare', routineAnalysis: analysis || null };
+    ctx.AppState = { questionnaire: { answers: Object.assign({}, answers, { currentRoutine: current || [] }) }, routine, face: {}, products: { catalog: (catOverride || CAT).map(p => Object.assign({}, p)), recommended: [] }, routineChoice: 'skincare', routineAnalysis: analysis || null };
     holder.innerHTML = ''; ctx.RR.renderResults();
     return strip(holder.innerHTML);
   };
@@ -72,5 +73,23 @@ const num = s => parseFloat(String(s).replace(',', '.'));
   check('seul un produit au prix non vérifié : aucune économie annoncée', !/Tu économises/.test(pC));
   const pD = run(low, 'lb0', [entry(anr)], ra([anr], ['adapted']));
   check('produit actuel « adapté » (on le garde) : aucune économie annoncée', !/Tu économises/.test(pD));
+  console.log('\n── Crème avec SPF 30 : pas de crème solaire en plus (moins de produits, moins de dépenses) ──');
+  const withOnly = id => CAT.filter(p => p.category !== 'moisturizer' || p.id === id);
+  const spfStepShown = page => /Protection solaire/.test(page) && /Routine du matin[\s\S]*Protection solaire/.test(page);
+  const count = page => (page.match(/Total routine \((\d+) produits?\)/) || [])[1];
+  catOverride = withOnly('m628');   // Nivea Q10 Power SPF30 : la seule crème possible
+  const p30 = run(low, 'sp1');
+  check('petit budget, crème SPF30 choisie : « Crème hydratante + SPF 30 », aucune étape protection solaire', /Crème hydratante \+ SPF 30/.test(p30) && !/Protection solaire/.test(p30) && count(p30) === '2', 'produits : ' + count(p30));
+  const p30m = run(Object.assign({}, base, { budget: 'medium' }), 'sp1');
+  check('budget moyen : même règle (pas de protection solaire en plus)', !/Protection solaire/.test(p30m) && /SPF 30/.test(p30m));
+  const p30h = run(Object.assign({}, base, { budget: 'high' }), 'sp1');
+  check('budget confortable : même règle', !/Protection solaire/.test(p30h));
+  catOverride = withOnly('m627');   // Nivea Q10 Power SPF15 : insuffisant, l’étape SPF reste
+  const p15 = run(low, 'sp1');
+  check('crème SPF15 : l’étape protection solaire reste (un SPF 15 ne suffit pas)', /Protection solaire/.test(p15) && count(p15) === '3', 'produits : ' + count(p15));
+  catOverride = withOnly('m187');   // crème SPF50 déjà dans le catalogue
+  const p50 = run(low, 'sp1');
+  check('crème SPF50 : « Crème hydratante + SPF 50 », aucune protection solaire en plus', /Crème hydratante \+ SPF 50/.test(p50) && !/Protection solaire/.test(p50), JSON.stringify(p50.match(/.{0,50}(SPF|solaire).{0,50}/gi)));
+  catOverride = null;
   done('Routine petit budget');
 })().catch(e => { console.log('ÉCHEC  exception :', e && e.stack || e); process.exit(1); });

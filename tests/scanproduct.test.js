@@ -51,15 +51,15 @@ const ANS = { skinType: 'seche', ageGroup: '40+', complexes: ['rides', 'deshydra
   check('matin ET soir', /Matin et soir/.test(f.moment), f.moment);
   ctx.AppState.questionnaire.answers = ANS;
 
-  console.log('\n── Sisley Huile Précieuse à la Rose Noire : pas de liste INCI → estimation signalée, jamais inventée ──');
+  console.log('\n── Sisley Huile Précieuse à la Rose Noire : liste de 19 ingrédients (page source du 24/11/2026) ──');
   const sis = [{ brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire' }, { brand: 'SISLEY', name: 'huile precieuse a la rose noire' }, { brand: 'Sisley', name: 'Black Rose Precious Face Oil' }];
   for (const n of sis) {
     const c = await SP._findCompo(Object.assign({ category: 'oil', keyActives: [] }, n));
-    check('« ' + n.name + ' » reconnue (fiche du catalogue), actifs estimés et NON vérifiés', c.level === 'estimated' && c.via === 'marque', c.level + '/' + c.via);
+    check('« ' + n.name + ' » reconnue (fiche du catalogue), composition vérifiée', c.level === 'verified' && c.via === 'catalogue', c.level + '/' + c.via);
   }
   const so = await SP._findCompo({ brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire', category: 'oil', keyActives: [] });
-  check('parfum et allergènes (limonène, géraniol, citral, eugénol) signalés', so.fragrance.parfum && ['limonène', 'géraniol', 'citral', 'eugénol'].every(x => so.fragrance.allergens.includes(x)));
-  check('squalane et vitamine E (tocophérols) reconnus', so.actifs.some(a => a.id === 'squalane') && so.actifs.some(a => a.id === 'vite'), so.actifs.map(a => a.id).join(','));
+  check('parfum et allergènes (limonène, linalol, géraniol, citral, eugénol, citronellol) lus dans la liste', so.fragrance.parfum && ['limonène', 'linalol', 'géraniol', 'citral', 'eugénol', 'citronellol'].every(x => so.fragrance.allergens.includes(x)));
+  check('squalène, insaponifiables d’avocat, vitamine E et padina lus dans la liste', ['squalene', 'avocado', 'vite', 'padina'].every(i => so.actifs.some(a => a.id === i)), so.actifs.map(a => a.id).join(','));
   check('« 3 à 7 gouttes, matin ou soir » repris tel que donné', /Matin ou soir.*3 à 7 gouttes/.test(so.moment), so.moment);
   const fs1 = SP.computeFacts({ brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire', category: 'oil', keyActives: [] }, so);
   check('verdict tranché malgré l\'estimation', fs1.verdict !== 'unknown', fs1.verdict);
@@ -109,7 +109,7 @@ const ANS = { skinType: 'seche', ageGroup: '40+', complexes: ['rides', 'deshydra
   check('ANR : bloc « Après 35 ans » (2 des 6 actifs phares)', /Après 35 ans/.test(html1) && /2 des 6 actifs phares/.test(html1));
   check('ANR : plus de « Actifs non vérifiés » ni de « pas de verdict tranché »', !/Actifs non vérifiés|pas de verdict tranché/.test(html1));
   const html2 = await scanFlow(ANS, { brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire', category: 'oil' });
-  check('Sisley : actifs estimés + UNE ligne discrète « vérifie la liste sur l\'emballage »', /Actifs clés \(estimés\)/.test(html2) && (html2.match(/vérifie la liste d’ingrédients sur l’emballage/g) || []).length === 1);
+  check('Sisley : actifs clés lus dans la vraie liste (plus d’« estimés »), date de la composition', /Actifs clés/.test(html2) && !/estimés/.test(html2) && /Composition relevée le 24\/11\/2026/.test(html2));
   check('Sisley : parfum / allergènes mentionnés, dupe proposé', /allergènes de parfum \(limonène/.test(html2) && /Trouver un dupe moins cher/.test(html2));
   const html3 = await scanFlow(ANS, { brand: 'Marque Inconnue', name: 'Produit Mystère', category: 'serum' });
   check('produit sans aucune info : l\'écran propose quand même le moment d\'usage, le dupe et un autre scan', /Comment l'utiliser/.test(html3) && /Trouver un dupe moins cher/.test(html3) && /Scanner un autre produit/.test(html3) && !/Actifs non vérifiés/.test(html3));
@@ -118,7 +118,7 @@ const ANS = { skinType: 'seche', ageGroup: '40+', complexes: ['rides', 'deshydra
   const SPx = ctx.SameProduct;
   check('Sisley « Huile Précieuse à la Rose Noire, Nutrition Anti-Âge, 25 ml » = la fiche « Huile Précieuse à la Rose Noire »', SPx.same({ brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire, Nutrition Anti-Âge, 25 ml' }, { brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire' }));
   const long1 = await SP._findCompo({ brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire, Nutrition Anti-Âge, 25 ml', category: 'oil', keyActives: [] });
-  check('le scan reconnaît ce nom complet (fiche du catalogue)', long1.via === 'marque', long1.via);
+  check('le scan reconnaît ce nom complet (fiche du catalogue)', long1.via === 'catalogue' && long1.level === 'verified', long1.via);
   check('autre marque : jamais le même produit', !SPx.same({ brand: 'Clarins', name: 'Huile Précieuse à la Rose Noire Nutrition Anti-Âge' }, { brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire' }));
   check('un mot de variante en plus (Teinté, Intense…) : produit différent',
     !SPx.same({ brand: 'La Roche-Posay', name: 'Effaclar Duo Unifiant Teinté' }, { brand: 'La Roche-Posay', name: 'Effaclar Duo Unifiant' }) &&
@@ -157,7 +157,8 @@ const ANS = { skinType: 'seche', ageGroup: '40+', complexes: ['rides', 'deshydra
   check('ANR : « Pour Rides & ridules, l’actif de référence (rétinoïde) n’est pas dans la liste d’ingrédients »', (f.missingNotes || []).some(m => /Rides & ridules/.test(m) && /rétinoïde/.test(m) && /n’est pas dans la liste/.test(m)), JSON.stringify(f.missingNotes));
   const fPreg = makeCtx(Object.assign({}, ANS, { labels: ['grossesse'] })).SP.computeFacts({ brand: 'Estée Lauder', name: 'Advanced Night Repair', category: 'serum', keyActives: [] }, anr);
   check('enceinte : jamais de suggestion de rétinoïde', !(fPreg.missingNotes || []).some(m => /rétinoïde/.test(m)), JSON.stringify(fPreg.missingNotes));
-  check('composition non vérifiée (huile Sisley) : aucune affirmation sur l’absence d’un actif', (fs1.missingNotes || []).length === 0);
+  const cEst = await SP._findCompo({ brand: 'Marque Inconnue', name: 'Sérum Éclat Vitamine C', category: 'serum', keyActives: ['vitamine C'] });
+  check('composition seulement estimée : aucune affirmation sur l’absence d’un actif', (SP.computeFacts({ brand: 'Marque Inconnue', name: 'Sérum Éclat Vitamine C', category: 'serum', keyActives: ['vitamine C'] }, cEst).missingNotes || []).length === 0);
   const RET = { id: 'zt7', brand: 'Marque T', name: 'Sérum Rétinol Z', category: 'serum', inciNormalized: ['aqua', 'glycerin', 'retinol'].concat(fill), inciVerificationStatus: 'verified', ingredientTags: ['retinol'], active: true };
   const ctx4 = makeCtx(ANS); ctx4.AppState.products.catalog.push(RET);
   const RETP = { brand: 'Marque T', name: 'Sérum Rétinol Z', category: 'serum', keyActives: [] };
@@ -168,6 +169,7 @@ const ANS = { skinType: 'seche', ageGroup: '40+', complexes: ['rides', 'deshydra
   const refs = CAT.filter(p => /scan-references/.test(p.curatedBy || ''));
   check('les 2 fiches existent, avec « routineEligible: false »', refs.length === 2 && refs.every(p => p.routineEligible === false), refs.map(p => p.id).join(','));
   check('ANR : liste complète de 43 ingrédients (relevée le 13/10/2026) + prix 250 € pour 115 ml', (() => { const p = refs.find(x => /Advanced Night/.test(x.name)); return p && p.inciNormalized.length === 43 && p.price === 250 && p.volumeMl === 115 && p.inciLastVerifiedAt === '2026-10-13'; })());
-  check('Sisley : AUCUNE liste INCI inventée', (() => { const p = refs.find(x => /Rose Noire/.test(x.name)); return p && !p.inciNormalized && p.inciVerificationStatus === 'missing'; })());
+  check('Sisley : liste de 19 ingrédients recopiée de la page source, relevée le 24/11/2026', (() => { const p = refs.find(x => /Rose Noire/.test(x.name)); return p && p.inciNormalized.length === 19 && p.inciVerificationStatus === 'verified' && p.inciLastVerifiedAt === '2026-11-24' && /incidecoder\.com\/products\/sisley-black-rose-precious-face-oil/.test(p.inciSourceUrl); })());
+  check('ANR et huile Sisley ont chacune une photo', refs.every(p => /^assets\/products\/m\d+\.jpg$/.test(p.imageUrl || '') && fs.existsSync(path.join(ROOT, p.imageUrl))));
   done('Scanner un produit');
 })().catch(e => { console.log('ÉCHEC  exception :', e && e.stack || e); process.exit(1); });

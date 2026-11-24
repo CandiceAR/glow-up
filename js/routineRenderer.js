@@ -378,7 +378,7 @@ const RoutineRenderer = (() => {
         score += cb * 0.8;
       }
       if (_isLowBudget() && p.price > 0) score += (20 - Math.min(20, p.price)) * 2;
-      if (_isBudgetUnder40() && stepType === 'moisturizer' && p.includesSPF) score += 60;
+      if (_isBudgetUnder40() && stepType === 'moisturizer' && _coversSpf(p)) score += 60;
       // Variance DÉTERMINISTE (seed de la routine) — stable au re-rendu
       score += _seededRandom('jit_' + stepType + '_' + p.id) * 15;
       return { ...p, _score: score };
@@ -391,14 +391,28 @@ const RoutineRenderer = (() => {
     return topN[Math.floor(_seededRandom('pick_' + stepType) * topN.length)] || null;
   }
 
+  // Une crème avec SPF 30 ou plus protège déjà : on n'ajoute PAS de protection solaire en plus (moins de produits, donc moins de dépenses).
+  // Un SPF 15 ne suffit pas : l'étape SPF reste. Valeur lue dans la fiche (spfValue), sinon dans le nom (« SPF30 », « SPF 50 »).
+  function _spfValueOf(p) {
+    if (!p) return 0;
+    const v = Number(p.spfValue) || parseInt((/SPF\s*(\d{2})/i.exec(p.name || '') || [])[1], 10) || 0;
+    return v;
+  }
+  function _coversSpf(p) {
+    if (!p || p.category === 'spf' || p.category === 'sunscreen') return false;
+    const v = _spfValueOf(p);
+    return v >= 30 || (v === 0 && !!p.includesSPF);
+  }
+
   // ─── Routine matin réduite pour petit budget (dynamique) ────────
   // Si la crème choisie inclut SPF → 2 étapes (pas de SPF séparé)
   function _buildLowBudgetRoutine() {
     const moisturizer = findBestProductForStep('moisturizer');
-    if (moisturizer?.includesSPF) {
+    if (_coversSpf(moisturizer)) {
+      const v = _spfValueOf(moisturizer);
       return [
         { order: 1, step: 'cleanser',    label: 'Nettoyant doux',            note: 'Matin et soir' },
-        { order: 2, step: 'moisturizer', label: 'Crème hydratante + SPF 50', note: 'Hydrate et protège en une étape' }
+        { order: 2, step: 'moisturizer', label: 'Crème hydratante + SPF' + (v ? ' ' + v : ''), note: 'Hydrate et protège en une étape' }
       ];
     }
     return [
@@ -410,14 +424,14 @@ const RoutineRenderer = (() => {
 
   // ─── Filtrer SPF d'une routine si la crème hydratante l'inclut ─
   function _filterSpfIfIncluded(steps) {
-    if (!_isBudgetUnder40()) return steps;
     const moisturizer = findBestProductForStep('moisturizer');
-    if (!moisturizer?.includesSPF) return steps;
+    if (!_coversSpf(moisturizer)) return steps;
+    const spfV = _spfValueOf(moisturizer);
     // Supprimer l'étape SPF et renommer l'étape moisturizer
     return steps
       .filter(s => s.step !== 'spf')
       .map(s => s.step === 'moisturizer'
-        ? { ...s, label: s.label.includes('SPF') ? s.label : s.label + ' + SPF 50', note: 'Hydrate et protège en une étape' }
+        ? { ...s, label: s.label.includes('SPF') ? s.label : s.label + ' + SPF' + (spfV ? ' ' + spfV : ''), note: 'Hydrate et protège en une étape' }
         : s
       );
   }

@@ -65449,7 +65449,8 @@
       "currency": "EUR",
       "active": true,
       "routineEligible": false,
-      "curatedBy": "scan-references-2026-11-23"
+      "curatedBy": "scan-references-2026-11-23",
+      "imageUrl": "assets/products/m619.jpg"
     },
     {
       "id": "m620",
@@ -65467,7 +65468,10 @@
         "secheresse",
         "rides"
       ],
-      "ingredientTags": [],
+      "ingredientTags": [
+        "tocopherol",
+        "squalane"
+      ],
       "price": 230,
       "priceVerified": false,
       "priceSource": {
@@ -65482,7 +65486,6 @@
         "retrievedAt": "2026-11-23"
       },
       "knownInfo": {
-        "status": "à confirmer par la liste INCI officielle",
         "actives": [
           "Padina pavonica (algue)",
           "insaponifiables d'avocat",
@@ -65501,15 +65504,205 @@
           "eugénol"
         ],
         "moment": "matin ou soir",
-        "dropsPerUse": "3 à 7 gouttes"
+        "dropsPerUse": "3 à 7 gouttes",
+        "note": "Informations de la marque (moment d'usage, nombre de gouttes) ; la composition vient de la liste d'ingrédients ci-dessus."
       },
-      "inciVerificationStatus": "missing",
-      "needsReview": true,
+      "inciVerificationStatus": "verified",
+      "needsReview": false,
       "dupeEligible": false,
       "currency": "EUR",
       "active": true,
       "routineEligible": false,
-      "curatedBy": "scan-references-2026-11-23"
+      "curatedBy": "scan-references-2026-11-23",
+      "inciRaw": "Squalene, Prunus Domestica Seed Extract, Camelina Sativa Seed Oil, Persea Gratissima (Avocado) Oil Unsaponifiables, Tocopherol, Padina Pavonica Thallus Extract, Rose Extract, Pelargonium Graveolens Oil, Michelia Alba Leaf Oil, Rosa Damascena Flower Oil, Caprylic/Capric Triglyceride, Simmondsia Chinensis (Jojoba) Seed Oil, Hydrogenated Soybean Oil, Linalool, Citronellol, Geraniol, Citral, Limonene, Eugenol",
+      "inciNormalized": [
+        "squalene",
+        "prunus domestica seed extract",
+        "camelina sativa seed oil",
+        "persea gratissima oil unsaponifiables",
+        "tocopherol",
+        "padina pavonica thallus extract",
+        "rose extract",
+        "pelargonium graveolens oil",
+        "michelia alba leaf oil",
+        "rosa damascena flower oil",
+        "caprylic/capric triglyceride",
+        "simmondsia chinensis seed oil",
+        "hydrogenated soybean oil",
+        "linalool",
+        "citronellol",
+        "geraniol",
+        "citral",
+        "limonene",
+        "eugenol"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Squalene",
+          "normalized": "squalene",
+          "position": 1,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Prunus Domestica Seed Extract",
+          "normalized": "prunus domestica seed extract",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Camelina Sativa Seed Oil",
+          "normalized": "camelina sativa seed oil",
+          "position": 3,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Persea Gratissima (Avocado) Oil Unsaponifiables",
+          "normalized": "persea gratissima oil unsaponifiables",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 5,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Padina Pavonica Thallus Extract",
+          "normalized": "padina pavonica thallus extract",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Rose Extract",
+          "normalized": "rose extract",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Pelargonium Graveolens Oil",
+          "normalized": "pelargonium graveolens oil",
+          "position": 8,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Michelia Alba Leaf Oil",
+          "normalized": "michelia alba leaf oil",
+          "position": 9,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Rosa Damascena Flower Oil",
+          "normalized": "rosa damascena flower oil",
+          "position": 10,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 11,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Simmondsia Chinensis (Jojoba) Seed Oil",
+          "normalized": "simmondsia chinensis seed oil",
+          "position": 12,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrogenated Soybean Oil",
+          "normalized": "hydrogenated soybean oil",
+          "position": 13,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Linalool",
+          "normalized": "linalool",
+          "position": 14,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Citronellol",
+          "normalized": "citronellol",
+          "position": 15,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Geraniol",
+          "normalized": "geraniol",
+          "position": 16,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Citral",
+          "normalized": "citral",
+          "position": 17,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Limonene",
+          "normalized": "limonene",
+          "position": 18,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Eugenol",
+          "normalized": "eugenol",
+          "position": 19,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Tocopherol"
+      ],
+      "inciSourceUrl": "https://incidecoder.com/products/sisley-black-rose-precious-face-oil",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Sisley Black Rose Precious Face Oil",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "containsEssentialOils": true,
+      "imageUrl": "assets/products/m620.jpg"
     },
     {
       "id": "m621",
@@ -65898,7 +66091,8 @@
       "actives": [
         "Tocopherol",
         "Tocopheryl Glucoside"
-      ]
+      ],
+      "imageUrl": "assets/products/m621.jpg"
     },
     {
       "id": "m622",
@@ -66269,7 +66463,8 @@
       "actives": [
         "Tocopherol",
         "Tocopheryl Glucoside"
-      ]
+      ],
+      "imageUrl": "assets/products/m622.jpg"
     },
     {
       "id": "m623",
@@ -66641,7 +66836,8 @@
         "Tocopheryl Acetate",
         "Phytosphingosine",
         "Tocopherol"
-      ]
+      ],
+      "imageUrl": "assets/products/m623.jpg"
     },
     {
       "id": "m624",
@@ -66944,7 +67140,8 @@
         "Niacinamide",
         "Capryloyl Salicylic Acid",
         "Ferulic Acid"
-      ]
+      ],
+      "imageUrl": "assets/products/m624.jpg"
     },
     {
       "id": "m625",
@@ -67291,7 +67488,8 @@
         "Niacinamide",
         "Capryloyl Salicylic Acid",
         "Salicylic Acid"
-      ]
+      ],
+      "imageUrl": "assets/products/m625.jpg"
     },
     {
       "id": "m626",
@@ -67630,7 +67828,8 @@
         "Sodium Hyaluronate",
         "Ascorbyl Palmitate",
         "Tocopherol"
-      ]
+      ],
+      "imageUrl": "assets/products/m626.jpg"
     },
     {
       "id": "m627",
@@ -67912,7 +68111,8 @@
       "actives": [
         "Ubiquinone",
         "Tocopheryl Acetate"
-      ]
+      ],
+      "imageUrl": "assets/products/m627.jpg"
     },
     {
       "id": "m628",
@@ -68194,7 +68394,8 @@
       "actives": [
         "Ubiquinone",
         "Tocopherol"
-      ]
+      ],
+      "imageUrl": "assets/products/m628.jpg"
     },
     {
       "id": "m629",
@@ -68539,7 +68740,8 @@
       ],
       "actives": [
         "Sodium Hyaluronate"
-      ]
+      ],
+      "imageUrl": "assets/products/m629.jpg"
     },
     {
       "id": "m630",
@@ -68869,7 +69071,8 @@
         "Bakuchiol",
         "Sodium Hyaluronate",
         "Tocopherol"
-      ]
+      ],
+      "imageUrl": "assets/products/m630.jpg"
     },
     {
       "id": "m631",
@@ -69239,7 +69442,8 @@
       ],
       "actives": [
         "Tocopherol"
-      ]
+      ],
+      "imageUrl": "assets/products/m631.jpg"
     },
     {
       "id": "m632",
@@ -69604,7 +69808,8 @@
       "actives": [
         "Niacinamide",
         "Sodium Hyaluronate"
-      ]
+      ],
+      "imageUrl": "assets/products/m632.jpg"
     },
     {
       "id": "m633",
@@ -69957,7 +70162,8 @@
       "actives": [
         "Tocopherol",
         "Tocopheryl Acetate"
-      ]
+      ],
+      "imageUrl": "assets/products/m633.jpg"
     },
     {
       "id": "m634",
@@ -70555,7 +70761,8 @@
         "Allantoin",
         "Sodium Hyaluronate",
         "Tocopherol"
-      ]
+      ],
+      "imageUrl": "assets/products/m634.jpg"
     },
     {
       "id": "m635",
@@ -70745,7 +70952,8 @@
       ],
       "actives": [
         "Tocopherol"
-      ]
+      ],
+      "imageUrl": "assets/products/m635.jpg"
     }
   ]
 }
