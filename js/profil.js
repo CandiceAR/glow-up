@@ -124,12 +124,20 @@ const Profil = (() => {
       </section>`;
     }
     // Même sélection que l'écran « routine complète » (choix personnalisés inclus)
-    let prods = [];
+    let prods = [], rowsAll = [];
     try {
-      prods = (typeof RoutineRenderer !== 'undefined' && RoutineRenderer.resolveSection)
-        ? RoutineRenderer.resolveSection(_moment === 'soir' ? 'soir' : 'matin').map(x => x.product).filter(Boolean).slice(0, 4)
+      rowsAll = (typeof RoutineRenderer !== 'undefined' && RoutineRenderer.resolveSection)
+        ? RoutineRenderer.resolveSection(_moment === 'soir' ? 'soir' : 'matin').filter(x => !x.removed && (x.product || x.kept))
         : [];
-    } catch (e) { prods = []; }
+      prods = rowsAll.map(x => x.product).filter(Boolean).slice(0, 4);
+    } catch (e) { prods = []; rowsAll = []; }
+    // Qui a choisi chaque produit : « Ajouté par moi » (choix de l'utilisatrice, produit scanné ou déjà possédé) ou « Proposé par Glow Up »
+    const esc = t => String(t == null ? '' : t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const who = rowsAll.map(x => {
+      const p = x.product || x.kept || {};
+      const mine = !!(x.overridden || x.kept);
+      return `<li class="pf-who"><span class="pf-who-n">${esc(((p.brand && !String(p.name || '').toLowerCase().startsWith(String(p.brand).toLowerCase())) ? p.brand + ' ' : '') + (p.name || ''))}</span> <em class="pf-badge${mine ? ' pf-badge--mine' : ''}">${mine ? 'Ajouté par moi' : 'Proposé par Glow Up'}</em></li>`;
+    }).join('');
     const thumbs = prods.length
       ? prods.map(p => `<div class="pf-rprod">${p.imageUrl ? `<img src="${p.imageUrl}" alt="" loading="lazy" onerror="this.style.display='none'">` : '<div class="pf-rprod-ph">🧴</div>'}</div>`).join('')
       : '<p class="pf-muted">—</p>';
@@ -140,6 +148,7 @@ const Profil = (() => {
         <button class="pf-moment-btn${_moment === 'soir' ? ' active' : ''}" onclick="Profil.setMoment('soir')">Soir</button>
       </div>
       <div class="pf-routine-prods">${thumbs}</div>
+      ${who ? `<ul class="pf-who-list">${who}</ul>` : ''}
       <button class="btn btn-outline pf-cta" onclick="goToRoutine()">Voir ma routine complète →</button>
       ${typeof RoutineEdit !== 'undefined' ? `<button class="btn btn-ghost pf-cta pf-cta-edit" onclick="RoutineEdit.open('${_moment === 'soir' ? 'soir' : 'matin'}')">✏️ Modifier ma routine</button>` : ''}
     </section>`;

@@ -41,17 +41,32 @@ const RoutineEdit = (() => {
     if (typeof _ov !== 'object' || Array.isArray(_ov)) _ov = {};
     return _ov;
   }
-  function _persist() {
-    try { localStorage.setItem(_lsKey(), JSON.stringify(_load())); } catch (e) { /* stockage plein / bloqué */ }
-    // Synchronise avec la sauvegarde de routine (Firestore si connectée)
-    try { if (typeof RoutineSaver !== 'undefined' && RoutineSaver.save) RoutineSaver.save(); } catch (e) {}
+  // Un choix est TOUJOURS écrit avec ses 4 champs. Firestore fusionne les objets (set + merge) : un choix « partiel » laisserait les champs
+  // d'un choix précédent sur la même étape (ex. « reset: true » ou « removed: true »), et le nouveau produit serait ignoré après relance.
+  function _entry(e) {
+    e = e || {};
+    return { id: e.id || null, custom: e.custom || null, removed: !!e.removed, reset: !!e.reset };
   }
-  function exportAll() { return JSON.parse(JSON.stringify(_load())); }
+  function _normalizeAll() { const o = _load(); Object.keys(o).forEach(k => { o[k] = _entry(o[k]); }); }
+
+  // Sauvegarde locale + compte. Retourne une promesse { local, cloud, error } : jamais d'erreur avalée en silence.
+  function _persist() {
+    let local = true;
+    try { localStorage.setItem(_lsKey(), JSON.stringify(_load())); }
+    catch (e) { local = false; console.error('[RoutineEdit] écriture locale impossible :', e && e.message); }
+    // Synchronise avec la sauvegarde de routine (Firestore si connectée)
+    let p = null;
+    try { if (typeof RoutineSaver !== 'undefined' && RoutineSaver.save) p = RoutineSaver.save(); }
+    catch (e) { console.error('[RoutineEdit] sauvegarde du compte impossible :', e && e.message); p = { ok: false, error: e && e.message }; }
+    return Promise.resolve(p).then(r => ({ local, cloud: !r || r.ok !== false, signedIn: !!(r && r.signedIn), error: (r && r.error) || null }));
+  }
+  function exportAll() { _normalizeAll(); return JSON.parse(JSON.stringify(_load())); }
   // Reprise depuis la sauvegarde cloud / locale : on FUSIONNE (les choix de cet appareil gardent la priorité)
   function importAll(o) {
     if (!o || typeof o !== 'object' || Array.isArray(o)) return;
     _ov = { ...o, ..._load() };
-    try { localStorage.setItem(_lsKey(), JSON.stringify(_ov)); } catch (e) {}
+    _normalizeAll();
+    try { localStorage.setItem(_lsKey(), JSON.stringify(_ov)); } catch (e) { console.error('[RoutineEdit] écriture locale impossible :', e && e.message); }
   }
   function migrateGuestToUser(uid) {
     if (!uid) return;
@@ -88,18 +103,20 @@ const RoutineEdit = (() => {
     return null;
   }
   // Enregistre directement un choix pour une étape (utilisé par « Ajouter à ma routine » du scan)
+  // Retourne la promesse de sauvegarde ({ local, cloud, error }) pour que l'appelant puisse confirmer ou signaler une erreur.
   function setChoice(key, entry) {
-    if (!key || !entry) return;
-    _load()[key] = entry;
-    _persist();
+    if (!key || !entry) return Promise.resolve({ local: false, cloud: false, error: 'choix vide' });
+    _load()[key] = _entry(entry);
+    const saved = _persist();
     _refreshScreens();
+    return saved;
   }
   function hasChoice(key) { const e = _load()[key]; return !!e && !e.reset; }
   // Étape volontairement vidée par l'utilisatrice (« Retirer ce produit ») : l'étape reste, sans produit
   function isRemoved(key) { const e = _load()[key]; return !!e && !!e.removed && !e.reset; }
   function remove(key) {
     if (!key) return;
-    _load()[key] = { removed: true };
+    _load()[key] = _entry({ removed: true });
     _persist();
     if (typeof showToast === 'function') showToast('Produit retiré. Tu peux maintenant scanner un produit pour remplir cette étape ✦', 'success', 3600);
     _renderList(); _refreshScreens();
@@ -193,7 +210,7 @@ const RoutineEdit = (() => {
 
   function reset(key) {
     const o = _load();
-    if (hasChoice(key)) { o[key] = { reset: true }; _persist(); if (typeof showToast === 'function') showToast('Choix de Glow Up rétabli', 'info', 2200); }
+    if (hasChoice(key)) { o[key] = _entry({ reset: true }); _persist(); if (typeof showToast === 'function') showToast('Choix de Glow Up rétabli', 'info', 2200); }
     _renderList(); _refreshScreens();
   }
 
@@ -279,7 +296,7 @@ const RoutineEdit = (() => {
 
   function choose(id) {
     if (!_ctx || !id) return;
-    _load()[_ctx.key] = { id };
+    _load()[_ctx.key] = _entry({ id });
     _persist();
     if (typeof showToast === 'function') showToast('Produit remplacé ✦', 'success', 2200);
     _ctx = null; _renderList(); _refreshScreens();
@@ -289,7 +306,7 @@ const RoutineEdit = (() => {
     const brand = ((document.getElementById('reCustBrand') || {}).value || '').trim();
     const name  = ((document.getElementById('reCustName') || {}).value || '').trim();
     if (name.length < 2) { if (typeof showToast === 'function') showToast('Indique au moins le nom du produit', 'warning', 2600); return; }
-    _load()[_ctx.key] = { custom: { brand, name, category: (_ctx.cats[0] || 'other') } };
+    _load()[_ctx.key] = _entry({ custom: { brand, name, category: (_ctx.cats[0] || 'other') } });
     _persist();
     if (typeof showToast === 'function') showToast('Produit ajouté à ta routine ✦', 'success', 2400);
     _ctx = null; _renderList(); _refreshScreens();

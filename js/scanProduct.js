@@ -216,7 +216,9 @@ const ScanProduct = (() => {
                 : v === 'unknown' ? { cls: 'unknown', ic: '⚪' }
                 :                  { cls: 'red',    ic: '🔴' };
     const f = S.facts || {};
-    const canAdd = v === 'green' && !f.replaceOffer;
+    // Ajout / remplacement possibles pour tout produit reconnu, même de composition inconnue : jamais quand le verdict est rouge (sécurité).
+    // En petit budget, le soir n'est pas affiché : pas d'ajout d'étape qui resterait invisible.
+    const canAdd = v !== 'red' && !f.replaceOffer && (!f.lowBudget || f.slotState === 'empty');
     const offer = v !== 'red' && f.replaceOffer && f.replaceKey;
     const reasons = (r.reasons || []).map(x => `<li>${x}</li>`).join('');
     return `
@@ -703,11 +705,13 @@ const ScanProduct = (() => {
       const SER = ['serum', 'treatment'];
       const SINGLE = ['cleanser', 'moisturizer', 'spf'];
       const actKeys = Object.keys(prodActives).filter(k => prodActives[k]);
-      const secs = preferSection === 'soir' ? ['soir', 'matin'] : ['matin', 'soir'];
+      const low = _lowBudgetNow(), lowSoir = low ? RoutineRenderer.lowBudgetSoirStep() : null;
+      const secs = low ? ['matin'].concat(lowSoir ? ['soir'] : []) : (preferSection === 'soir' ? ['soir', 'matin'] : ['matin', 'soir']);
       let best = null;
       for (const section of secs) {
         const rows = RoutineRenderer.resolveSection(section) || [];
         rows.forEach((row, i) => {
+          if (low && section === 'soir' && row.step !== lowSoir) return;      // en petit budget seule l'étape rétinol du soir est affichée
           const t = _normStep(row.step.step);
           if (!(t === cat || (SER.includes(t) && SER.includes(cat)))) return;
           let state = 'suggestion', txt = '', label = '';
@@ -905,7 +909,8 @@ const ScanProduct = (() => {
              keyActives: compo.actifs.map(x => x.fr).concat((compo.extras || []).map(x => x.fr)),
              actifsDetail: compo.actifs.concat(compo.extras || []), fragranceNote, flagship,
              // pas de proposition « remplacer » tant que le verdict n'est pas établi
-             replaceOffer: !!(place.replaceKey && verdict !== 'red' && verdict !== 'unknown' && (slotState === 'mine' || slotState === 'suggestion')), slotState };
+             replaceOffer: !!(place.replaceKey && verdict !== 'red' && (slotState === 'mine' || slotState === 'suggestion')), slotState,
+             lowBudget: _lowBudgetNow() };
   }
 
   const _STEP_ORDER = ['cleanser', 'toner', 'exfoliant', 'serum', 'treatment', 'eye', 'moisturizer', 'oil', 'spf'];
@@ -949,38 +954,63 @@ const ScanProduct = (() => {
   }
 
   // ─── Ajouter à ma routine (réutilise AppState.routine + RoutineSaver) ──
-  function addToRoutine() {
+  function _lowBudgetNow() { try { return !!(typeof RoutineRenderer !== 'undefined' && RoutineRenderer.isLowBudget && RoutineRenderer.isLowBudget()); } catch (e) { return false; } }
+
+  // Clé de l'étape (section | type | n° d'occurrence) : la même que celle de l'écran de routine et de « Modifier ma routine »
+  function _stepKeyOf(section, stepObj) {
+    const sorted = ((AppState.routine && AppState.routine[section]) || []).slice().sort((x, y) => x.order - y.order);
+    let n = 0;
+    for (const s of sorted) { if (s === stepObj) break; if (s.step === stepObj.step) n++; }
+    return section + '|' + stepObj.step + '|' + n;
+  }
+
+  // « Remplacer dans ma routine » / « Ajouter à ma routine » : le produit scanné prend la place de l'ancien (même étape, même moment),
+  // le choix est enregistré sur l'appareil ET sur le compte, et on confirme — ou on dit clairement que l'enregistrement a échoué.
+  // L'ancien produit n'est jamais supprimé du catalogue : seule son affichage dans CETTE routine change.
+  async function addToRoutine() {
     const p = S.product, f = S.facts;
-    if (!p || !f) return;
-    // Étape unique (nettoyant, crème, SPF) : le produit scanné remplace celui de l'étape (même système que « Modifier ma routine »)
-    if (f.replaceKey && typeof RoutineEdit !== 'undefined' && RoutineEdit.setChoice) {
+    if (!p || !f || S.saving) return;
+    if (typeof RoutineEdit === 'undefined' || !RoutineEdit.setChoice) {
+      console.error('[ScanProduct] RoutineEdit indisponible : remplacement impossible');
+      if (typeof showToast === 'function') showToast("Impossible de modifier ta routine pour l'instant. Réessaie dans un instant.", 'error', 4500);
+      return;
+    }
+    S.saving = true;
+    try {
+      // Produit du catalogue (actif) → on garde son identifiant ; sinon (inconnu) → une entrée « produit perso » avec marque + nom
       let own = null;
-      try { if (typeof SameProduct !== 'undefined') own = ((AppState.products && AppState.products.catalog) || []).find(c => c.category && SameProduct.same(p, c)); } catch (e) {}
-      RoutineEdit.setChoice(f.replaceKey, own ? { id: own.id } : { custom: { brand: p.brand || '', name: p.name || '', category: p.category || 'other' } });
-      if (typeof showToast === 'function') showToast(f.slotState === 'empty' ? 'Ajouté à ton étape libre ✦' : ("C'est fait : " + (f.replacesLabel ? '« ' + f.replacesLabel + ' » est remplacé dans ta routine ✦' : 'ton produit remplace celui de cette étape ✦')), 'success', 2800);
+      try { if (typeof SameProduct !== 'undefined') own = ((AppState.products && AppState.products.catalog) || []).find(c => c.category && c.active !== false && SameProduct.same(p, c)) || null; } catch (e) {}
+      const entry = own ? { id: own.id } : { custom: { brand: p.brand || '', name: p.name || '', category: p.category || 'other' } };
+      const sec = f.section || 'matin';
+      let key = f.replaceKey, replaced = !!(f.replaceKey && f.slotState !== 'empty');
+      if (!key) {
+        // Pas d'étape à remplacer : on ajoute une étape, et on y rattache le produit (sinon la routine n'afficherait pas le produit scanné)
+        const r = AppState.routine || (AppState.routine = { matin: [], soir: [] });
+        if (!Array.isArray(r[sec])) r[sec] = [];
+        const label = ((p.brand ? p.brand + ' ' : '') + (p.name || 'Produit scanné')).trim();
+        let stepObj = r[sec].find(x => x.scanned && (x.label || '').toLowerCase() === label.toLowerCase());
+        if (!stepObj) {
+          const insertAt = Math.max(0, Math.min(r[sec].length, (f.pos || r[sec].length + 1) - 1));
+          stepObj = { order: insertAt + 1, step: _normStep(p.category || 'serum'), label, note: f.moment || 'Ajouté via le scan produit', scanned: true,
+                      product: { brand: p.brand || '', name: p.name || '', category: p.category || 'other' } };
+          r[sec].splice(insertAt, 0, stepObj);
+          r[sec].forEach((x, i) => { x.order = i + 1; });
+        }
+        key = _stepKeyOf(sec, stepObj);
+      }
+      const res = await RoutineEdit.setChoice(key, entry);
+      const where = sec === 'soir' ? 'du soir' : 'du matin';
+      if (!res || res.local === false) {
+        console.error('[ScanProduct] enregistrement local impossible', res);
+        if (typeof showToast === 'function') showToast("Le changement n'a pas pu être enregistré sur cet appareil (stockage plein ou bloqué).", 'error', 6000);
+      } else if (res.signedIn && res.cloud === false) {
+        console.error('[ScanProduct] enregistrement sur le compte ÉCHOUÉ', res.error);
+        if (typeof showToast === 'function') showToast("Ta routine est modifiée sur cet appareil, mais pas encore enregistrée sur ton compte (" + (res.error || 'connexion') + "). Vérifie ta connexion puis réessaie.", 'error', 7000);
+      } else if (typeof showToast === 'function') {
+        showToast(replaced ? 'Produit remplacé dans ta routine ' + where + ' ✦' : 'Produit ajouté à ta routine ' + where + ' ✦', 'success', 3200);
+      }
       if (AppState.routine && AppState.routine.ruleApplied) showScreen('results');
-      return;
-    }
-    const r = AppState.routine || (AppState.routine = { matin: [], soir: [] });
-    const section = f.section || 'matin';
-    if (!Array.isArray(r[section])) r[section] = [];
-    const label = ((p.brand ? p.brand + ' ' : '') + (p.name || 'Produit scanné')).trim();
-    // évite le doublon d'ajout
-    if (r[section].some(s => (s.label || '').toLowerCase() === label.toLowerCase())) {
-      if (typeof showToast === 'function') showToast('Déjà dans ta routine ✦', 'info', 2500);
-      return;
-    }
-    const insertAt = Math.max(0, Math.min(r[section].length, (f.pos || r[section].length + 1) - 1));
-    r[section].splice(insertAt, 0, {
-      order: insertAt + 1, step: _normStep(p.category || 'serum'),
-      label, note: f.moment || 'Ajouté via le scan produit', scanned: true,
-      product: { brand: p.brand || '', name: p.name || '', category: p.category || 'other' }
-    });
-    r[section].forEach((s, i) => s.order = i + 1);   // renumérote
-    try { if (typeof RoutineSaver !== 'undefined' && RoutineSaver.save) RoutineSaver.save(); } catch (e) {}
-    if (typeof showToast === 'function') showToast('Ajouté à ta routine ✦', 'success', 2600);
-    // propose d'aller voir sa routine
-    if (AppState.routine.ruleApplied) showScreen('results');
+    } finally { S.saving = false; }
   }
 
   return { initScreen, scan, confirmType, onFile, reset, goCreateRoutine, addToRoutine, computeFacts, hasProfile, findDupe, _findCompo, _ownEntry };

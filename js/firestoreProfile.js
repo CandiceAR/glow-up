@@ -15,16 +15,23 @@ const FirestoreProfile = (() => {
   }
 
   // ─── Sauvegarder le profil sur Firestore ─────────────────────
+  // Retourne { ok, signedIn, error } : l'appelant peut prévenir l'utilisatrice si l'écriture échoue (jamais d'échec silencieux).
   async function save(uid, profileData) {
-    if (!db || !uid) return;
+    if (!db || !uid) return { ok: true, signedIn: false };      // pas connectée : sauvegarde locale seulement
     try {
+      // Firestore refuse les valeurs « undefined » : on nettoie (même résultat que la copie locale)
+      const clean = JSON.parse(JSON.stringify(profileData));
+      const size = JSON.stringify(clean).length;
+      if (size > 900000) console.error('[FirestoreProfile] profil très volumineux (' + Math.round(size / 1024) + ' Ko) : la limite Firestore est de 1 Mo');
       await db.collection('users').doc(uid).set({
-        profile:   profileData,
+        profile:   clean,
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
       console.log('[FirestoreProfile] Profil sauvegardé sur Firestore ✓');
+      return { ok: true, signedIn: true };
     } catch (e) {
-      console.warn('[FirestoreProfile] Erreur save:', e.message);
+      console.error('[FirestoreProfile] Écriture Firestore ÉCHOUÉE :', e && e.message, e && e.code);
+      return { ok: false, signedIn: true, error: (e && (e.code || e.message)) || 'erreur' };
     }
   }
 

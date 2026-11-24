@@ -2025,6 +2025,7 @@ const RoutineRenderer = (() => {
   }
 
   return { renderResults, renderConversionBlocksMakeup, saveRoutineNow, findBestProductForStep, toggleAccordion,
-           resolveSection, stepRequiredActives: _stepRequiredActives, productHasActive: _productHasActive };
+           resolveSection, stepRequiredActives: _stepRequiredActives, productHasActive: _productHasActive,
+           isLowBudget: _isLowBudget, lowBudgetSoirStep: _lowBudgetSoirStep };
 
 })();

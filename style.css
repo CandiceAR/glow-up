@@ -10227,6 +10227,10 @@ em { font-style: italic; color: var(--label); }
 .cyc-link { background: none; border: none; padding: 0; text-align: left; color: var(--muted); text-decoration: underline; font-size: 0.82rem; cursor: pointer; }
 .cyc-danger { color: #a33; }
 .cyc-del { display: flex; flex-direction: column; gap: 8px; }
+.pf-who-list { list-style: none; margin: 10px 0 4px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
+.pf-who { font-size: 0.85rem; display: flex; flex-wrap: wrap; gap: 6px; align-items: baseline; }
+.pf-badge { font-style: normal; font-size: 0.72rem; padding: 2px 8px; border-radius: 999px; background: var(--sand); color: var(--muted); }
+.pf-badge--mine { background: var(--charcoal); color: #fff; }
 .ds-city { display: flex; flex-direction: column; gap: 8px; }
 .ds-city-input { min-height: 0; height: auto; padding: 12px; font-size: 16px; }
 .ds-city-sug { display: flex; flex-direction: column; }

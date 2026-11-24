@@ -27,7 +27,7 @@ const RoutineSaver = (() => {
   function save() {
     const choice = AppState.routineChoice || 'skincare';
     const isMakeup = choice === 'makeup';
-    if (!isMakeup && !AppState.routine?.ruleApplied) return;
+    if (!isMakeup && !AppState.routine?.ruleApplied) return { ok: true, signedIn: false, skipped: true };
 
     const existing = load() || {};
     const data = {
@@ -52,12 +52,12 @@ const RoutineSaver = (() => {
       localStorage.setItem(_getKey(), JSON.stringify(data));
       console.log('[RoutineSaver] Routine sauvegardée →', _getKey(), `(${choice})`);
     } catch (e) {
-      console.warn('[RoutineSaver] Erreur sauvegarde:', e);
+      console.error('[RoutineSaver] Erreur sauvegarde locale:', e);
     }
     const uid = AppState?.user?.uid;
-    if (uid && typeof FirestoreProfile !== 'undefined') {
-      FirestoreProfile.save(uid, data);
-    }
+    // Retourne la promesse { ok, signedIn, error } : l'écran qui a besoin d'une confirmation peut l'attendre
+    if (uid && typeof FirestoreProfile !== 'undefined') return FirestoreProfile.save(uid, data);
+    return { ok: true, signedIn: false };
   }
 
   // ─── Y a-t-il une routine enregistrée d'un type donné ? ──────
