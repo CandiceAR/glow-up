@@ -70954,6 +70954,221 @@
         "Tocopherol"
       ],
       "imageUrl": "assets/products/m635.jpg"
+    },
+    {
+      "id": "m636",
+      "name": "Typology Sérum Rides et Ridules Rétinol 0,3 % + Huile de ricin",
+      "brand": "Typology",
+      "category": "serum",
+      "currency": "EUR",
+      "price": 40,
+      "volumeMl": 30,
+      "description": "Sérum de nuit au rétinol 0,3 % dans une huile de ricin : pour les rides et les ridules. 5 ingrédients, 99 % d'origine naturelle. À utiliser le soir.",
+      "concernTags": [
+        "rides",
+        "ridules"
+      ],
+      "ingredientTags": [
+        "retinol"
+      ],
+      "active": true,
+      "priceVerified": true,
+      "priceSource": {
+        "name": "Prix indiqué par Candice (fiche Typology)",
+        "url": ""
+      },
+      "priceRetrievedAt": "2026-11-24",
+      "priceNote": "30 ml à 40 €",
+      "volumeSource": {
+        "type": "indiqué par Candice (fiche Typology)",
+        "retrievedAt": "2026-11-24"
+      },
+      "inciRaw": "Ricinus Communis (Castor) Seed Oil, Caprylic/Capric Triglyceride, Glycine Soja (Soybean) Oil, Retinol, Salicornia Herbacea Extract",
+      "inciNormalized": [
+        "ricinus communis seed oil",
+        "caprylic/capric triglyceride",
+        "glycine soja oil",
+        "retinol",
+        "salicornia herbacea extract"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Ricinus Communis (Castor) Seed Oil",
+          "normalized": "ricinus communis seed oil",
+          "position": 1,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 2,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Glycine Soja (Soybean) Oil",
+          "normalized": "glycine soja oil",
+          "position": 3,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Retinol",
+          "normalized": "retinol",
+          "position": 4,
+          "family": "retinoid",
+          "function": "rétinoïde",
+          "isActive": true
+        },
+        {
+          "inci": "Salicornia Herbacea Extract",
+          "normalized": "salicornia herbacea extract",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Retinol"
+      ],
+      "inciSourceUrl": "",
+      "inciSourceKind": "official",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "naturalOriginPct": 99,
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "typology-retinol-2026-11-24",
+      "imageUrl": "assets/products/m636.jpg"
+    },
+    {
+      "id": "m637",
+      "name": "The Ordinary Retinol 0.2% in Squalane",
+      "brand": "The Ordinary",
+      "category": "serum",
+      "currency": "EUR",
+      "price": 8.45,
+      "volumeMl": 30,
+      "description": "Sérum de nuit au rétinol 0,2 % dans une base huileuse de squalane : une version douce pour commencer le rétinol. À utiliser le soir.",
+      "concernTags": [
+        "rides",
+        "ridules"
+      ],
+      "ingredientTags": [
+        "retinol",
+        "squalane"
+      ],
+      "active": true,
+      "shopUrl": "https://eu.lookfantastic.com/p/the-ordinary-retinol-serum-0.2-in-squalane-30ml/11638501/",
+      "priceVerified": true,
+      "priceSource": {
+        "name": "Lookfantastic (UE)",
+        "url": "https://eu.lookfantastic.com/p/the-ordinary-retinol-serum-0.2-in-squalane-30ml/11638501/"
+      },
+      "priceRetrievedAt": "2026-11-24",
+      "priceNote": "30 ml",
+      "volumeSource": {
+        "type": "indiqué sur la page du revendeur",
+        "retrievedAt": "2026-11-24"
+      },
+      "inciRaw": "Squalane, Caprylic/Capric Triglyceride, Simmondsia Chinensis (Jojoba) Seed Oil, Retinol, Solanum Lycopersicum (Tomato) Fruit Extract, Rosmarinus Officinalis (Rosemary) Leaf Extract, Hydroxymethoxyphenyl Decanone, BHT",
+      "inciNormalized": [
+        "squalane",
+        "caprylic/capric triglyceride",
+        "simmondsia chinensis seed oil",
+        "retinol",
+        "solanum lycopersicum fruit extract",
+        "rosmarinus officinalis leaf extract",
+        "hydroxymethoxyphenyl decanone",
+        "bht"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Squalane",
+          "normalized": "squalane",
+          "position": 1,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 2,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Simmondsia Chinensis (Jojoba) Seed Oil",
+          "normalized": "simmondsia chinensis seed oil",
+          "position": 3,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Retinol",
+          "normalized": "retinol",
+          "position": 4,
+          "family": "retinoid",
+          "function": "rétinoïde",
+          "isActive": true
+        },
+        {
+          "inci": "Solanum Lycopersicum (Tomato) Fruit Extract",
+          "normalized": "solanum lycopersicum fruit extract",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Rosmarinus Officinalis (Rosemary) Leaf Extract",
+          "normalized": "rosmarinus officinalis leaf extract",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydroxymethoxyphenyl Decanone",
+          "normalized": "hydroxymethoxyphenyl decanone",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "BHT",
+          "normalized": "bht",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Retinol"
+      ],
+      "inciSourceUrl": "https://incidecoder.com/products/the-ordinary-retinol-0-2-in-squalane",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "The Ordinary Retinol 0.2% In Squalane",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "to-retinol-02-2026-11-24",
+      "imageUrl": "assets/products/m637.jpg"
     }
   ]
 }
