@@ -65510,6 +65510,5242 @@
       "active": true,
       "routineEligible": false,
       "curatedBy": "scan-references-2026-11-23"
+    },
+    {
+      "id": "m621",
+      "name": "Avène Hydrance UV Riche Crème Hydratante SPF30",
+      "brand": "Avène",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "deshydratation",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Avene Thermal Spring Water (Avene Aqua), C12-15 Alkyl Benzoate, Dicaprylyl Carbonate, Diisopropyl Adipate, Glycerin, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol [Nano], Water (Aqua), Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diethylhexyl Butamido Triazone, Polymethyl Methacrylate, Butyl Methoxydibenzoylmethane, Butyrospermum Parkii (Shea) Butter (Butyrospermum Parkii Butter), Methyl Gluceth-20, Isocetyl Stearoyl Stearate, Triethylhexanoin, Hydrogenated Starch Hydrolysate, C10-18 Triglycerides, Glyceryl Stearate, PEG-100 Stearate, Potassium Cetyl Phosphate, Benzoic Acid, Caprylic/Capric Triglyceride, Caprylyl Glycol, Decyl Glucoside, Disodium EDTA, Fragrance (Parfum), Glyceryl Behenate, Glyceryl Dibehenate, Phytosterols, Polyacrylate-13, Polyisobutene, Polysorbate 20, Propylene Glycol, Sorbitan Isostearate, Stearyl Alcohol, Tocopherol, Tocopheryl Glucoside, Tribehenin, Xanthan Gum",
+      "inciSourceUrl": "https://incidecoder.com/products/eau-thermale-avene-avene-hydrance-uv-rich-hydrating-cream-spf30",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Eau Thermale Avène Hydrance UV Rich Hydrating Cream Spf30",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "avene thermal spring water",
+        "c12-15 alkyl benzoate",
+        "dicaprylyl carbonate",
+        "diisopropyl adipate",
+        "glycerin",
+        "methylene bis-benzotriazolyl tetramethylbutylphenol",
+        "water",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "diethylhexyl butamido triazone",
+        "polymethyl methacrylate",
+        "butyl methoxydibenzoylmethane",
+        "butyrospermum parkii butter",
+        "methyl gluceth-20",
+        "isocetyl stearoyl stearate",
+        "triethylhexanoin",
+        "hydrogenated starch hydrolysate",
+        "c10-18 triglycerides",
+        "glyceryl stearate",
+        "peg-100 stearate",
+        "potassium cetyl phosphate",
+        "benzoic acid",
+        "caprylic/capric triglyceride",
+        "caprylyl glycol",
+        "decyl glucoside",
+        "disodium edta",
+        "fragrance",
+        "glyceryl behenate",
+        "glyceryl dibehenate",
+        "phytosterols",
+        "polyacrylate-13",
+        "polyisobutene",
+        "polysorbate 20",
+        "propylene glycol",
+        "sorbitan isostearate",
+        "stearyl alcohol",
+        "tocopherol",
+        "tocopheryl glucoside",
+        "tribehenin",
+        "xanthan gum"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Avene Thermal Spring Water (Avene Aqua)",
+          "normalized": "avene thermal spring water",
+          "position": 1,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "C12-15 Alkyl Benzoate",
+          "normalized": "c12-15 alkyl benzoate",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dicaprylyl Carbonate",
+          "normalized": "dicaprylyl carbonate",
+          "position": 3,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Diisopropyl Adipate",
+          "normalized": "diisopropyl adipate",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 5,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol [Nano]",
+          "normalized": "methylene bis-benzotriazolyl tetramethylbutylphenol",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Water (Aqua)",
+          "normalized": "water",
+          "position": 7,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Diethylhexyl Butamido Triazone",
+          "normalized": "diethylhexyl butamido triazone",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polymethyl Methacrylate",
+          "normalized": "polymethyl methacrylate",
+          "position": 10,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyrospermum Parkii (Shea) Butter (Butyrospermum Parkii Butter)",
+          "normalized": "butyrospermum parkii butter",
+          "position": 12,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Methyl Gluceth-20",
+          "normalized": "methyl gluceth-20",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Isocetyl Stearoyl Stearate",
+          "normalized": "isocetyl stearoyl stearate",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Triethylhexanoin",
+          "normalized": "triethylhexanoin",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrogenated Starch Hydrolysate",
+          "normalized": "hydrogenated starch hydrolysate",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "C10-18 Triglycerides",
+          "normalized": "c10-18 triglycerides",
+          "position": 17,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Stearate",
+          "normalized": "glyceryl stearate",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "PEG-100 Stearate",
+          "normalized": "peg-100 stearate",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Potassium Cetyl Phosphate",
+          "normalized": "potassium cetyl phosphate",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Benzoic Acid",
+          "normalized": "benzoic acid",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 22,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 23,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Decyl Glucoside",
+          "normalized": "decyl glucoside",
+          "position": 24,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium EDTA",
+          "normalized": "disodium edta",
+          "position": 25,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Fragrance (Parfum)",
+          "normalized": "fragrance",
+          "position": 26,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Behenate",
+          "normalized": "glyceryl behenate",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Dibehenate",
+          "normalized": "glyceryl dibehenate",
+          "position": 28,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phytosterols",
+          "normalized": "phytosterols",
+          "position": 29,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polyacrylate-13",
+          "normalized": "polyacrylate-13",
+          "position": 30,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Polyisobutene",
+          "normalized": "polyisobutene",
+          "position": 31,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Polysorbate 20",
+          "normalized": "polysorbate 20",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Propylene Glycol",
+          "normalized": "propylene glycol",
+          "position": 33,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Sorbitan Isostearate",
+          "normalized": "sorbitan isostearate",
+          "position": 34,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Stearyl Alcohol",
+          "normalized": "stearyl alcohol",
+          "position": 35,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 36,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Tocopheryl Glucoside",
+          "normalized": "tocopheryl glucoside",
+          "position": 37,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Tribehenin",
+          "normalized": "tribehenin",
+          "position": 38,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 39,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Tocopherol",
+        "Tocopheryl Glucoside"
+      ]
+    },
+    {
+      "id": "m622",
+      "name": "Avène Hydrance UV Légère Émulsion Hydratante SPF30",
+      "brand": "Avène",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "deshydratation",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Avene Thermal Spring Water (Avene Aqua), C12-15 Alkyl Benzoate, Dicaprylyl Carbonate, Diisopropyl Adipate, Glycerin, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol [Nano], Water (Aqua), Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diethylhexyl Butamido Triazone, Aluminum Starch Octenylsuccinate, Butyl Methoxydibenzoylmethane, Methyl Gluceth-20, Polymethyl Methacrylate, Isocetyl Stearoyl Stearate, Triethylhexanoin, Hydrogenated Starch Hydrolysate, Glyceryl Stearate, PEG-100 Stearate, Potassium Cetyl Phosphate, Benzoic Acid, Caprylic/Capric Triglyceride, Caprylyl Glycol, Decyl Glucoside, Disodium EDTA, Fragrance (Parfum), Glyceryl Behenate, Glyceryl Dibehenate, Phytosterols, Polyacrylate-13, Polyisobutene, Polysorbate 20, Propylene Glycol, Sorbitan Isostearate, Tocopherol, Tocopheryl Glucoside, Tribehenin, Xanthan Gum",
+      "inciSourceUrl": "https://incidecoder.com/products/avene-hydrance-uv-hydrating-emulsion-spf-30",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Avene Hydrance Uv - Light Hydrating Emulsion Spf 30",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "avene thermal spring water",
+        "c12-15 alkyl benzoate",
+        "dicaprylyl carbonate",
+        "diisopropyl adipate",
+        "glycerin",
+        "methylene bis-benzotriazolyl tetramethylbutylphenol",
+        "water",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "diethylhexyl butamido triazone",
+        "aluminum starch octenylsuccinate",
+        "butyl methoxydibenzoylmethane",
+        "methyl gluceth-20",
+        "polymethyl methacrylate",
+        "isocetyl stearoyl stearate",
+        "triethylhexanoin",
+        "hydrogenated starch hydrolysate",
+        "glyceryl stearate",
+        "peg-100 stearate",
+        "potassium cetyl phosphate",
+        "benzoic acid",
+        "caprylic/capric triglyceride",
+        "caprylyl glycol",
+        "decyl glucoside",
+        "disodium edta",
+        "fragrance",
+        "glyceryl behenate",
+        "glyceryl dibehenate",
+        "phytosterols",
+        "polyacrylate-13",
+        "polyisobutene",
+        "polysorbate 20",
+        "propylene glycol",
+        "sorbitan isostearate",
+        "tocopherol",
+        "tocopheryl glucoside",
+        "tribehenin",
+        "xanthan gum"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Avene Thermal Spring Water (Avene Aqua)",
+          "normalized": "avene thermal spring water",
+          "position": 1,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "C12-15 Alkyl Benzoate",
+          "normalized": "c12-15 alkyl benzoate",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dicaprylyl Carbonate",
+          "normalized": "dicaprylyl carbonate",
+          "position": 3,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Diisopropyl Adipate",
+          "normalized": "diisopropyl adipate",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 5,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol [Nano]",
+          "normalized": "methylene bis-benzotriazolyl tetramethylbutylphenol",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Water (Aqua)",
+          "normalized": "water",
+          "position": 7,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Diethylhexyl Butamido Triazone",
+          "normalized": "diethylhexyl butamido triazone",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Aluminum Starch Octenylsuccinate",
+          "normalized": "aluminum starch octenylsuccinate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Methyl Gluceth-20",
+          "normalized": "methyl gluceth-20",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polymethyl Methacrylate",
+          "normalized": "polymethyl methacrylate",
+          "position": 13,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Isocetyl Stearoyl Stearate",
+          "normalized": "isocetyl stearoyl stearate",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Triethylhexanoin",
+          "normalized": "triethylhexanoin",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrogenated Starch Hydrolysate",
+          "normalized": "hydrogenated starch hydrolysate",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Stearate",
+          "normalized": "glyceryl stearate",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "PEG-100 Stearate",
+          "normalized": "peg-100 stearate",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Potassium Cetyl Phosphate",
+          "normalized": "potassium cetyl phosphate",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Benzoic Acid",
+          "normalized": "benzoic acid",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 21,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 22,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Decyl Glucoside",
+          "normalized": "decyl glucoside",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium EDTA",
+          "normalized": "disodium edta",
+          "position": 24,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Fragrance (Parfum)",
+          "normalized": "fragrance",
+          "position": 25,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Behenate",
+          "normalized": "glyceryl behenate",
+          "position": 26,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Dibehenate",
+          "normalized": "glyceryl dibehenate",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phytosterols",
+          "normalized": "phytosterols",
+          "position": 28,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polyacrylate-13",
+          "normalized": "polyacrylate-13",
+          "position": 29,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Polyisobutene",
+          "normalized": "polyisobutene",
+          "position": 30,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Polysorbate 20",
+          "normalized": "polysorbate 20",
+          "position": 31,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Propylene Glycol",
+          "normalized": "propylene glycol",
+          "position": 32,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Sorbitan Isostearate",
+          "normalized": "sorbitan isostearate",
+          "position": 33,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 34,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Tocopheryl Glucoside",
+          "normalized": "tocopheryl glucoside",
+          "position": 35,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Tribehenin",
+          "normalized": "tribehenin",
+          "position": 36,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 37,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Tocopherol",
+        "Tocopheryl Glucoside"
+      ]
+    },
+    {
+      "id": "m623",
+      "name": "Uriage Roséliane CC Crème SPF30",
+      "brand": "Uriage",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "rougeurs",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Aqua (Water, Eau), Dicaprylyl Carbonate, Ci 77891 (Titanium Dioxide), Ethylhexyl Methoxycinnamate, Hydrogenated Vegetable Oil, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Ethylhexyl Triazone, Ethylhexyl Salicylate, Dimethicone, Nylon-12, C20-22 Alkyl Phosphate, Ci 77492 (Iron Oxides), C20-22 Alcohols, Ci 77491 (Iron Oxides), Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diglycerin, Phenoxyethanol, Decyl Glucoside, Triacontanyl Pvp, Parfum (Fragrance), Chlorphenesin, Xanthan Gum, Mica, Brassica Campestris (Rapeseed) Sterols, O-Cymen-5-Ol, Tocopheryl Acetate, Alumina, Sodium Hydroxide, Triethoxycaprylylsilane, Phytosphingosine, Raspberry Seed Oil/Palm Oil Aminopropanediol Esters, Silica, BHT, Panax Ginseng Root Extract, Tocopherol, Maltodextrin, Tin Oxide",
+      "inciSourceUrl": "https://incidecoder.com/products/uriage-roseliane-cc-cream-spf-30",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Uriage Roséliane CC Cream SPF 30",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua",
+        "dicaprylyl carbonate",
+        "ci 77891",
+        "ethylhexyl methoxycinnamate",
+        "hydrogenated vegetable oil",
+        "diethylamino hydroxybenzoyl hexyl benzoate",
+        "ethylhexyl triazone",
+        "ethylhexyl salicylate",
+        "dimethicone",
+        "nylon-12",
+        "c20-22 alkyl phosphate",
+        "ci 77492",
+        "c20-22 alcohols",
+        "ci 77491",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "diglycerin",
+        "phenoxyethanol",
+        "decyl glucoside",
+        "triacontanyl pvp",
+        "parfum",
+        "chlorphenesin",
+        "xanthan gum",
+        "mica",
+        "brassica campestris sterols",
+        "o-cymen-5-ol",
+        "tocopheryl acetate",
+        "alumina",
+        "sodium hydroxide",
+        "triethoxycaprylylsilane",
+        "phytosphingosine",
+        "raspberry seed oil/palm oil aminopropanediol esters",
+        "silica",
+        "bht",
+        "panax ginseng root extract",
+        "tocopherol",
+        "maltodextrin",
+        "tin oxide"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua (Water, Eau)",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Dicaprylyl Carbonate",
+          "normalized": "dicaprylyl carbonate",
+          "position": 2,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Ci 77891 (Titanium Dioxide)",
+          "normalized": "ci 77891",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Methoxycinnamate",
+          "normalized": "ethylhexyl methoxycinnamate",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrogenated Vegetable Oil",
+          "normalized": "hydrogenated vegetable oil",
+          "position": 5,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+          "normalized": "diethylamino hydroxybenzoyl hexyl benzoate",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Triazone",
+          "normalized": "ethylhexyl triazone",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Salicylate",
+          "normalized": "ethylhexyl salicylate",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 9,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Nylon-12",
+          "normalized": "nylon-12",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "C20-22 Alkyl Phosphate",
+          "normalized": "c20-22 alkyl phosphate",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ci 77492 (Iron Oxides)",
+          "normalized": "ci 77492",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "C20-22 Alcohols",
+          "normalized": "c20-22 alcohols",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ci 77491 (Iron Oxides)",
+          "normalized": "ci 77491",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Diglycerin",
+          "normalized": "diglycerin",
+          "position": 16,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 17,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Decyl Glucoside",
+          "normalized": "decyl glucoside",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Triacontanyl Pvp",
+          "normalized": "triacontanyl pvp",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum (Fragrance)",
+          "normalized": "parfum",
+          "position": 20,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Chlorphenesin",
+          "normalized": "chlorphenesin",
+          "position": 21,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 22,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Mica",
+          "normalized": "mica",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Brassica Campestris (Rapeseed) Sterols",
+          "normalized": "brassica campestris sterols",
+          "position": 24,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "O-Cymen-5-Ol",
+          "normalized": "o-cymen-5-ol",
+          "position": 25,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopheryl Acetate",
+          "normalized": "tocopheryl acetate",
+          "position": 26,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Alumina",
+          "normalized": "alumina",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hydroxide",
+          "normalized": "sodium hydroxide",
+          "position": 28,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Triethoxycaprylylsilane",
+          "normalized": "triethoxycaprylylsilane",
+          "position": 29,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Phytosphingosine",
+          "normalized": "phytosphingosine",
+          "position": 30,
+          "family": "ceramide",
+          "function": "barrière",
+          "isActive": true
+        },
+        {
+          "inci": "Raspberry Seed Oil/Palm Oil Aminopropanediol Esters",
+          "normalized": "raspberry seed oil/palm oil aminopropanediol esters",
+          "position": 31,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Silica",
+          "normalized": "silica",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "BHT",
+          "normalized": "bht",
+          "position": 33,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Panax Ginseng Root Extract",
+          "normalized": "panax ginseng root extract",
+          "position": 34,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 35,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Maltodextrin",
+          "normalized": "maltodextrin",
+          "position": 36,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tin Oxide",
+          "normalized": "tin oxide",
+          "position": 37,
+          "family": "",
+          "function": "",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Tocopheryl Acetate",
+        "Phytosphingosine",
+        "Tocopherol"
+      ]
+    },
+    {
+      "id": "m624",
+      "name": "La Roche-Posay Pigmentclar UV SPF30",
+      "brand": "La Roche-Posay",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "taches",
+        "uniformite",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "niacinamide",
+        "salicylique"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Aqua / Water, C12-15 Alkyl Benzoate, Glycerin, Octocrylene, Niacinamide, Octyldodecanol, Dimethicone, Butyl Methoxydibenzoylmethane, Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer, Aluminum Starch Octenylsuccinate, Terephthalylidene Dicamphor Sulfonic Acid, Potassium Cetyl Phosphate, Drometrizole Trisiloxane, Peg-100 Stearate, Stearyl Alcohol, Glyceryl Stearate, Ethylhexyl Triazone, Triethanolamine, Ginkgo Biloba Extract / Ginkgo Biloba Leaf Extract, Phenylethyl Resorcinol, Poloxamer 338, Ammonium Polyacryldimethyltauramide / Ammonium Polyacryloyldimethyl Taurate, Disodium Edta, Capryloyl Salicylic Acid, Caprylyl Glycol, Xanthan Gum, Ferulic Acid, Phenoxyethanol, Parfum / Fragrance",
+      "inciSourceUrl": "https://incidecoder.com/products/la-roche-posay-pigmentclar-uv-spf30-skin-tone-correcting-daily-moisturiser-40ml",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "La Roche-Posay Pigmentclar Uv Spf30 - Skin Tone Correcting Daily Moisturiser 40Ml",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua / water",
+        "c12-15 alkyl benzoate",
+        "glycerin",
+        "octocrylene",
+        "niacinamide",
+        "octyldodecanol",
+        "dimethicone",
+        "butyl methoxydibenzoylmethane",
+        "vinyl dimethicone/methicone silsesquioxane crosspolymer",
+        "aluminum starch octenylsuccinate",
+        "terephthalylidene dicamphor sulfonic acid",
+        "potassium cetyl phosphate",
+        "drometrizole trisiloxane",
+        "peg-100 stearate",
+        "stearyl alcohol",
+        "glyceryl stearate",
+        "ethylhexyl triazone",
+        "triethanolamine",
+        "ginkgo biloba extract / ginkgo biloba leaf extract",
+        "phenylethyl resorcinol",
+        "poloxamer 338",
+        "ammonium polyacryldimethyltauramide / ammonium polyacryloyldimethyl taurate",
+        "disodium edta",
+        "capryloyl salicylic acid",
+        "caprylyl glycol",
+        "xanthan gum",
+        "ferulic acid",
+        "phenoxyethanol",
+        "parfum / fragrance"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua / Water",
+          "normalized": "aqua / water",
+          "position": 1,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "C12-15 Alkyl Benzoate",
+          "normalized": "c12-15 alkyl benzoate",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 3,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Octocrylene",
+          "normalized": "octocrylene",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Niacinamide",
+          "normalized": "niacinamide",
+          "position": 5,
+          "family": "niacinamide",
+          "function": "vitamine B3",
+          "isActive": true
+        },
+        {
+          "inci": "Octyldodecanol",
+          "normalized": "octyldodecanol",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 7,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Vinyl Dimethicone/Methicone Silsesquioxane Crosspolymer",
+          "normalized": "vinyl dimethicone/methicone silsesquioxane crosspolymer",
+          "position": 9,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Aluminum Starch Octenylsuccinate",
+          "normalized": "aluminum starch octenylsuccinate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Terephthalylidene Dicamphor Sulfonic Acid",
+          "normalized": "terephthalylidene dicamphor sulfonic acid",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Potassium Cetyl Phosphate",
+          "normalized": "potassium cetyl phosphate",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Drometrizole Trisiloxane",
+          "normalized": "drometrizole trisiloxane",
+          "position": 13,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Peg-100 Stearate",
+          "normalized": "peg-100 stearate",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Stearyl Alcohol",
+          "normalized": "stearyl alcohol",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Stearate",
+          "normalized": "glyceryl stearate",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Triazone",
+          "normalized": "ethylhexyl triazone",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Triethanolamine",
+          "normalized": "triethanolamine",
+          "position": 18,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Ginkgo Biloba Extract / Ginkgo Biloba Leaf Extract",
+          "normalized": "ginkgo biloba extract / ginkgo biloba leaf extract",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phenylethyl Resorcinol",
+          "normalized": "phenylethyl resorcinol",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Poloxamer 338",
+          "normalized": "poloxamer 338",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ammonium Polyacryldimethyltauramide / Ammonium Polyacryloyldimethyl Taurate",
+          "normalized": "ammonium polyacryldimethyltauramide / ammonium polyacryloyldimethyl taurate",
+          "position": 22,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium Edta",
+          "normalized": "disodium edta",
+          "position": 23,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Capryloyl Salicylic Acid",
+          "normalized": "capryloyl salicylic acid",
+          "position": 24,
+          "family": "bha",
+          "function": "exfoliant BHA",
+          "isActive": true
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 25,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 26,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Ferulic Acid",
+          "normalized": "ferulic acid",
+          "position": 27,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 28,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum / Fragrance",
+          "normalized": "parfum / fragrance",
+          "position": 29,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Niacinamide",
+        "Capryloyl Salicylic Acid",
+        "Ferulic Acid"
+      ]
+    },
+    {
+      "id": "m625",
+      "name": "La Roche-Posay Effaclar Duo+ SPF30",
+      "brand": "La Roche-Posay",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "imperfections",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "niacinamide",
+        "salicylique"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Aqua/Water, Octocrylene, Glycerin, Homosalate, Ethylhexyl Salicylate, Alcohol Denat, Niacinamide, Butyl Methoxydibenzoylmethane, Dimethicone, Sorbitan Stearate, Silica, Isopropyl Lauroyl Sarcosinate, Styrene/Acrylates Copolymer, Propylene Glycol, Potassium Cetyl Phosphate, Diisopropyl Sebacate, PEG-20, PEG-8 Laurate, Zinc, Dimethicone/Vinyl Dimethicone Crosspolymer, Sodium Dodecylbenzenesulfonate, 2-Oleamido-1,3-Octadecanediol, Inulin Lauryl Carbamate, Mannose, Carnosine, Poloxamer 338, Ammonium Polyacryloyldimethyl Taurate, Disodium EDTA, Sucrose Cocoate, Capryloyl Salicylic Acid, Vitreoscilla Ferment, Xanthan Gum, Salicylic Acid, Parfum/Fragrance",
+      "inciSourceUrl": "https://incidecoder.com/products/la-roche-posay-effaclar-duo-spf30",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "La Roche-Posay  Effaclar Duo [+] SPF 30",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua/water",
+        "octocrylene",
+        "glycerin",
+        "homosalate",
+        "ethylhexyl salicylate",
+        "alcohol denat",
+        "niacinamide",
+        "butyl methoxydibenzoylmethane",
+        "dimethicone",
+        "sorbitan stearate",
+        "silica",
+        "isopropyl lauroyl sarcosinate",
+        "styrene/acrylates copolymer",
+        "propylene glycol",
+        "potassium cetyl phosphate",
+        "diisopropyl sebacate",
+        "peg-20",
+        "peg-8 laurate",
+        "zinc",
+        "dimethicone/vinyl dimethicone crosspolymer",
+        "sodium dodecylbenzenesulfonate",
+        "2-oleamido-1,3-octadecanediol",
+        "inulin lauryl carbamate",
+        "mannose",
+        "carnosine",
+        "poloxamer 338",
+        "ammonium polyacryloyldimethyl taurate",
+        "disodium edta",
+        "sucrose cocoate",
+        "capryloyl salicylic acid",
+        "vitreoscilla ferment",
+        "xanthan gum",
+        "salicylic acid",
+        "parfum/fragrance"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua/Water",
+          "normalized": "aqua/water",
+          "position": 1,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Octocrylene",
+          "normalized": "octocrylene",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 3,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Homosalate",
+          "normalized": "homosalate",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Salicylate",
+          "normalized": "ethylhexyl salicylate",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Alcohol Denat",
+          "normalized": "alcohol denat",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Niacinamide",
+          "normalized": "niacinamide",
+          "position": 7,
+          "family": "niacinamide",
+          "function": "vitamine B3",
+          "isActive": true
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 9,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Sorbitan Stearate",
+          "normalized": "sorbitan stearate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Silica",
+          "normalized": "silica",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Isopropyl Lauroyl Sarcosinate",
+          "normalized": "isopropyl lauroyl sarcosinate",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Styrene/Acrylates Copolymer",
+          "normalized": "styrene/acrylates copolymer",
+          "position": 13,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Propylene Glycol",
+          "normalized": "propylene glycol",
+          "position": 14,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Potassium Cetyl Phosphate",
+          "normalized": "potassium cetyl phosphate",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Diisopropyl Sebacate",
+          "normalized": "diisopropyl sebacate",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "PEG-20",
+          "normalized": "peg-20",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "PEG-8 Laurate",
+          "normalized": "peg-8 laurate",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Zinc",
+          "normalized": "zinc",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone/Vinyl Dimethicone Crosspolymer",
+          "normalized": "dimethicone/vinyl dimethicone crosspolymer",
+          "position": 20,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Dodecylbenzenesulfonate",
+          "normalized": "sodium dodecylbenzenesulfonate",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "2-Oleamido-1,3-Octadecanediol",
+          "normalized": "2-oleamido-1,3-octadecanediol",
+          "position": 22,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Inulin Lauryl Carbamate",
+          "normalized": "inulin lauryl carbamate",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Mannose",
+          "normalized": "mannose",
+          "position": 24,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Carnosine",
+          "normalized": "carnosine",
+          "position": 25,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Poloxamer 338",
+          "normalized": "poloxamer 338",
+          "position": 26,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ammonium Polyacryloyldimethyl Taurate",
+          "normalized": "ammonium polyacryloyldimethyl taurate",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium EDTA",
+          "normalized": "disodium edta",
+          "position": 28,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Sucrose Cocoate",
+          "normalized": "sucrose cocoate",
+          "position": 29,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Capryloyl Salicylic Acid",
+          "normalized": "capryloyl salicylic acid",
+          "position": 30,
+          "family": "bha",
+          "function": "exfoliant BHA",
+          "isActive": true
+        },
+        {
+          "inci": "Vitreoscilla Ferment",
+          "normalized": "vitreoscilla ferment",
+          "position": 31,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 32,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Salicylic Acid",
+          "normalized": "salicylic acid",
+          "position": 33,
+          "family": "bha",
+          "function": "exfoliant BHA",
+          "isActive": true
+        },
+        {
+          "inci": "Parfum/Fragrance",
+          "normalized": "parfum/fragrance",
+          "position": 34,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Niacinamide",
+        "Capryloyl Salicylic Acid",
+        "Salicylic Acid"
+      ]
+    },
+    {
+      "id": "m626",
+      "name": "Eucerin Hyaluron-Filler + Elasticity Soin de Jour SPF15",
+      "brand": "Eucerin",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF15 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "rides",
+        "deshydratation",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "hyaluronique",
+        "vitaminec"
+      ],
+      "active": true,
+      "spfValue": 15,
+      "inciRaw": "Aqua, Glycerin, Ethylhexyl Salicylate, Octyldodecanol, Cetearyl Alcohol, Butylene Glycol, Glyceryl Stearate Citrate, Pentylene Glycol, Caprylic/Capric Triglyceride, Butyl Methoxydibenzoylmethane, Ethylhexyl Triazone, Methylpropanediol, Dicaprylyl Ether, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Distarch Phosphate, Silybum Marianum Fruit Extract, Sodium Hyaluronate, Arctium Lappa Fruit Extract, Ascorbyl Palmitate, Lecithin, Tocopherol, Glycine Soja Oil, Hydrogenated Palm Glycerides Citrate, Hydrogenated Coco-Glycerides, Sodium Carbomer, Dimethicone, Sodium Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Butylene Glycol Dicaprylate/Dicaprate, Benzyl Alcohol, Trisodium EDTA, Caprylyl Glycol, BHT, Parfum",
+      "inciSourceUrl": "https://incidecoder.com/products/eucerin-hyaluron-filler-elasticity-day-cream-spf15",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Eucerin Hyaluron-Filler + Elasticity Day Cream Spf15",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua",
+        "glycerin",
+        "ethylhexyl salicylate",
+        "octyldodecanol",
+        "cetearyl alcohol",
+        "butylene glycol",
+        "glyceryl stearate citrate",
+        "pentylene glycol",
+        "caprylic/capric triglyceride",
+        "butyl methoxydibenzoylmethane",
+        "ethylhexyl triazone",
+        "methylpropanediol",
+        "dicaprylyl ether",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "distarch phosphate",
+        "silybum marianum fruit extract",
+        "sodium hyaluronate",
+        "arctium lappa fruit extract",
+        "ascorbyl palmitate",
+        "lecithin",
+        "tocopherol",
+        "glycine soja oil",
+        "hydrogenated palm glycerides citrate",
+        "hydrogenated coco-glycerides",
+        "sodium carbomer",
+        "dimethicone",
+        "sodium acrylates/c10-30 alkyl acrylate crosspolymer",
+        "butylene glycol dicaprylate/dicaprate",
+        "benzyl alcohol",
+        "trisodium edta",
+        "caprylyl glycol",
+        "bht",
+        "parfum"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 2,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Salicylate",
+          "normalized": "ethylhexyl salicylate",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Octyldodecanol",
+          "normalized": "octyldodecanol",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Alcohol",
+          "normalized": "cetearyl alcohol",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butylene Glycol",
+          "normalized": "butylene glycol",
+          "position": 6,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Stearate Citrate",
+          "normalized": "glyceryl stearate citrate",
+          "position": 7,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Pentylene Glycol",
+          "normalized": "pentylene glycol",
+          "position": 8,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 9,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Triazone",
+          "normalized": "ethylhexyl triazone",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Methylpropanediol",
+          "normalized": "methylpropanediol",
+          "position": 12,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Dicaprylyl Ether",
+          "normalized": "dicaprylyl ether",
+          "position": 13,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Distarch Phosphate",
+          "normalized": "distarch phosphate",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Silybum Marianum Fruit Extract",
+          "normalized": "silybum marianum fruit extract",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hyaluronate",
+          "normalized": "sodium hyaluronate",
+          "position": 17,
+          "family": "ha",
+          "function": "humectant",
+          "isActive": true
+        },
+        {
+          "inci": "Arctium Lappa Fruit Extract",
+          "normalized": "arctium lappa fruit extract",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ascorbyl Palmitate",
+          "normalized": "ascorbyl palmitate",
+          "position": 19,
+          "family": "vitc",
+          "function": "vitamine C",
+          "isActive": true
+        },
+        {
+          "inci": "Lecithin",
+          "normalized": "lecithin",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 21,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Glycine Soja Oil",
+          "normalized": "glycine soja oil",
+          "position": 22,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrogenated Palm Glycerides Citrate",
+          "normalized": "hydrogenated palm glycerides citrate",
+          "position": 23,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrogenated Coco-Glycerides",
+          "normalized": "hydrogenated coco-glycerides",
+          "position": 24,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Carbomer",
+          "normalized": "sodium carbomer",
+          "position": 25,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 26,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+          "normalized": "sodium acrylates/c10-30 alkyl acrylate crosspolymer",
+          "position": 27,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Butylene Glycol Dicaprylate/Dicaprate",
+          "normalized": "butylene glycol dicaprylate/dicaprate",
+          "position": 28,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Benzyl Alcohol",
+          "normalized": "benzyl alcohol",
+          "position": 29,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Trisodium EDTA",
+          "normalized": "trisodium edta",
+          "position": 30,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 31,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "BHT",
+          "normalized": "bht",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum",
+          "normalized": "parfum",
+          "position": 33,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Sodium Hyaluronate",
+        "Ascorbyl Palmitate",
+        "Tocopherol"
+      ]
+    },
+    {
+      "id": "m627",
+      "name": "Nivea Q10 Power Soin de Jour Anti-Rides SPF15",
+      "brand": "Nivea",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF15 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "rides",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "tocopherol"
+      ],
+      "active": true,
+      "spfValue": 15,
+      "inciRaw": "Aqua, Glycerin, Butyrospermum Parkii Butter, Cetearyl Alcohol, Ethylhexyl Salicylate, Methylpropanediol, Glyceryl Stearate SE, Butyl Methoxydibenzoylmethane, Octocrylene, C12-15 Alkyl Benzoate, Caprylic/Capric Triglyceride, Phenylbenzimidazole Sulfonic Acid, Synthetic Beeswax, Ubiquinone, Creatine, 1-Methylhydantoin-2-Imide, Tocopheryl Acetate, Xanthan Gum, Carbomer, Dimethicone, Trisodium EDTA, Ethylhexylglycerin, Sodium Hydroxide, Phenoxyethanol, Benzyl Alcohol, Limonene, Parfum",
+      "inciSourceUrl": "https://incidecoder.com/products/nivea-q10-power-day-cream-spf15",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Nivea Q10 Power Day Cream SPF 15",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua",
+        "glycerin",
+        "butyrospermum parkii butter",
+        "cetearyl alcohol",
+        "ethylhexyl salicylate",
+        "methylpropanediol",
+        "glyceryl stearate se",
+        "butyl methoxydibenzoylmethane",
+        "octocrylene",
+        "c12-15 alkyl benzoate",
+        "caprylic/capric triglyceride",
+        "phenylbenzimidazole sulfonic acid",
+        "synthetic beeswax",
+        "ubiquinone",
+        "creatine",
+        "1-methylhydantoin-2-imide",
+        "tocopheryl acetate",
+        "xanthan gum",
+        "carbomer",
+        "dimethicone",
+        "trisodium edta",
+        "ethylhexylglycerin",
+        "sodium hydroxide",
+        "phenoxyethanol",
+        "benzyl alcohol",
+        "limonene",
+        "parfum"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 2,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Butyrospermum Parkii Butter",
+          "normalized": "butyrospermum parkii butter",
+          "position": 3,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Alcohol",
+          "normalized": "cetearyl alcohol",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Salicylate",
+          "normalized": "ethylhexyl salicylate",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Methylpropanediol",
+          "normalized": "methylpropanediol",
+          "position": 6,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Stearate SE",
+          "normalized": "glyceryl stearate se",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Octocrylene",
+          "normalized": "octocrylene",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "C12-15 Alkyl Benzoate",
+          "normalized": "c12-15 alkyl benzoate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 11,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Phenylbenzimidazole Sulfonic Acid",
+          "normalized": "phenylbenzimidazole sulfonic acid",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Synthetic Beeswax",
+          "normalized": "synthetic beeswax",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ubiquinone",
+          "normalized": "ubiquinone",
+          "position": 14,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Creatine",
+          "normalized": "creatine",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "1-Methylhydantoin-2-Imide",
+          "normalized": "1-methylhydantoin-2-imide",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopheryl Acetate",
+          "normalized": "tocopheryl acetate",
+          "position": 17,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 18,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Carbomer",
+          "normalized": "carbomer",
+          "position": 19,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 20,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Trisodium EDTA",
+          "normalized": "trisodium edta",
+          "position": 21,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexylglycerin",
+          "normalized": "ethylhexylglycerin",
+          "position": 22,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hydroxide",
+          "normalized": "sodium hydroxide",
+          "position": 23,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 24,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Benzyl Alcohol",
+          "normalized": "benzyl alcohol",
+          "position": 25,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Limonene",
+          "normalized": "limonene",
+          "position": 26,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum",
+          "normalized": "parfum",
+          "position": 27,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Ubiquinone",
+        "Tocopheryl Acetate"
+      ]
+    },
+    {
+      "id": "m628",
+      "name": "Nivea Q10 Power Soin de Jour Anti-Rides SPF30",
+      "brand": "Nivea",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "rides",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "tocopherol"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Aqua, Glycerin, Cetearyl Alcohol, Methylpropanediol, Tapioca Starch, Butyl Methoxydibenzoylmethane, Ethylhexyl Salicylate, Dicaprylyl Carbonate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Ethylhexyl Stearate, Ethylhexyl Triazone, Phenylbenzimidazole Sulfonic Acid, Behenyl Alcohol, Triisostearin, Glyceryl Stearate, Ubiquinone, Creatine, 1-Methylhydantoin-2-Imide, Tocopherol, Sodium Stearoyl Glutamate, Ethylhexylglycerin, Xanthan Gum, Sodium Chloride, Trisodium EDTA, Sodium Hydroxide, Phenoxyethanol, Parfum",
+      "inciSourceUrl": "https://incidecoder.com/products/nivea-q10-power-anti-wrinkle-day-cream-moisturiser-spf30",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Nivea Q10 Power Anti-wrinkle Day Cream Moisturiser SPF30",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua",
+        "glycerin",
+        "cetearyl alcohol",
+        "methylpropanediol",
+        "tapioca starch",
+        "butyl methoxydibenzoylmethane",
+        "ethylhexyl salicylate",
+        "dicaprylyl carbonate",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "ethylhexyl stearate",
+        "ethylhexyl triazone",
+        "phenylbenzimidazole sulfonic acid",
+        "behenyl alcohol",
+        "triisostearin",
+        "glyceryl stearate",
+        "ubiquinone",
+        "creatine",
+        "1-methylhydantoin-2-imide",
+        "tocopherol",
+        "sodium stearoyl glutamate",
+        "ethylhexylglycerin",
+        "xanthan gum",
+        "sodium chloride",
+        "trisodium edta",
+        "sodium hydroxide",
+        "phenoxyethanol",
+        "parfum"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 2,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Alcohol",
+          "normalized": "cetearyl alcohol",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Methylpropanediol",
+          "normalized": "methylpropanediol",
+          "position": 4,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Tapioca Starch",
+          "normalized": "tapioca starch",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Salicylate",
+          "normalized": "ethylhexyl salicylate",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dicaprylyl Carbonate",
+          "normalized": "dicaprylyl carbonate",
+          "position": 8,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Stearate",
+          "normalized": "ethylhexyl stearate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Triazone",
+          "normalized": "ethylhexyl triazone",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phenylbenzimidazole Sulfonic Acid",
+          "normalized": "phenylbenzimidazole sulfonic acid",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Behenyl Alcohol",
+          "normalized": "behenyl alcohol",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Triisostearin",
+          "normalized": "triisostearin",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Stearate",
+          "normalized": "glyceryl stearate",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ubiquinone",
+          "normalized": "ubiquinone",
+          "position": 16,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Creatine",
+          "normalized": "creatine",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "1-Methylhydantoin-2-Imide",
+          "normalized": "1-methylhydantoin-2-imide",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 19,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Sodium Stearoyl Glutamate",
+          "normalized": "sodium stearoyl glutamate",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexylglycerin",
+          "normalized": "ethylhexylglycerin",
+          "position": 21,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 22,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Chloride",
+          "normalized": "sodium chloride",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Trisodium EDTA",
+          "normalized": "trisodium edta",
+          "position": 24,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hydroxide",
+          "normalized": "sodium hydroxide",
+          "position": 25,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 26,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum",
+          "normalized": "parfum",
+          "position": 27,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Ubiquinone",
+        "Tocopherol"
+      ]
+    },
+    {
+      "id": "m629",
+      "name": "Nivea Hyaluron Cellular Filler Soin de Jour SPF15",
+      "brand": "Nivea",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF15 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "rides",
+        "deshydratation",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "hyaluronique"
+      ],
+      "active": true,
+      "spfValue": 15,
+      "inciRaw": "Aqua, Glycerin, Ethylhexyl Salicylate, Cetearyl Alcohol, Dimethicone, Alcohol Denat, Glyceryl Stearate SE, Butyl Methoxydibenzoylmethane, Methylpropanediol, Octocrylene, Polymethylsilsesquioxane, Butyrospermum Parkii Butter, Cetyl Alcohol, Ethylhexyl Stearate, Phenylbenzimidazole Sulfonic Acid, Magnolia Officinalis Bark Extract, Creatine, 1-Methylhydantoin-2-Imide, Sodium Hyaluronate, Tapioca Starch, Ethylhexylglycerin, Xanthan Gum, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Trisodium EDTA, Sodium Hydroxide, Phenoxyethanol, Limonene, Linalool, Citronellol, Benzyl Alcohol, Geraniol, Alpha-Isomethyl Ionone, Citral, Parfum",
+      "inciSourceUrl": "https://incidecoder.com/products/nivea-hyaluron-cellular-filler-extra-firming-and-cell-activating-anti-age-day-care-spf15",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Nivea Hyaluron Cellular Filler Extra Firming And Cell Activating Anti-age Day Care SPF15",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua",
+        "glycerin",
+        "ethylhexyl salicylate",
+        "cetearyl alcohol",
+        "dimethicone",
+        "alcohol denat",
+        "glyceryl stearate se",
+        "butyl methoxydibenzoylmethane",
+        "methylpropanediol",
+        "octocrylene",
+        "polymethylsilsesquioxane",
+        "butyrospermum parkii butter",
+        "cetyl alcohol",
+        "ethylhexyl stearate",
+        "phenylbenzimidazole sulfonic acid",
+        "magnolia officinalis bark extract",
+        "creatine",
+        "1-methylhydantoin-2-imide",
+        "sodium hyaluronate",
+        "tapioca starch",
+        "ethylhexylglycerin",
+        "xanthan gum",
+        "acrylates/c10-30 alkyl acrylate crosspolymer",
+        "trisodium edta",
+        "sodium hydroxide",
+        "phenoxyethanol",
+        "limonene",
+        "linalool",
+        "citronellol",
+        "benzyl alcohol",
+        "geraniol",
+        "alpha-isomethyl ionone",
+        "citral",
+        "parfum"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 2,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Salicylate",
+          "normalized": "ethylhexyl salicylate",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Alcohol",
+          "normalized": "cetearyl alcohol",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 5,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Alcohol Denat",
+          "normalized": "alcohol denat",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Stearate SE",
+          "normalized": "glyceryl stearate se",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Methylpropanediol",
+          "normalized": "methylpropanediol",
+          "position": 9,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Octocrylene",
+          "normalized": "octocrylene",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polymethylsilsesquioxane",
+          "normalized": "polymethylsilsesquioxane",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyrospermum Parkii Butter",
+          "normalized": "butyrospermum parkii butter",
+          "position": 12,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Cetyl Alcohol",
+          "normalized": "cetyl alcohol",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Stearate",
+          "normalized": "ethylhexyl stearate",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phenylbenzimidazole Sulfonic Acid",
+          "normalized": "phenylbenzimidazole sulfonic acid",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Magnolia Officinalis Bark Extract",
+          "normalized": "magnolia officinalis bark extract",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Creatine",
+          "normalized": "creatine",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "1-Methylhydantoin-2-Imide",
+          "normalized": "1-methylhydantoin-2-imide",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hyaluronate",
+          "normalized": "sodium hyaluronate",
+          "position": 19,
+          "family": "ha",
+          "function": "humectant",
+          "isActive": true
+        },
+        {
+          "inci": "Tapioca Starch",
+          "normalized": "tapioca starch",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexylglycerin",
+          "normalized": "ethylhexylglycerin",
+          "position": 21,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 22,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+          "normalized": "acrylates/c10-30 alkyl acrylate crosspolymer",
+          "position": 23,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Trisodium EDTA",
+          "normalized": "trisodium edta",
+          "position": 24,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hydroxide",
+          "normalized": "sodium hydroxide",
+          "position": 25,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 26,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Limonene",
+          "normalized": "limonene",
+          "position": 27,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Linalool",
+          "normalized": "linalool",
+          "position": 28,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Citronellol",
+          "normalized": "citronellol",
+          "position": 29,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Benzyl Alcohol",
+          "normalized": "benzyl alcohol",
+          "position": 30,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Geraniol",
+          "normalized": "geraniol",
+          "position": 31,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Alpha-Isomethyl Ionone",
+          "normalized": "alpha-isomethyl ionone",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Citral",
+          "normalized": "citral",
+          "position": 33,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum",
+          "normalized": "parfum",
+          "position": 34,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Sodium Hyaluronate"
+      ]
+    },
+    {
+      "id": "m630",
+      "name": "Nivea Cellular Expert Lift Pure Bakuchiol Soin de Jour SPF30",
+      "brand": "Nivea",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "rides",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "bakuchiol",
+        "hyaluronique",
+        "tocopherol"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Aqua, Glycerin, Methylpropanediol, Tapioca Starch, Ethylhexyl Salicylate, Butyl Methoxydibenzoylmethane, Dicaprylyl Carbonate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Cetearyl Alcohol, Ethylhexyl Stearate, Phenylbenzimidazole Sulfonic Acid, Ethylhexyl Triazone, Glyceryl Stearate, Behenyl Alcohol, Triisostearin, Bakuchiol, Creatine, 1-Methylhydantoin-2-Imide, Sodium Hyaluronate, Tocopherol, Sodium Stearoyl Glutamate, Ethylhexylglycerin, 1,2-Hexanediol, Xanthan Gum, Trisodium EDTA, Sodium Hydroxide, Sodium Chloride, Phenoxyethanol, Sodium Sulfate, Parfum, Ci 15985, Ci 16035",
+      "inciSourceUrl": "https://incidecoder.com/products/nivea-cellular-expert-lift-pure-bakuchiol-anti-age-day-cream-spf30",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Nivea Cellular Expert Lift Pure Bakuchiol Anti-age Day Cream SPF30",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua",
+        "glycerin",
+        "methylpropanediol",
+        "tapioca starch",
+        "ethylhexyl salicylate",
+        "butyl methoxydibenzoylmethane",
+        "dicaprylyl carbonate",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "cetearyl alcohol",
+        "ethylhexyl stearate",
+        "phenylbenzimidazole sulfonic acid",
+        "ethylhexyl triazone",
+        "glyceryl stearate",
+        "behenyl alcohol",
+        "triisostearin",
+        "bakuchiol",
+        "creatine",
+        "1-methylhydantoin-2-imide",
+        "sodium hyaluronate",
+        "tocopherol",
+        "sodium stearoyl glutamate",
+        "ethylhexylglycerin",
+        "1,2-hexanediol",
+        "xanthan gum",
+        "trisodium edta",
+        "sodium hydroxide",
+        "sodium chloride",
+        "phenoxyethanol",
+        "sodium sulfate",
+        "parfum",
+        "ci 15985",
+        "ci 16035"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 2,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Methylpropanediol",
+          "normalized": "methylpropanediol",
+          "position": 3,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Tapioca Starch",
+          "normalized": "tapioca starch",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Salicylate",
+          "normalized": "ethylhexyl salicylate",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dicaprylyl Carbonate",
+          "normalized": "dicaprylyl carbonate",
+          "position": 7,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Alcohol",
+          "normalized": "cetearyl alcohol",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Stearate",
+          "normalized": "ethylhexyl stearate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phenylbenzimidazole Sulfonic Acid",
+          "normalized": "phenylbenzimidazole sulfonic acid",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Triazone",
+          "normalized": "ethylhexyl triazone",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Stearate",
+          "normalized": "glyceryl stearate",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Behenyl Alcohol",
+          "normalized": "behenyl alcohol",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Triisostearin",
+          "normalized": "triisostearin",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Bakuchiol",
+          "normalized": "bakuchiol",
+          "position": 16,
+          "family": "retinoid_like",
+          "function": "rétinol-like",
+          "isActive": true
+        },
+        {
+          "inci": "Creatine",
+          "normalized": "creatine",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "1-Methylhydantoin-2-Imide",
+          "normalized": "1-methylhydantoin-2-imide",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hyaluronate",
+          "normalized": "sodium hyaluronate",
+          "position": 19,
+          "family": "ha",
+          "function": "humectant",
+          "isActive": true
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 20,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Sodium Stearoyl Glutamate",
+          "normalized": "sodium stearoyl glutamate",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexylglycerin",
+          "normalized": "ethylhexylglycerin",
+          "position": 22,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "1,2-Hexanediol",
+          "normalized": "1,2-hexanediol",
+          "position": 23,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 24,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Trisodium EDTA",
+          "normalized": "trisodium edta",
+          "position": 25,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hydroxide",
+          "normalized": "sodium hydroxide",
+          "position": 26,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Chloride",
+          "normalized": "sodium chloride",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 28,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Sulfate",
+          "normalized": "sodium sulfate",
+          "position": 29,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum",
+          "normalized": "parfum",
+          "position": 30,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Ci 15985",
+          "normalized": "ci 15985",
+          "position": 31,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ci 16035",
+          "normalized": "ci 16035",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Bakuchiol",
+        "Sodium Hyaluronate",
+        "Tocopherol"
+      ]
+    },
+    {
+      "id": "m631",
+      "name": "Clarins Hydra-Essentiel Lotion Hydratante SPF15",
+      "brand": "Clarins",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF15 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "deshydratation",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf"
+      ],
+      "active": true,
+      "spfValue": 15,
+      "inciRaw": "Aqua/Water/Eau, Homosalate, Glycerin, Butyloctyl Salicylate, Octocrylene, Dimethicone, Butyl Methoxydibenzoylmethane, Cetearyl Alcohol, Potassium Cetyl Phosphate, Parfum/Fragrance, Ammonium Acryloyldimethyltaurate/VP Copolymer, Xylitylglucoside, Caprylyl Glycol, Cetearyl Glucoside, Anhydroxylitol, Disodium EDTA, Ethylhexylglycerin, Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer, Xylitol, Sodium Dehydroacetate, Butylene Glycol, Tocopherol, Dimethiconol, Diospyros Mespiliformis Leaf Extract, Glucose, Maltodextrin, Kalanchoe Pinnata Leaf Extract, Zinc Gluconate, Sanicula Europaea Extract, Citric Acid, Phenoxyethanol, Lapsana Communis Flower/Leaf/Stem Extract, Furcellaria Lumbricalis Extract, Sodium Benzoate, Potassium Sorbate, Maris Sal/Sea Salt/Sel Marin, Callicarpa Japonica Fruit Extract",
+      "inciSourceUrl": "https://incidecoder.com/products/clarins-hydra-essentiel-lotion-spf15-normal-to-combination-skin",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Clarins Hydra-Essentiel Lotion Spf15+ - Normal To Combination Skin",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua/water/eau",
+        "homosalate",
+        "glycerin",
+        "butyloctyl salicylate",
+        "octocrylene",
+        "dimethicone",
+        "butyl methoxydibenzoylmethane",
+        "cetearyl alcohol",
+        "potassium cetyl phosphate",
+        "parfum/fragrance",
+        "ammonium acryloyldimethyltaurate/vp copolymer",
+        "xylitylglucoside",
+        "caprylyl glycol",
+        "cetearyl glucoside",
+        "anhydroxylitol",
+        "disodium edta",
+        "ethylhexylglycerin",
+        "hydroxyethyl acrylate/sodium acryloyldimethyl taurate copolymer",
+        "xylitol",
+        "sodium dehydroacetate",
+        "butylene glycol",
+        "tocopherol",
+        "dimethiconol",
+        "diospyros mespiliformis leaf extract",
+        "glucose",
+        "maltodextrin",
+        "kalanchoe pinnata leaf extract",
+        "zinc gluconate",
+        "sanicula europaea extract",
+        "citric acid",
+        "phenoxyethanol",
+        "lapsana communis flower/leaf/stem extract",
+        "furcellaria lumbricalis extract",
+        "sodium benzoate",
+        "potassium sorbate",
+        "maris sal/sea salt/sel marin",
+        "callicarpa japonica fruit extract"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua/Water/Eau",
+          "normalized": "aqua/water/eau",
+          "position": 1,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Homosalate",
+          "normalized": "homosalate",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 3,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Butyloctyl Salicylate",
+          "normalized": "butyloctyl salicylate",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Octocrylene",
+          "normalized": "octocrylene",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 6,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Alcohol",
+          "normalized": "cetearyl alcohol",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Potassium Cetyl Phosphate",
+          "normalized": "potassium cetyl phosphate",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum/Fragrance",
+          "normalized": "parfum/fragrance",
+          "position": 10,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Ammonium Acryloyldimethyltaurate/VP Copolymer",
+          "normalized": "ammonium acryloyldimethyltaurate/vp copolymer",
+          "position": 11,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Xylitylglucoside",
+          "normalized": "xylitylglucoside",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 13,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Glucoside",
+          "normalized": "cetearyl glucoside",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Anhydroxylitol",
+          "normalized": "anhydroxylitol",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium EDTA",
+          "normalized": "disodium edta",
+          "position": 16,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexylglycerin",
+          "normalized": "ethylhexylglycerin",
+          "position": 17,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Hydroxyethyl Acrylate/Sodium Acryloyldimethyl Taurate Copolymer",
+          "normalized": "hydroxyethyl acrylate/sodium acryloyldimethyl taurate copolymer",
+          "position": 18,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Xylitol",
+          "normalized": "xylitol",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Dehydroacetate",
+          "normalized": "sodium dehydroacetate",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butylene Glycol",
+          "normalized": "butylene glycol",
+          "position": 21,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 22,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Dimethiconol",
+          "normalized": "dimethiconol",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Diospyros Mespiliformis Leaf Extract",
+          "normalized": "diospyros mespiliformis leaf extract",
+          "position": 24,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glucose",
+          "normalized": "glucose",
+          "position": 25,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Maltodextrin",
+          "normalized": "maltodextrin",
+          "position": 26,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Kalanchoe Pinnata Leaf Extract",
+          "normalized": "kalanchoe pinnata leaf extract",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Zinc Gluconate",
+          "normalized": "zinc gluconate",
+          "position": 28,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sanicula Europaea Extract",
+          "normalized": "sanicula europaea extract",
+          "position": 29,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Citric Acid",
+          "normalized": "citric acid",
+          "position": 30,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 31,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Lapsana Communis Flower/Leaf/Stem Extract",
+          "normalized": "lapsana communis flower/leaf/stem extract",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Furcellaria Lumbricalis Extract",
+          "normalized": "furcellaria lumbricalis extract",
+          "position": 33,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Benzoate",
+          "normalized": "sodium benzoate",
+          "position": 34,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Potassium Sorbate",
+          "normalized": "potassium sorbate",
+          "position": 35,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Maris Sal/Sea Salt/Sel Marin",
+          "normalized": "maris sal/sea salt/sel marin",
+          "position": 36,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Callicarpa Japonica Fruit Extract",
+          "normalized": "callicarpa japonica fruit extract",
+          "position": 37,
+          "family": "",
+          "function": "",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Tocopherol"
+      ]
+    },
+    {
+      "id": "m632",
+      "name": "L'Oréal Paris Revitalift Hyaluron Aqua Fluide SPF30",
+      "brand": "L'Oréal Paris",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "rides",
+        "deshydratation",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "niacinamide",
+        "hyaluronique"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Aqua/Water, Diisopropyl Sebacate, Isopropyl Myristate, Alcohol Denat, Silica, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Glycerin, Phenylbenzimidazole Sulfonic Acid, Ethylhexyl Triazone, Butyl Methoxydibenzoylmethane, Propanediol, C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer, Triethanolamine, Niacinamide, Caprylic/Capric Triglyceride, Cellulose, Silica Silylate, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Caprylyl Glycol, Disodium Phosphate, Hydroxyacetophenone, Hydroxyethylcellulose, Polysorbate 60, Sodium Hyaluronate, Sodium Phosphate, Trisodium Ethylenediamine Disuccinate, Carvone, Citronellol, Limonene, Linalool, Linalyl Acetate, Pinene, Terpineol, Ci 17200/Red 33, Ci 60730/Ext. Violet 2, Parfum/Fragrance",
+      "inciSourceUrl": "https://incidecoder.com/products/loreal-revitalift-hyaluron-aqua-fluid-spf-30",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "L'Oreal Revitalift Hyaluron Aqua-Fluid SPF 30",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua/water",
+        "diisopropyl sebacate",
+        "isopropyl myristate",
+        "alcohol denat",
+        "silica",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "glycerin",
+        "phenylbenzimidazole sulfonic acid",
+        "ethylhexyl triazone",
+        "butyl methoxydibenzoylmethane",
+        "propanediol",
+        "c12-22 alkyl acrylate/hydroxyethylacrylate copolymer",
+        "triethanolamine",
+        "niacinamide",
+        "caprylic/capric triglyceride",
+        "cellulose",
+        "silica silylate",
+        "acrylates/c10-30 alkyl acrylate crosspolymer",
+        "caprylyl glycol",
+        "disodium phosphate",
+        "hydroxyacetophenone",
+        "hydroxyethylcellulose",
+        "polysorbate 60",
+        "sodium hyaluronate",
+        "sodium phosphate",
+        "trisodium ethylenediamine disuccinate",
+        "carvone",
+        "citronellol",
+        "limonene",
+        "linalool",
+        "linalyl acetate",
+        "pinene",
+        "terpineol",
+        "ci 17200/red 33",
+        "ci 60730/ext. violet 2",
+        "parfum/fragrance"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua/Water",
+          "normalized": "aqua/water",
+          "position": 1,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Diisopropyl Sebacate",
+          "normalized": "diisopropyl sebacate",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Isopropyl Myristate",
+          "normalized": "isopropyl myristate",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Alcohol Denat",
+          "normalized": "alcohol denat",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Silica",
+          "normalized": "silica",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 7,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Phenylbenzimidazole Sulfonic Acid",
+          "normalized": "phenylbenzimidazole sulfonic acid",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Triazone",
+          "normalized": "ethylhexyl triazone",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Propanediol",
+          "normalized": "propanediol",
+          "position": 11,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "C12-22 Alkyl Acrylate/Hydroxyethylacrylate Copolymer",
+          "normalized": "c12-22 alkyl acrylate/hydroxyethylacrylate copolymer",
+          "position": 12,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Triethanolamine",
+          "normalized": "triethanolamine",
+          "position": 13,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Niacinamide",
+          "normalized": "niacinamide",
+          "position": 14,
+          "family": "niacinamide",
+          "function": "vitamine B3",
+          "isActive": true
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 15,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Cellulose",
+          "normalized": "cellulose",
+          "position": 16,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Silica Silylate",
+          "normalized": "silica silylate",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+          "normalized": "acrylates/c10-30 alkyl acrylate crosspolymer",
+          "position": 18,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 19,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium Phosphate",
+          "normalized": "disodium phosphate",
+          "position": 20,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Hydroxyacetophenone",
+          "normalized": "hydroxyacetophenone",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydroxyethylcellulose",
+          "normalized": "hydroxyethylcellulose",
+          "position": 22,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Polysorbate 60",
+          "normalized": "polysorbate 60",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hyaluronate",
+          "normalized": "sodium hyaluronate",
+          "position": 24,
+          "family": "ha",
+          "function": "humectant",
+          "isActive": true
+        },
+        {
+          "inci": "Sodium Phosphate",
+          "normalized": "sodium phosphate",
+          "position": 25,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Trisodium Ethylenediamine Disuccinate",
+          "normalized": "trisodium ethylenediamine disuccinate",
+          "position": 26,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Carvone",
+          "normalized": "carvone",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Citronellol",
+          "normalized": "citronellol",
+          "position": 28,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Limonene",
+          "normalized": "limonene",
+          "position": 29,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Linalool",
+          "normalized": "linalool",
+          "position": 30,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Linalyl Acetate",
+          "normalized": "linalyl acetate",
+          "position": 31,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Pinene",
+          "normalized": "pinene",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Terpineol",
+          "normalized": "terpineol",
+          "position": 33,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ci 17200/Red 33",
+          "normalized": "ci 17200/red 33",
+          "position": 34,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ci 60730/Ext. Violet 2",
+          "normalized": "ci 60730/ext. violet 2",
+          "position": 35,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum/Fragrance",
+          "normalized": "parfum/fragrance",
+          "position": 36,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Niacinamide",
+        "Sodium Hyaluronate"
+      ]
+    },
+    {
+      "id": "m633",
+      "name": "Ducray Ictyane Hydra UV SPF30",
+      "brand": "Ducray",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "description": "Soin de jour avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "deshydratation",
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Water (Aqua), Triethylhexanoin, Glycerin, Coco-Caprylate/Caprate, Tribehenin PEG-20 Esters, Diethylhexyl Butamido Triazone, Dicaprylyl Carbonate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Butyl Methoxydibenzoylmethane, Crambe Abyssinica Seed Oil, Dimethicone, Glycol Palmitate, Polymethyl Methacrylate, Methyl Gluceth-20, Methylene Bis-Benzotriazolyl Tetramethylbutylphenol [Nano], Cetyl Alcohol, Hydrogenated Starch Hydrolysate, Caffeine Carboxylic Acid, 1,2-Hexanediol, Caprylyl Glycol, Decyl Glucoside, Disodium EDTA, Fragrance (Parfum), Helianthus Annuus (Sunflower) Seed Oil (Helianthus Annuus Seed Oil), Polyacrylate-13, Polyisobutene, Polysorbate 20, Propylene Glycol, Sodium Hydroxide, Sorbitan Isostearate, Tocopherol, Tocopheryl Acetate, Tribehenin, Tropolone, Xanthan Gum",
+      "inciSourceUrl": "https://incidecoder.com/products/ducray-ictyane-hydra-uv-spf-30",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "Ducray Ictyane Hydra Uv Spf 30",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "water",
+        "triethylhexanoin",
+        "glycerin",
+        "coco-caprylate/caprate",
+        "tribehenin peg-20 esters",
+        "diethylhexyl butamido triazone",
+        "dicaprylyl carbonate",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "butyl methoxydibenzoylmethane",
+        "crambe abyssinica seed oil",
+        "dimethicone",
+        "glycol palmitate",
+        "polymethyl methacrylate",
+        "methyl gluceth-20",
+        "methylene bis-benzotriazolyl tetramethylbutylphenol",
+        "cetyl alcohol",
+        "hydrogenated starch hydrolysate",
+        "caffeine carboxylic acid",
+        "1,2-hexanediol",
+        "caprylyl glycol",
+        "decyl glucoside",
+        "disodium edta",
+        "fragrance",
+        "helianthus annuus seed oil",
+        "polyacrylate-13",
+        "polyisobutene",
+        "polysorbate 20",
+        "propylene glycol",
+        "sodium hydroxide",
+        "sorbitan isostearate",
+        "tocopherol",
+        "tocopheryl acetate",
+        "tribehenin",
+        "tropolone",
+        "xanthan gum"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Water (Aqua)",
+          "normalized": "water",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Triethylhexanoin",
+          "normalized": "triethylhexanoin",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 3,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Coco-Caprylate/Caprate",
+          "normalized": "coco-caprylate/caprate",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tribehenin PEG-20 Esters",
+          "normalized": "tribehenin peg-20 esters",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Diethylhexyl Butamido Triazone",
+          "normalized": "diethylhexyl butamido triazone",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dicaprylyl Carbonate",
+          "normalized": "dicaprylyl carbonate",
+          "position": 7,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Crambe Abyssinica Seed Oil",
+          "normalized": "crambe abyssinica seed oil",
+          "position": 10,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 11,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Glycol Palmitate",
+          "normalized": "glycol palmitate",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polymethyl Methacrylate",
+          "normalized": "polymethyl methacrylate",
+          "position": 13,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Methyl Gluceth-20",
+          "normalized": "methyl gluceth-20",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Methylene Bis-Benzotriazolyl Tetramethylbutylphenol [Nano]",
+          "normalized": "methylene bis-benzotriazolyl tetramethylbutylphenol",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cetyl Alcohol",
+          "normalized": "cetyl alcohol",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrogenated Starch Hydrolysate",
+          "normalized": "hydrogenated starch hydrolysate",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Caffeine Carboxylic Acid",
+          "normalized": "caffeine carboxylic acid",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "1,2-Hexanediol",
+          "normalized": "1,2-hexanediol",
+          "position": 19,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 20,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Decyl Glucoside",
+          "normalized": "decyl glucoside",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium EDTA",
+          "normalized": "disodium edta",
+          "position": 22,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Fragrance (Parfum)",
+          "normalized": "fragrance",
+          "position": 23,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Helianthus Annuus (Sunflower) Seed Oil (Helianthus Annuus Seed Oil)",
+          "normalized": "helianthus annuus seed oil",
+          "position": 24,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Polyacrylate-13",
+          "normalized": "polyacrylate-13",
+          "position": 25,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Polyisobutene",
+          "normalized": "polyisobutene",
+          "position": 26,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Polysorbate 20",
+          "normalized": "polysorbate 20",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Propylene Glycol",
+          "normalized": "propylene glycol",
+          "position": 28,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hydroxide",
+          "normalized": "sodium hydroxide",
+          "position": 29,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Sorbitan Isostearate",
+          "normalized": "sorbitan isostearate",
+          "position": 30,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 31,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Tocopheryl Acetate",
+          "normalized": "tocopheryl acetate",
+          "position": 32,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Tribehenin",
+          "normalized": "tribehenin",
+          "position": 33,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tropolone",
+          "normalized": "tropolone",
+          "position": 34,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 35,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Tocopherol",
+        "Tocopheryl Acetate"
+      ]
+    },
+    {
+      "id": "m634",
+      "name": "The Ordinary Mineral UV Filters SPF 30 with Antioxidants",
+      "brand": "The Ordinary",
+      "category": "sunscreen",
+      "currency": "EUR",
+      "description": "Soin solaire pour le visage avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "uree",
+        "hyaluronique"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Aqua (Water), Cyclopentasiloxane, Zinc Oxide, Titanium Dioxide, Peg-10 Dimethicone, Glycerin, Helianthus Annuus Seed Oil, Peg-9 Polydimethylsiloxyethyl Dimethicone, Hexyl Laurate, Polyglyceryl-4 Isostearate, Caprylic/Capric Triglyceride, Dimethicone/Peg-10/15 Crosspolymer, Astaxanthin, Disodium Uridine Phosphate, Ethyl Ferulate, Rosmarinus Officinalis Leaf Extract, Tasmannia Lanceolata Fruit/Leaf Extract, Haematococcus Pluvialis Extract, Picea Mariana Bark Extract, Arginine, Aspartic Acid, Glycine, Alanine, Serine, Valine, Isoleucine, Proline, Threonine, Histidine, Phenylalanine, Sodium Pca, Pca, Sodium Lactate, Glucose, Maltose, Fructose, Trehalose, Urea, Allantoin, Sodium Hyaluronate, Linoleic Acid, Oleic Acid, Phytosteryl Canola Glycerides, Palmitic Acid, Stearic Acid, Isochrysis Galbana Extract, Lysolecithin, Lecithin, Triolein, Pentylene Glycol, Dipropylene Glycol, Polyglyceryl-10 Oleate, Polyglyceryl-5 Trioleate, Polyglyceryl-10 Stearate, Tocopherol, Alumina, Citric Acid, Trisodium Ethylenediamine Disuccinate, Sodium Chloride, Sodium Hydroxide, Phenoxyethanol, Chlorphenesin",
+      "inciSourceUrl": "https://incidecoder.com/products/the-ordinary-mineral-uv-filters-spf-30-with-antioxidants",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "The Ordinary Mineral Uv Filters Spf 30 With Antioxidants",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "aqua",
+        "cyclopentasiloxane",
+        "zinc oxide",
+        "titanium dioxide",
+        "peg-10 dimethicone",
+        "glycerin",
+        "helianthus annuus seed oil",
+        "peg-9 polydimethylsiloxyethyl dimethicone",
+        "hexyl laurate",
+        "polyglyceryl-4 isostearate",
+        "caprylic/capric triglyceride",
+        "dimethicone/peg-10/15 crosspolymer",
+        "astaxanthin",
+        "disodium uridine phosphate",
+        "ethyl ferulate",
+        "rosmarinus officinalis leaf extract",
+        "tasmannia lanceolata fruit/leaf extract",
+        "haematococcus pluvialis extract",
+        "picea mariana bark extract",
+        "arginine",
+        "aspartic acid",
+        "glycine",
+        "alanine",
+        "serine",
+        "valine",
+        "isoleucine",
+        "proline",
+        "threonine",
+        "histidine",
+        "phenylalanine",
+        "sodium pca",
+        "pca",
+        "sodium lactate",
+        "glucose",
+        "maltose",
+        "fructose",
+        "trehalose",
+        "urea",
+        "allantoin",
+        "sodium hyaluronate",
+        "linoleic acid",
+        "oleic acid",
+        "phytosteryl canola glycerides",
+        "palmitic acid",
+        "stearic acid",
+        "isochrysis galbana extract",
+        "lysolecithin",
+        "lecithin",
+        "triolein",
+        "pentylene glycol",
+        "dipropylene glycol",
+        "polyglyceryl-10 oleate",
+        "polyglyceryl-5 trioleate",
+        "polyglyceryl-10 stearate",
+        "tocopherol",
+        "alumina",
+        "citric acid",
+        "trisodium ethylenediamine disuccinate",
+        "sodium chloride",
+        "sodium hydroxide",
+        "phenoxyethanol",
+        "chlorphenesin"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua (Water)",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Cyclopentasiloxane",
+          "normalized": "cyclopentasiloxane",
+          "position": 2,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Zinc Oxide",
+          "normalized": "zinc oxide",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Titanium Dioxide",
+          "normalized": "titanium dioxide",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Peg-10 Dimethicone",
+          "normalized": "peg-10 dimethicone",
+          "position": 5,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 6,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Helianthus Annuus Seed Oil",
+          "normalized": "helianthus annuus seed oil",
+          "position": 7,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Peg-9 Polydimethylsiloxyethyl Dimethicone",
+          "normalized": "peg-9 polydimethylsiloxyethyl dimethicone",
+          "position": 8,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Hexyl Laurate",
+          "normalized": "hexyl laurate",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polyglyceryl-4 Isostearate",
+          "normalized": "polyglyceryl-4 isostearate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 11,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone/Peg-10/15 Crosspolymer",
+          "normalized": "dimethicone/peg-10/15 crosspolymer",
+          "position": 12,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Astaxanthin",
+          "normalized": "astaxanthin",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium Uridine Phosphate",
+          "normalized": "disodium uridine phosphate",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethyl Ferulate",
+          "normalized": "ethyl ferulate",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Rosmarinus Officinalis Leaf Extract",
+          "normalized": "rosmarinus officinalis leaf extract",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tasmannia Lanceolata Fruit/Leaf Extract",
+          "normalized": "tasmannia lanceolata fruit/leaf extract",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Haematococcus Pluvialis Extract",
+          "normalized": "haematococcus pluvialis extract",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Picea Mariana Bark Extract",
+          "normalized": "picea mariana bark extract",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Arginine",
+          "normalized": "arginine",
+          "position": 20,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Aspartic Acid",
+          "normalized": "aspartic acid",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycine",
+          "normalized": "glycine",
+          "position": 22,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Alanine",
+          "normalized": "alanine",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Serine",
+          "normalized": "serine",
+          "position": 24,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Valine",
+          "normalized": "valine",
+          "position": 25,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Isoleucine",
+          "normalized": "isoleucine",
+          "position": 26,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Proline",
+          "normalized": "proline",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Threonine",
+          "normalized": "threonine",
+          "position": 28,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Histidine",
+          "normalized": "histidine",
+          "position": 29,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phenylalanine",
+          "normalized": "phenylalanine",
+          "position": 30,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Pca",
+          "normalized": "sodium pca",
+          "position": 31,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Pca",
+          "normalized": "pca",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Lactate",
+          "normalized": "sodium lactate",
+          "position": 33,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glucose",
+          "normalized": "glucose",
+          "position": 34,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Maltose",
+          "normalized": "maltose",
+          "position": 35,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Fructose",
+          "normalized": "fructose",
+          "position": 36,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Trehalose",
+          "normalized": "trehalose",
+          "position": 37,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Urea",
+          "normalized": "urea",
+          "position": 38,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Allantoin",
+          "normalized": "allantoin",
+          "position": 39,
+          "family": "soothing",
+          "function": "apaisant",
+          "isActive": true
+        },
+        {
+          "inci": "Sodium Hyaluronate",
+          "normalized": "sodium hyaluronate",
+          "position": 40,
+          "family": "ha",
+          "function": "humectant",
+          "isActive": true
+        },
+        {
+          "inci": "Linoleic Acid",
+          "normalized": "linoleic acid",
+          "position": 41,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Oleic Acid",
+          "normalized": "oleic acid",
+          "position": 42,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phytosteryl Canola Glycerides",
+          "normalized": "phytosteryl canola glycerides",
+          "position": 43,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Palmitic Acid",
+          "normalized": "palmitic acid",
+          "position": 44,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Stearic Acid",
+          "normalized": "stearic acid",
+          "position": 45,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Isochrysis Galbana Extract",
+          "normalized": "isochrysis galbana extract",
+          "position": 46,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Lysolecithin",
+          "normalized": "lysolecithin",
+          "position": 47,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Lecithin",
+          "normalized": "lecithin",
+          "position": 48,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Triolein",
+          "normalized": "triolein",
+          "position": 49,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Pentylene Glycol",
+          "normalized": "pentylene glycol",
+          "position": 50,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Dipropylene Glycol",
+          "normalized": "dipropylene glycol",
+          "position": 51,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Polyglyceryl-10 Oleate",
+          "normalized": "polyglyceryl-10 oleate",
+          "position": 52,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polyglyceryl-5 Trioleate",
+          "normalized": "polyglyceryl-5 trioleate",
+          "position": 53,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polyglyceryl-10 Stearate",
+          "normalized": "polyglyceryl-10 stearate",
+          "position": 54,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 55,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Alumina",
+          "normalized": "alumina",
+          "position": 56,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Citric Acid",
+          "normalized": "citric acid",
+          "position": 57,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Trisodium Ethylenediamine Disuccinate",
+          "normalized": "trisodium ethylenediamine disuccinate",
+          "position": 58,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Chloride",
+          "normalized": "sodium chloride",
+          "position": 59,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hydroxide",
+          "normalized": "sodium hydroxide",
+          "position": 60,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 61,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Chlorphenesin",
+          "normalized": "chlorphenesin",
+          "position": 62,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Allantoin",
+        "Sodium Hyaluronate",
+        "Tocopherol"
+      ]
+    },
+    {
+      "id": "m635",
+      "name": "SVR Ampoule Protect SPF30",
+      "brand": "SVR",
+      "category": "sunscreen",
+      "currency": "EUR",
+      "description": "Soin solaire pour le visage avec SPF30 : contient des filtres UV (liste d'ingrédients vérifiée). À appliquer le matin.",
+      "concernTags": [
+        "spf"
+      ],
+      "ingredientTags": [
+        "spf",
+        "tocopherol"
+      ],
+      "active": true,
+      "spfValue": 30,
+      "inciRaw": "Dicaprylyl Carbonate, Coco-Caprylate/Caprate, C15-19 Alkane, Dicaprylyl Ether, Diethylamino Hydroxybenzoyl Hexyl Benzoate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Diisopropyl Adipate, Ethylhexyl Triazone, Caprylic/Capric Triglyceride, Diethylhexyl Butamido Triazone, Glycine, Soybean Oil, Laminaria Ochroleuca Extract, Lepidium Sativum Sprout Extract, Schisandra Chinensis Fruit Extract, Tocopherol, Perfume (Fragrance)",
+      "inciSourceUrl": "https://incidecoder.com/products/svr-spf30-ampoule-protect",
+      "inciLastVerifiedAt": "2026-11-24",
+      "inciVerificationStatus": "verified",
+      "inciMatch": {
+        "source": "incidecoder",
+        "matchedTitle": "SVR [Spf30] Ampoule Protect",
+        "confidence": "élevée",
+        "retrievedAt": "2026-11-24"
+      },
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "spf-creams-2026-11-24",
+      "inciNormalized": [
+        "dicaprylyl carbonate",
+        "coco-caprylate/caprate",
+        "c15-19 alkane",
+        "dicaprylyl ether",
+        "diethylamino hydroxybenzoyl hexyl benzoate",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "diisopropyl adipate",
+        "ethylhexyl triazone",
+        "caprylic/capric triglyceride",
+        "diethylhexyl butamido triazone",
+        "glycine",
+        "soybean oil",
+        "laminaria ochroleuca extract",
+        "lepidium sativum sprout extract",
+        "schisandra chinensis fruit extract",
+        "tocopherol",
+        "perfume"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Dicaprylyl Carbonate",
+          "normalized": "dicaprylyl carbonate",
+          "position": 1,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Coco-Caprylate/Caprate",
+          "normalized": "coco-caprylate/caprate",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "C15-19 Alkane",
+          "normalized": "c15-19 alkane",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dicaprylyl Ether",
+          "normalized": "dicaprylyl ether",
+          "position": 4,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Diethylamino Hydroxybenzoyl Hexyl Benzoate",
+          "normalized": "diethylamino hydroxybenzoyl hexyl benzoate",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Diisopropyl Adipate",
+          "normalized": "diisopropyl adipate",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Triazone",
+          "normalized": "ethylhexyl triazone",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 9,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Diethylhexyl Butamido Triazone",
+          "normalized": "diethylhexyl butamido triazone",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycine",
+          "normalized": "glycine",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Soybean Oil",
+          "normalized": "soybean oil",
+          "position": 12,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Laminaria Ochroleuca Extract",
+          "normalized": "laminaria ochroleuca extract",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Lepidium Sativum Sprout Extract",
+          "normalized": "lepidium sativum sprout extract",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Schisandra Chinensis Fruit Extract",
+          "normalized": "schisandra chinensis fruit extract",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 16,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Perfume (Fragrance)",
+          "normalized": "perfume",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Tocopherol"
+      ]
     }
   ]
 }
