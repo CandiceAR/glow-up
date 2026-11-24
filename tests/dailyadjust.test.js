@@ -103,5 +103,28 @@ const setState = (extra) => { ctx.AppState = { questionnaire: { answers: Object.
   // le seul ajout autorisé : un commentaire et le conteneur de la carte, rien d'autre
   const strip2 = h => h.replace(/<!-- ☀️ Ma peau aujourd'hui[^>]*-->/, '').replace('<div id="dailySkinCard"></div>', '').replace(/acc-(body|head)-\d+/g, 'acc-$1-N').replace(/\s+/g, ' ');   // les numéros d'accordéon changent à chaque affichage (déjà le cas avant)
   check('routine identique une fois retirés le commentaire et le conteneur de la carte', strip2(withCard) === strip2(without), (() => { const x = strip2(withCard), y = strip2(without); let i = 0; while (i < x.length && x[i] === y[i]) i++; return x === y ? '' : 'écart vers ' + i + ' : « ' + x.slice(i - 60, i + 80) + ' » ≠ « ' + y.slice(i - 60, i + 80) + ' »'; })());
+  console.log('\n── Actifs clés : suggestion (option A) quand un moment n’en contient aucun ──');
+  const P0 = { retinoidOk: true, sensitive: false, wantsWrinkles: true };
+  const g = (pres, prof) => DA.gapAdvice(pres, Object.assign({}, P0, prof || {}));
+  check('soir sans actif clé, objectif rides : « Ce soir, un sérum au rétinol compléterait ta routine. »', g({ matin: ['spf'], soir: [] })[0].text === 'Ce soir, un sérum au rétinol compléterait ta routine.' && g({ matin: ['spf'], soir: [] }).length === 1);
+  check('enceinte / trop jeune (rétinol non permis) : niacinamide, jamais de rétinol', /niacinamide/.test(g({ matin: ['spf'], soir: [] }, { retinoidOk: false })[0].text) && !/rétinol/.test(g({ matin: ['spf'], soir: [] }, { retinoidOk: false })[0].text));
+  check('peau sensible : céramides le soir, niacinamide le matin', /céramides/.test(g({ matin: ['spf'], soir: [] }, { sensitive: true })[0].text) && /niacinamide/.test(g({ matin: [], soir: ['ceramide'] }, { sensitive: true })[0].text));
+  check('matin sans aucun actif clé (pas même un SPF) : vitamine C', /Ce matin, un sérum à la vitamine C/.test(g({ matin: [], soir: ['retinoid'] })[0].text));
+  check('au moins un actif clé le matin ET le soir : aucune suggestion', g({ matin: ['spf'], soir: ['niacinamide'] }).length === 0);
+  check('moment non affiché (petit budget) ou sans étape : aucune suggestion', g({ matin: ['spf'], soir: null }).length === 0 && g({}).length === 0);
+  check('les 6 actifs clés sont bien SPF, rétinol, vitamine C, niacinamide, céramides, acide hyaluronique', DA.KEY6.join(',') === 'spf,retinoid,vitaminec,niacinamide,ceramide,hyaluronic');
+  const gapTexts = [g({ matin: [], soir: [] }), g({ matin: [], soir: [] }, { sensitive: true }), g({ matin: [], soir: [] }, { retinoidOk: false })].flat().map(a => a.text + ' ' + a.why);
+  check('formulation positive, avec son « pourquoi »', !gapTexts.some(t => /évit|ne pas|interdit|déconseill|sans /i.test(t)) && g({ matin: [], soir: [] }).every(a => a.why.length > 20));
+  // dans la carte : routine dont le soir n'a aucun actif clé
+  setState();
+  const sec = { matin: [{ step: { step: 'spf' }, product: null }], soir: [{ step: { step: 'cleanser' }, product: CAT.find(p => p.category === 'cleanser' && !/niacinamide|ceramide|hyaluron|vitamin|retinol/i.test((p.name || '') + (p.ingredientTags || []).join(' '))) }] };
+  const realRR = ctx.RoutineRenderer;
+  ctx.AppState.routine = { ruleApplied: true, matin: [], soir: [] };
+  vm.runInContext('globalThis.__rrBackup = RoutineRenderer.resolveSection; RoutineRenderer.resolveSection = function (s) { return globalThis.__SEC[s] || []; };', ctx);
+  ctx.__SEC = sec;
+  ctx.DS.setCity({ name: 'Lyon', admin: 'Auvergne-Rhône-Alpes', country: 'France', cc: 'FR' });
+  WX = { temp: 15, humidity: 55, uv: 2, aqi: 20 }; now += 4 * 3600 * 1000; await ctx.DS.mount();
+  check('carte : « Ce soir, un sérum au rétinol compléterait ta routine. » + pourquoi, sans toucher à la routine', /Ce soir, un sérum au rétinol compléterait ta routine./.test(box.innerHTML) && /ds-advice-why/.test(box.innerHTML) && ctx.AppState.routine.soir.length === 0, box.innerHTML.slice(0, 200));
+  vm.runInContext('RoutineRenderer.resolveSection = globalThis.__rrBackup;', ctx);
   done('Ma peau aujourd’hui (météo)');
 })().catch(e => { console.log('ÉCHEC  exception :', e && e.stack || e); process.exit(1); });

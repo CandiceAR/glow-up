@@ -151,8 +151,8 @@ const DailySkin = (() => {
     if (mine) return { owned: true, product: mine };
     if (key === 'spf') return null;                                  // l'étape SPF de la routine s'en charge
     const a = (AppState.questionnaire && AppState.questionnaire.answers) || {};
-    const wantCat = key === 'ceramide' ? 'moisturizer' : 'serum';
-    let pool = _cat().filter(p => p.active !== false && !p.discontinued && p.routineEligible !== false && p.category === wantCat && _matches(p, key) && p.price > 0);
+    const wantCats = key === 'ceramide' ? ['moisturizer'] : ['serum', 'treatment'];
+    let pool = _cat().filter(p => p.active !== false && !p.discontinued && p.routineEligible !== false && wantCats.indexOf(p.category) >= 0 && _matches(p, key) && p.price > 0);
     try { if (typeof AgeGuard !== 'undefined') pool = AgeGuard.filter(pool, AgeGuard.age(a)); } catch (e) {}
     const low = a.budget === 'low' || a.budget === 'petits-prix';
     if (low) { const cheap = pool.filter(p => p.price <= 25); if (cheap.length) pool = cheap; }
@@ -160,12 +160,47 @@ const DailySkin = (() => {
     return pool[0] ? { owned: false, product: pool[0] } : null;
   }
 
+  // ─── Actifs clés présents dans la routine affichée (matin / soir) ───
+  const KEYS_CHECK = ['retinoid', 'vitaminec', 'niacinamide', 'ceramide', 'hyaluronic'];
+  function _sectionKeys(section) {
+    const keys = new Set();
+    (RoutineRenderer.resolveSection(section) || []).forEach(r => {
+      if (r.removed) return;
+      let p = r.product;
+      if (!p && r.kept && r.kept.id) p = _cat().find(x => x.id === r.kept.id) || null;
+      if (r.step && r.step.step === 'spf') keys.add('spf');
+      if (!p) return;
+      if (p.category === 'spf' || p.category === 'sunscreen' || p.includesSPF || _spfOf(p) >= 15) keys.add('spf');
+      KEYS_CHECK.forEach(k => { if (_has(p, k)) keys.add(k); });
+    });
+    return [...keys];
+  }
+  function _gapAdvice() {
+    try {
+      if (typeof RoutineRenderer === 'undefined' || !RoutineRenderer.resolveSection) return [];
+      if (!AppState.routine || !AppState.routine.ruleApplied) return [];          // pas de routine : rien à compléter
+      const a = (AppState.questionnaire && AppState.questionnaire.answers) || {};
+      const low = RoutineRenderer.isLowBudget && RoutineRenderer.isLowBudget();
+      // Petit budget : le soir est volontairement réduit (nettoyant + crème du matin) : pas de suggestion de produit en plus
+      const sec = s => ((RoutineRenderer.resolveSection(s) || []).length ? _sectionKeys(s) : null);    // moment sans étape : pas de suggestion
+      const presence = { matin: sec('matin'), soir: low ? null : sec('soir') };
+      const age = (typeof AgeGuard !== 'undefined' && AgeGuard.age) ? AgeGuard.age(a) : null;
+      const pregnant = Array.isArray(a.labels) && a.labels.includes('grossesse');
+      let retinoidOk = !pregnant;
+      try { if (retinoidOk && typeof AgeGuard !== 'undefined' && AgeGuard.isRestricted) { const rr = AgeGuard.isRestricted({ name: 'rétinol', ingredientTags: ['retinol'] }, age); if (rr && rr.restricted) retinoidOk = false; } } catch (e) {}
+      if (age != null && age < 18) retinoidOk = false;
+      const concerns = [].concat(a.concerns || [], a.complexes || []);
+      const sensitive = a.skinType === 'sensible' || (typeof a.sensitivity === 'number' && a.sensitivity >= 6) || concerns.includes('rougeurs');
+      return window.DailyAdjust.gapAdvice(presence, { retinoidOk, sensitive, wantsWrinkles: concerns.includes('rides') || a.objectives === 'anti-age' });
+    } catch (e) { return []; }
+  }
+
   // ─── Carte « Ma peau aujourd'hui » ────────────────────────────
   function placeholder() { return '<div id="dailySkinCard"></div>'; }
 
   function _cardHtml(city, weather) {
     const DA = window.DailyAdjust; if (!DA) return '';
-    const advice = DA.pick(DA.weatherAdvice(weather), 2);
+    const advice = DA.pick(DA.weatherAdvice(weather).concat(_gapAdvice()), 2);
     const line = DA.summaryLine(city.name, weather, '');
     const items = advice.map(a => {
       const s = suggestProduct(a.active);
