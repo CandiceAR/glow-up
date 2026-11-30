@@ -271,6 +271,15 @@ const Questionnaire = (() => {
       required: false, skipIf: null
     },
 
+    // Q-cycle — UNIQUEMENT si elle a activé « Suivi de mon cycle » (dans Mon profil) : réponses gardées à part (données de santé), jamais dans les réponses du questionnaire
+    {
+      id: 'q-cycle', key: 'cycleSkin', type: 'cycle-skin',
+      question: 'Ta peau change-t-elle avant ou pendant tes règles ?',
+      subtitle: 'Facultatif — plusieurs choix possibles.',
+      required: false,
+      skipIf: () => (typeof Cycle === 'undefined' || !Cycle.isActive())
+    },
+
     // Q15 — Champ libre
     {
       id: 'q15', key: 'freeText', type: 'textarea',
@@ -638,6 +647,7 @@ const Questionnaire = (() => {
       case 'photo-step':return _renderPhotoStep(q);
       case 'textarea':  return _renderTextarea(q);
       case 'city':      return (typeof DailySkin !== 'undefined') ? DailySkin.cityFieldHtml('dsQCity', true) : '';
+      case 'cycle-skin': return (typeof Cycle !== 'undefined') ? Cycle.questionHtml() : '';
       case 'current-routine': return _renderCurrentRoutine(q);
       case 'prefs-group':     return _renderPrefsGroup(q);
       default:          return '';

@@ -48,6 +48,8 @@
   document.addEventListener('click', function (e) {
     const el = e.target.closest && e.target.closest('a, button, [role="button"], [data-track]');
     if (!el) return;
+    // Données de santé (suivi du cycle, journal boutons) : aucun événement, jamais (RGPD art. 9)
+    if (el.closest && el.closest('[data-no-track]')) return;
     const href    = (el.getAttribute && el.getAttribute('href')) || '';
     const onclick = (el.getAttribute && el.getAttribute('onclick')) || '';
     const name    = _eventName(el, href, onclick);

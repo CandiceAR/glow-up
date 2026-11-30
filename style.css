@@ -10208,6 +10208,25 @@ em { font-style: italic; color: var(--label); }
 .pf-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; border-top: 1px solid var(--sand); font-size: 14px; }
 .pf-row:first-of-type { border-top: none; }
 .pf-row--stack { flex-direction: column; align-items: stretch; }
+.cyc-card { background: var(--cream); border: 1px solid var(--sand); border-radius: var(--radius); padding: 14px 16px; display: flex; flex-direction: column; gap: 10px; }
+.cyc-h { margin: 0; font-size: 1rem; }
+.cyc-h em { font-style: normal; font-weight: 400; color: var(--muted); font-size: 0.85rem; }
+.cyc-p, .cyc-status, .cyc-sub { margin: 0; font-size: 0.88rem; line-height: 1.45; color: var(--charcoal); }
+.cyc-sub { color: var(--muted); font-size: 0.8rem; }
+.cyc-q { margin: 6px 0 0; font-size: 0.92rem; }
+.cyc-consent { display: flex; gap: 10px; align-items: flex-start; font-size: 0.88rem; line-height: 1.4; }
+.cyc-consent input { margin-top: 3px; width: 20px; height: 20px; flex: none; }
+.cyc-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.cyc-fields { display: flex; flex-wrap: wrap; gap: 10px 16px; font-size: 0.85rem; }
+.cyc-fields label { display: flex; align-items: center; gap: 6px; }
+.cyc-fields input { padding: 8px; border: 1px solid var(--sand); border-radius: 8px; font-size: 16px; background: #fff; }
+.cyc-fields input[type=number] { width: 4.2em; }
+.cyc-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.cyc-chip { border: 1px solid var(--sand); background: #fff; border-radius: 999px; padding: 9px 14px; font-size: 0.85rem; cursor: pointer; text-align: left; }
+.cyc-chip.on { background: var(--charcoal); color: #fff; border-color: var(--charcoal); }
+.cyc-link { background: none; border: none; padding: 0; text-align: left; color: var(--muted); text-decoration: underline; font-size: 0.82rem; cursor: pointer; }
+.cyc-danger { color: #a33; }
+.cyc-del { display: flex; flex-direction: column; gap: 8px; }
 .ds-city { display: flex; flex-direction: column; gap: 8px; }
 .ds-city-input { min-height: 0; height: auto; padding: 12px; font-size: 16px; }
 .ds-city-sug { display: flex; flex-direction: column; }

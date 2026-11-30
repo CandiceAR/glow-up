@@ -28,6 +28,28 @@ const FirestoreProfile = (() => {
     }
   }
 
+  // ─── Suivi du cycle (données de santé) : champ SÉPARÉ users/{uid}.cycle, jamais dans « profile » ──
+  // Retournent { ok, error } : l'écran prévient l'utilisatrice en cas d'échec. Seule l'utilisatrice peut lire et écrire son document (règles Firestore).
+  async function saveCycle(uid, cycle) {
+    if (!db || !uid) return { ok: true, signedIn: false };
+    try {
+      await db.collection('users').doc(uid).set({ cycle: JSON.parse(JSON.stringify(cycle)) }, { merge: true });
+      return { ok: true };
+    } catch (e) { console.error('[FirestoreProfile] saveCycle ÉCHOUÉ :', e && e.message, e && e.code); return { ok: false, error: (e && (e.code || e.message)) || 'erreur' }; }
+  }
+  async function loadCycle(uid) {
+    if (!db || !uid) return null;
+    try { const doc = await db.collection('users').doc(uid).get(); return (doc.exists && doc.data().cycle) ? doc.data().cycle : null; }
+    catch (e) { console.error('[FirestoreProfile] loadCycle ÉCHOUÉ :', e && e.message); return null; }
+  }
+  async function deleteCycle(uid) {
+    if (!db || !uid) return { ok: true, signedIn: false };
+    try {
+      await db.collection('users').doc(uid).set({ cycle: firebase.firestore.FieldValue.delete() }, { merge: true });
+      return { ok: true };
+    } catch (e) { console.error('[FirestoreProfile] deleteCycle ÉCHOUÉ :', e && e.message, e && e.code); return { ok: false, error: (e && (e.code || e.message)) || 'erreur' }; }
+  }
+
   // ─── Charger le profil depuis Firestore ──────────────────────
   async function load(uid) {
     if (!db || !uid) return null;
@@ -68,6 +90,6 @@ const FirestoreProfile = (() => {
     }
   }
 
-  return { init, save, load, saveJourney, loadJourney };
+  return { init, save, load, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle };
 
 })();

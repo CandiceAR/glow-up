@@ -175,6 +175,26 @@ const DailySkin = (() => {
     });
     return [...keys];
   }
+  function _profileFlags() {
+    const a = (AppState.questionnaire && AppState.questionnaire.answers) || {};
+    const age = (typeof AgeGuard !== 'undefined' && AgeGuard.age) ? AgeGuard.age(a) : null;
+    const pregnant = Array.isArray(a.labels) && a.labels.includes('grossesse');
+    let retinoidOk = !pregnant;
+    try { if (retinoidOk && typeof AgeGuard !== 'undefined' && AgeGuard.isRestricted) { const rr = AgeGuard.isRestricted({ name: 'rétinol', ingredientTags: ['retinol'] }, age); if (rr && rr.restricted) retinoidOk = false; } } catch (e) {}
+    if (age != null && age < 18) retinoidOk = false;
+    const concerns = [].concat(a.concerns || [], a.complexes || []);
+    const sensitive = a.skinType === 'sensible' || (typeof a.sensitivity === 'number' && a.sensitivity >= 6) || concerns.includes('rougeurs');
+    return { retinoidOk, sensitive, wantsWrinkles: concerns.includes('rides') || a.objectives === 'anti-age' };
+  }
+  // Conseil lié au cycle (si le suivi est activé) : calculé sur l'appareil, seule la PHASE sert (jamais une date)
+  function _cycleCtx() {
+    try {
+      if (typeof Cycle === 'undefined' || !Cycle.isActive()) return { label: '', advice: [] };
+      const fl = _profileFlags();
+      return { label: Cycle.phaseLabel(), advice: Cycle.advice({ retinoidOk: fl.retinoidOk && !fl.sensitive }) };
+    } catch (e) { return { label: '', advice: [] }; }
+  }
+
   function _gapAdvice() {
     try {
       if (typeof RoutineRenderer === 'undefined' || !RoutineRenderer.resolveSection) return [];
@@ -198,16 +218,17 @@ const DailySkin = (() => {
   // ─── Carte « Ma peau aujourd'hui » ────────────────────────────
   function placeholder() { return '<div id="dailySkinCard"></div>'; }
 
-  function _cardHtml(city, weather) {
+  function _cardHtml(city, weather, cyc) {
     const DA = window.DailyAdjust; if (!DA) return '';
-    const advice = DA.pick(DA.weatherAdvice(weather).concat(_gapAdvice()), 2);
-    const line = DA.summaryLine(city.name, weather, '');
+    cyc = cyc || { label: '', advice: [] };
+    const advice = DA.pick((weather ? DA.weatherAdvice(weather) : []).concat(cyc.advice, _gapAdvice()), 2);
+    const line = DA.summaryLine(city ? city.name : '', weather || {}, cyc.label);
     const items = advice.map(a => {
       const s = suggestProduct(a.active);
       const prod = s ? `<p class="ds-prod">${s.owned ? '✓ Dans ta routine : ' : 'Notre sélection : '}<a href="#" onclick="event.preventDefault();ProductCatalog.openProductModal('${esc(s.product.id)}')">${esc(_short(s.product))}</a>${!s.owned && s.product.price ? ' · ' + String(s.product.price.toFixed(2)).replace('.', ',') + ' €' : ''}</p>` : '';
       return `<li class="ds-advice"><p class="ds-advice-t">${esc(a.text)}</p><p class="ds-advice-why">${esc(a.why)}</p>${prod}</li>`;
     }).join('');
-    return `<section class="ds-card" aria-label="Ma peau aujourd’hui">
+    return `<section class="ds-card" data-no-track aria-label="Ma peau aujourd’hui">
       <h2 class="ds-card-h">Ma peau aujourd’hui</h2>
       <p class="ds-card-line">${esc(line)}</p>
       ${items ? `<ul class="ds-advices">${items}</ul>` : '<p class="ds-card-ok">Rien de particulier aujourd’hui : ta routine est parfaite telle quelle ✦</p>'}
@@ -221,11 +242,12 @@ const DailySkin = (() => {
   // Appelée à la fin de l'affichage de la routine : remplit le conteneur (sans bloquer la routine)
   async function mount() {
     const box = document.getElementById('dailySkinCard'); if (!box) return;
-    const city = getCity();
-    if (!city) { box.innerHTML = _inviteHtml(); return; }
-    const w = await getWeather(city);
+    const city = getCity(), cyc = _cycleCtx();
+    // Ni ville ni suivi du cycle : simple invitation (facultative). Sinon la carte : météo si la ville répond, cycle si activé.
+    if (!city && !cyc.label && !cyc.advice.length) { box.innerHTML = _inviteHtml(); return; }
+    const w = city ? await getWeather(city) : null;
     const again = document.getElementById('dailySkinCard'); if (!again) return;
-    again.innerHTML = w ? _cardHtml(city, w) : '';
+    again.innerHTML = (w || cyc.label || cyc.advice.length) ? _cardHtml(city, w, cyc) : '';
   }
 
   return { getCity, setCity, cityFieldHtml, onInput, pick, clear, profilBlock, getWeather, suggestProduct, placeholder, mount };

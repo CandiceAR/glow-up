@@ -1,4 +1,6 @@
 {
   "_note": "dupesLive : tant que false, les pages /dupes/ ne sont ni générées ni publiées (le lien « Dupes » du pied de page n apparaît pas non plus).",
-  "dupesLive": true
+  "dupesLive": true,
+  "_noteCycle": "cycleRequiresPremium : true = le suivi du cycle (et le journal boutons) est réservé aux membres Premium ; false = gratuit pour toutes.",
+  "cycleRequiresPremium": false
 }

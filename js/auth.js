@@ -91,6 +91,8 @@ const Auth = (() => {
           if (typeof Subscription !== 'undefined') Subscription.loadPlan(user.uid);
 
           // Charger le profil Firestore (cross-device), puis restaurer
+          // Suivi du cycle (facultatif) : relire la copie du compte, séparée du profil
+          try { if (typeof Cycle !== 'undefined' && Cycle.syncFromCloud) Cycle.syncFromCloud(user.uid); } catch (e) {}
           if (typeof FirestoreProfile !== 'undefined' && typeof RoutineSaver !== 'undefined') {
             FirestoreProfile.load(user.uid).then(cloudProfile => {
               if (cloudProfile) {

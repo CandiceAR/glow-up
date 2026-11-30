@@ -174,6 +174,7 @@ const Profil = (() => {
         ${row('Budget', a.budget)}
         ${row('Préférences', prefs)}
         ${typeof DailySkin !== 'undefined' ? DailySkin.profilBlock() : ''}
+        ${typeof Cycle !== 'undefined' ? Cycle.profilBlock() : ''}
       ` : `<div class="pf-empty"><p>Fais ton diagnostic pour compléter ton profil.</p><button class="btn btn-dark" onclick="startGlowUp()">Commencer ✦</button></div>`}
     </section>`;
   }

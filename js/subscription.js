@@ -222,7 +222,8 @@ const Subscription = (() => {
       'routine_second':       plan === 'glow' || plan === 'glowplus',
       'skinpedia_ai':         plan === 'glow' || plan === 'glowplus',
       'recommendations_adv':  plan === 'glow' || plan === 'glowplus',
-      'coach':                plan === 'glowplus'
+      'coach':                plan === 'glowplus',
+      'cycle':                plan === 'glow' || plan === 'glowplus'     // utilisé seulement si cycleRequiresPremium est activé (data/site-flags.json)
     };
     return rules[feature] ?? true;
   }
