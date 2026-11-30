@@ -57,6 +57,24 @@ const FirestoreProfile = (() => {
     } catch (e) { console.error('[FirestoreProfile] deleteCycle ÉCHOUÉ :', e && e.message, e && e.code); return { ok: false, error: (e && (e.code || e.message)) || 'erreur' }; }
   }
 
+  // ─── Liste d'envies : champ users/{uid}.wishlist, UNE entrée par produit (écrite / supprimée seule : jamais d'écrasement des autres) ───
+  async function saveWish(uid, item) {
+    if (!db || !uid) return { ok: true, signedIn: false };
+    try { await db.collection('users').doc(uid).set({ wishlist: { [item.id]: JSON.parse(JSON.stringify(item)) } }, { merge: true }); return { ok: true }; }
+    catch (e) { console.error('[FirestoreProfile] saveWish ÉCHOUÉ :', e && e.message, e && e.code); return { ok: false, error: (e && (e.code || e.message)) || 'erreur' }; }
+  }
+  async function deleteWish(uid, id) {
+    if (!db || !uid) return { ok: true, signedIn: false };
+    try { await db.collection('users').doc(uid).set({ wishlist: { [id]: firebase.firestore.FieldValue.delete() } }, { merge: true }); return { ok: true }; }
+    catch (e) { console.error('[FirestoreProfile] deleteWish ÉCHOUÉ :', e && e.message, e && e.code); return { ok: false, error: (e && (e.code || e.message)) || 'erreur' }; }
+  }
+  // { id: item } (vide si rien) ; null si la lecture a échoué (on n'écrase alors rien)
+  async function loadWish(uid) {
+    if (!db || !uid) return null;
+    try { const doc = await db.collection('users').doc(uid).get(); return (doc.exists && doc.data().wishlist) ? doc.data().wishlist : {}; }
+    catch (e) { console.error('[FirestoreProfile] loadWish ÉCHOUÉ :', e && e.message); return null; }
+  }
+
   // ─── Charger le profil depuis Firestore ──────────────────────
   async function load(uid) {
     if (!db || !uid) return null;
@@ -97,6 +115,6 @@ const FirestoreProfile = (() => {
     }
   }
 
-  return { init, save, load, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle };
+  return { init, save, load, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle, saveWish, deleteWish, loadWish };
 
 })();

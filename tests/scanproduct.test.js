@@ -105,14 +105,14 @@ const ANS = { skinType: 'seche', ageGroup: '40+', complexes: ['rides', 'deshydra
   }
   const html1 = await scanFlow(ANS, { brand: 'Estée Lauder', name: 'Advanced Night Repair', category: 'serum' });
   check('ANR : « Actifs clés » affichés avec explications simples', /Actifs clés/.test(html1) && /Acide hyaluronique/.test(html1) && /Pour :/.test(html1) && /Quand :/.test(html1));
-  check('ANR : bouton « Trouver un dupe moins cher » présent', /Trouver un dupe moins cher/.test(html1));
+  check('ANR : bouton « Voir un dupe » présent', /Voir un dupe/.test(html1));
   check('ANR : bloc « Après 35 ans » (2 des 6 actifs phares)', /Après 35 ans/.test(html1) && /2 des 6 actifs phares/.test(html1));
   check('ANR : plus de « Actifs non vérifiés » ni de « pas de verdict tranché »', !/Actifs non vérifiés|pas de verdict tranché/.test(html1));
   const html2 = await scanFlow(ANS, { brand: 'Sisley', name: 'Huile Précieuse à la Rose Noire', category: 'oil' });
   check('Sisley : actifs clés lus dans la vraie liste (plus d’« estimés »), date de la composition', /Actifs clés/.test(html2) && !/estimés/.test(html2) && /Composition relevée le 24\/11\/2026/.test(html2));
-  check('Sisley : parfum / allergènes mentionnés, dupe proposé', /allergènes de parfum \(limonène/.test(html2) && /Trouver un dupe moins cher/.test(html2));
+  check('Sisley : parfum / allergènes mentionnés, dupe proposé', /allergènes de parfum \(limonène/.test(html2) && /Voir un dupe/.test(html2));
   const html3 = await scanFlow(ANS, { brand: 'Marque Inconnue', name: 'Produit Mystère', category: 'serum' });
-  check('produit sans aucune info : l\'écran propose quand même le moment d\'usage, le dupe et un autre scan', /Comment l'utiliser/.test(html3) && /Trouver un dupe moins cher/.test(html3) && /Scanner un autre produit/.test(html3) && !/Actifs non vérifiés/.test(html3));
+  check('produit sans aucune info : l\'écran propose quand même le moment d\'usage, le dupe et un autre scan', /Comment l'utiliser/.test(html3) && /Voir un dupe/.test(html3) && /Scanner un autre produit/.test(html3) && !/Actifs non vérifiés/.test(html3));
 
   console.log('\n── Noms plus longs : reconnus (règle générale, pas codée pour un produit) ──');
   const SPx = ctx.SameProduct;

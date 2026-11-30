@@ -56,7 +56,7 @@ async function scanAndAct(c, prod, click) {
   c.document.getElementById = id => (id === 'scanConfName' ? { value: (spec.brand ? spec.brand + ' ' : '') + spec.name } : id === 'scanConfType' ? { value: spec.category } : c.holder);
   await c.SP.scan('data:image/jpeg;base64,AAAA'); await c.SP.confirmType();
   const html = c.holder.innerHTML;
-  const state = { offer: /Oui, le remplacer/.test(html), add: /Ajouter à ma routine/.test(html) };
+  const state = { offer: /Remplacer « /.test(html), add: /Ajouter à ma routine/.test(html) };
   if (click !== false && (state.offer || state.add)) await c.SP.addToRoutine();
   return state;
 }

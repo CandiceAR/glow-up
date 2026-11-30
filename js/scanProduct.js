@@ -161,6 +161,7 @@ const ScanProduct = (() => {
           </label>
         </div>
         <p class="scan-tip">Astuce : photographie le <strong>packaging</strong> ou l'étiquette bien lisible (ou une capture d'écran du produit).</p>
+        <button type="button" class="scan-byname" onclick="ScanProduct.byName()">✍️ Pas de photo ? Cherche le produit par son nom</button>
       </div>`;
   }
 
@@ -188,12 +189,14 @@ const ScanProduct = (() => {
       <div class="scan-wrap">
         <div class="scan-hero">
           <span class="scan-hero-emoji">🔎</span>
-          <h1 class="scan-title">Vérifions ensemble</h1>
-          <p class="scan-sub">Pour être sûre de ne pas me tromper, confirme le <strong>produit</strong> et son <strong>type</strong> avant l'analyse.</p>
+          <h1 class="scan-title">${S.manual ? 'Quel produit veux-tu analyser ?' : 'Vérifions ensemble'}</h1>
+          <p class="scan-sub">${S.manual
+            ? (S.notRecognized ? "Je n'ai pas reconnu ce produit sur la photo. " : '') + 'Écris son <strong>nom</strong> (avec la marque si tu la connais) et choisis son <strong>type</strong> : je m\'occupe du reste.'
+            : "Pour être sûre de ne pas me tromper, confirme le <strong>produit</strong> et son <strong>type</strong> avant l'analyse."}</p>
         </div>
         <div class="scan-block">
-          <label class="scan-block-h" for="scanConfName">Produit lu sur la photo</label>
-          <input id="scanConfName" type="text" maxlength="120" value="${_esc((p.brand ? p.brand + ' ' : '') + (p.name || ''))}" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;">
+          <label class="scan-block-h" for="scanConfName">${S.manual ? 'Nom du produit' : 'Produit lu sur la photo'}</label>
+          <input id="scanConfName" type="text" maxlength="120" placeholder="Ex : CeraVe Crème Hydratante" value="${_esc((p.brand ? p.brand + ' ' : '') + (p.name || ''))}" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;">
           <label class="scan-block-h" for="scanConfType" style="display:block;margin-top:14px;">Quel type de produit est-ce ?</label>
           <select id="scanConfType" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;">
             ${sure ? '' : '<option value="" selected disabled>— Choisis le type —</option>'}${opts}
@@ -207,77 +210,94 @@ const ScanProduct = (() => {
       </div>`;
   }
 
+  const VERDICT = {
+    green:   { cls: 'green',   ic: '✅', label: 'Fait pour toi' },
+    orange:  { cls: 'orange',  ic: '⚠️', label: 'Pas idéal' },
+    red:     { cls: 'red',     ic: '❌', label: 'Pas adapté' },
+    unknown: { cls: 'unknown', ic: '🤔', label: 'Je ne peux pas encore te le dire' }
+  };
+  const _strip = t => String(t == null ? '' : t).replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+
   function _vResult() {
     const p = S.product || {};
     const r = S.result || {};
     const v = S.verdict;
-    const badge = v === 'green'  ? { cls: 'green',  ic: '🟢' }
-                : v === 'orange' ? { cls: 'orange', ic: '🟠' }
-                : v === 'unknown' ? { cls: 'unknown', ic: '⚪' }
-                :                  { cls: 'red',    ic: '🔴' };
+    const badge = VERDICT[v] || VERDICT.red;
     const f = S.facts || {};
+    const hasRoutine = !!(AppState.routine && AppState.routine.ruleApplied);
     // Ajout / remplacement possibles pour tout produit reconnu, même de composition inconnue : jamais quand le verdict est rouge (sécurité).
     // En petit budget, le soir n'est pas affiché : pas d'ajout d'étape qui resterait invisible.
-    const canAdd = v !== 'red' && !f.replaceOffer && (!f.lowBudget || f.slotState === 'empty');
+    const canAdd = hasRoutine && v !== 'red' && (f.replaceOffer || !f.lowBudget || f.slotState === 'empty');
     const offer = v !== 'red' && f.replaceOffer && f.replaceKey;
     const reasons = (r.reasons || []).map(x => `<li>${x}</li>`).join('');
+    // 1 à 2 phrases d'explication (sans les phrases de doublon : elles ont leur ligne)
+    const why = (r.reasons || []).map(_strip).filter(x => x && !/doublon|même rôle/i.test(x)).slice(0, 2);
+    const dup = f.ownedDup;
+    const dupHtml = dup
+      ? (dup.same
+        ? `<div class="scan-dup scan-dup--yes">🔁 <span>Ce produit est <strong>déjà dans ta routine</strong>.</span></div>`
+        : `<div class="scan-dup scan-dup--yes">🔁 <span>Tu as déjà <strong>« ${_esc(dup.label)} »</strong> dans ta routine, qui fait la même chose${dup.active ? ' <em>(même actif : ' + _esc(dup.active) + ')</em>' : ''}.</span></div>`)
+      : `<div class="scan-dup scan-dup--no">✨ <span>Tu n'as rien d'équivalent dans ta routine.</span></div>`;
+    const inList = (typeof Wishlist !== 'undefined') && Wishlist.has(p);
+    const routineLabel = offer ? 'Remplacer « ' + _esc(f.replacesLabel || 'mon produit') + ' » dans ma routine'
+      : 'Ajouter à ma routine' + (f.slotState === 'suggestion' && f.replacesLabel ? ' (à la place de « ' + _esc(f.replacesLabel) + ' »)' : (f.slotState === 'empty' ? ' (étape libre)' : ''));
     return `
       <div class="scan-wrap">
         <div class="scan-prod-head" style="display:flex;align-items:center;gap:12px;">
           ${S.photo ? `<img src="${S.photo}" alt="Photo de ton produit" style="width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none;border:1px solid rgba(0,0,0,.1);">` : ''}
           <div class="scan-prod-id">
-            <span class="scan-prod-brand">${p.brand || ''}</span>
-            <span class="scan-prod-name">${p.name || 'Produit'}</span>
+            <span class="scan-prod-brand">${_esc(p.brand || '')}</span>
+            <span class="scan-prod-name">${_esc(p.name || 'Produit')}</span>
           </div>
         </div>
 
         <div class="scan-verdict scan-verdict--${badge.cls}">
           <span class="scan-verdict-ic">${badge.ic}</span>
-          <h2 class="scan-verdict-title">${r.title || ''}</h2>
+          <h2 class="scan-verdict-title">${badge.label}</h2>
         </div>
+        ${why.length ? `<p class="scan-why">${why.map(_esc).join(' ')}</p>` : ''}
 
-        ${reasons ? `<div class="scan-block"><h3 class="scan-block-h">Pourquoi</h3><ul class="scan-reasons">${reasons}</ul></div>` : ''}
-
-        ${(r.expected && (r.expected.purpose || r.expected.results || r.expected.forYou)) ? `
-          <div class="scan-block scan-expected">
-            <h3 class="scan-block-h">Résultats attendus</h3>
-            ${r.expected.purpose ? `<p class="scan-line"><span class="scan-line-ic">🎯</span> <span><strong>À quoi il sert :</strong> ${r.expected.purpose}</span></p>` : ''}
-            ${r.expected.results ? `<p class="scan-line"><span class="scan-line-ic">✨</span> <span><strong>Ce que tu peux en attendre :</strong> ${r.expected.results}${r.expected.timeline ? ` <em>(en général ${r.expected.timeline})</em>` : ''}</span></p>` : ''}
-            ${r.expected.forYou ? `<p class="scan-line"><span class="scan-line-ic">👤</span> <span><strong>Pour toi :</strong> ${r.expected.forYou}</span></p>` : ''}
-          </div>` : ''}
-
-        ${_vActives(f)}
-
-        ${(v !== 'red' && (r.timing || r.step)) ? `
-          <div class="scan-block">
-            <h3 class="scan-block-h">Comment l'utiliser</h3>
-            ${r.timing ? `<p class="scan-line"><span class="scan-line-ic">⏰</span> ${r.timing}</p>` : ''}
-            ${r.step   ? `<p class="scan-line"><span class="scan-line-ic">📍</span> ${r.step}</p>` : ''}
-          </div>` : ''}
-
-        ${_vFlagship(f)}
+        ${dupHtml}
 
         ${r.note ? `<div class="scan-note">⚠️ ${r.note}</div>` : ''}
-        ${(f.missingNotes || []).map(m => `<div class="scan-note scan-note--soft">🎯 ${_esc(m)}</div>`).join('')}
-        ${f.fragranceNote && f.fragranceNote !== r.note ? `<div class="scan-note scan-note--soft">🌸 ${_esc(f.fragranceNote)}</div>` : ''}
+        ${f.fragranceNote && f.fragranceNote !== r.note && f.fragranceLevel !== 'info' ? `<div class="scan-note scan-note--soft">🌸 ${_esc(f.fragranceNote)}</div>` : ''}
 
-        ${offer ? `
-          <div class="scan-block scan-replace">
-            <h3 class="scan-block-h">🔁 Veux-tu le remplacer ?</h3>
-            <p class="scan-line">Ce produit ${f.slotKind === 'actifs' ? 'fait doublon avec' : 'joue le même rôle que'} <strong>« ${_esc(f.replacesLabel || 'ton produit actuel')} »</strong>, déjà dans ta routine${f.slotState === 'suggestion' ? ' (proposé par Glow Up)' : ''}. Tu peux le remplacer : ta routine sera modifiée et enregistrée.</p>
-            <button class="btn btn-dark scan-cta" onclick="ScanProduct.addToRoutine()">✓ Oui, le remplacer dans ma routine</button>
-            <button class="btn btn-outline scan-cta" onclick="ScanProduct.reset()">Non, garder ma routine telle quelle</button>
-          </div>` : ''}
+        <details class="scan-more">
+          <summary>Voir le détail</summary>
+          ${(f.missingNotes || []).map(m => `<div class="scan-note scan-note--soft">🎯 ${_esc(m)}</div>`).join('')}
+          ${f.fragranceNote && f.fragranceNote !== r.note && f.fragranceLevel === 'info' ? `<div class="scan-note scan-note--soft">🌸 ${_esc(f.fragranceNote)}</div>` : ''}
+  ${reasons ? `<div class="scan-block"><h3 class="scan-block-h">Pourquoi</h3><ul class="scan-reasons">${reasons}</ul></div>` : ''}
 
-        ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">${f.level === 'probable'
+          ${(r.expected && (r.expected.purpose || r.expected.results || r.expected.forYou)) ? `
+            <div class="scan-block scan-expected">
+              <h3 class="scan-block-h">Résultats attendus</h3>
+              ${r.expected.purpose ? `<p class="scan-line"><span class="scan-line-ic">🎯</span> <span><strong>À quoi il sert :</strong> ${r.expected.purpose}</span></p>` : ''}
+              ${r.expected.results ? `<p class="scan-line"><span class="scan-line-ic">✨</span> <span><strong>Ce que tu peux en attendre :</strong> ${r.expected.results}${r.expected.timeline ? ` <em>(en général ${r.expected.timeline})</em>` : ''}</span></p>` : ''}
+              ${r.expected.forYou ? `<p class="scan-line"><span class="scan-line-ic">👤</span> <span><strong>Pour toi :</strong> ${r.expected.forYou}</span></p>` : ''}
+            </div>` : ''}
+
+          ${_vActives(f)}
+
+          ${(v !== 'red' && (r.timing || r.step)) ? `
+            <div class="scan-block">
+              <h3 class="scan-block-h">Comment l'utiliser</h3>
+              ${r.timing ? `<p class="scan-line"><span class="scan-line-ic">⏰</span> ${r.timing}</p>` : ''}
+              ${r.step   ? `<p class="scan-line"><span class="scan-line-ic">📍</span> ${r.step}</p>` : ''}
+            </div>` : ''}
+
+          ${_vFlagship(f)}
+${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">${f.level === 'probable'
           ? 'Composition trouvée pour un produit très proche : si ta peau est sensible ou si tu es enceinte, vérifie la liste d’ingrédients sur l’emballage.'
           : 'Actifs estimés d’après les informations connues du produit : si ta peau est sensible ou si tu es enceinte, vérifie la liste d’ingrédients sur l’emballage.'}</p>` : ''}
         ${f.activesVerified && f.compoDate ? `<p class="scan-estimate">Composition relevée le ${_esc(_dateFr(f.compoDate))}.</p>` : ''}
+        </details>
 
-        <div class="scan-result-ctas">
-          ${canAdd ? `<button class="btn btn-dark scan-cta" onclick="ScanProduct.addToRoutine()">✦ Ajouter à ma routine${f.slotState === 'suggestion' && f.replacesLabel ? ' (à la place de « ' + _esc(f.replacesLabel) + ' »)' : (f.slotState === 'empty' ? ' (étape libre)' : '')}</button>` : ''}
-          ${_dupeEligible(p) ? `<button class="btn ${canAdd ? 'btn-outline' : 'btn-dark'} scan-cta" onclick="ScanProduct.findDupe()">🔍 Trouver un dupe moins cher</button>${_quotaLine()}` : ''}
-          <button class="btn btn-outline scan-cta" onclick="ScanProduct.reset()">📷 Scanner un autre produit</button>
+        <div class="scan-result-ctas scan-result-ctas--3">
+          ${canAdd ? `<button class="btn btn-dark scan-cta" onclick="ScanProduct.addToRoutine()">✦ ${routineLabel}</button>`
+            : (!hasRoutine && v !== 'red' ? `<button class="btn btn-dark scan-cta" onclick="ScanProduct.goCreateRoutine()">✦ Créer ma routine pour l'ajouter</button>` : '')}
+          <button class="btn btn-outline scan-cta scan-wish${inList ? ' on' : ''}" onclick="${inList ? "showScreen('wishlist')" : 'ScanProduct.addWish()'}">${inList ? '❤️ Dans ma liste d\'envies' : '🤍 Ajouter à ma liste d\'envies'}</button>
+          ${_dupeEligible(p) ? `<button class="btn btn-outline scan-cta" onclick="ScanProduct.findDupe()">🔍 Voir un dupe</button>${_quotaLine()}` : ''}
+          <button class="scan-again" onclick="ScanProduct.reset()">📷 Scanner un autre produit</button>
         </div>
       </div>`;
   }
@@ -320,6 +340,47 @@ const ScanProduct = (() => {
       if (r.ok && r.data && r.data.quota) { S.quota = r.data.quota; if (S.view === 'result') render(); }
     } catch (e) { /* le compteur est un confort */ }
   }
+  // Petite vignette (96 px) de la photo prise : sert d'image dans « Ma liste d'envies » pour un produit hors catalogue
+  function _thumb(dataUrl) {
+    return new Promise(resolve => {
+      if (!dataUrl) return resolve(null);
+      try {
+        const img = new Image();
+        img.onload = () => {
+          try {
+            const side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) / 2;
+            const cv = document.createElement('canvas'); cv.width = 96; cv.height = 96;
+            cv.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, 96, 96);
+            resolve(cv.toDataURL('image/jpeg', 0.6));
+          } catch (e) { resolve(null); }
+        };
+        img.onerror = () => resolve(null);
+        img.src = dataUrl;
+      } catch (e) { resolve(null); }
+    });
+  }
+  async function addWish() {
+    const p = S.product, f = S.facts;
+    if (!p || !f || S.wishing) return;
+    if (typeof Wishlist === 'undefined') return;
+    S.wishing = true;
+    try {
+      const own = _ownEntry(p);
+      const why = ((S.result && S.result.reasons) || []).map(_strip).filter(x => x && !/doublon|même rôle/i.test(x))[0] || '';
+      const thumb = (own && own.imageUrl) ? null : await _thumb(S.photo);
+      const res = await Wishlist.add({ brand: p.brand || '', name: p.name || '', category: p.category || 'other', catId: own ? own.id : null, imageUrl: own && own.imageUrl ? own.imageUrl : null, thumb,
+        verdict: S.verdict || 'unknown', why: why.slice(0, 160), actifs: (f.actifsDetail || []).filter(x => x.id).slice(0, 8).map(x => ({ id: x.id, fr: x.fr, pos: x.pos || null })) });
+      if (typeof showToast === 'function') {
+        if (res.reason === 'full') showToast("Ta liste d'envies est pleine (" + Wishlist.MAX + " produits) : retires-en un pour en ajouter un autre.", 'info', 5000);
+        else if (res.reason === 'dup') showToast("Ce produit est déjà dans ta liste d'envies ✦", 'info', 2800);
+        else if (res.cloudFailed) showToast("Ajouté sur cet appareil, mais pas encore enregistré sur ton compte (" + (res.error || 'connexion') + "). Vérifie ta connexion.", 'error', 6500);
+        else showToast("Ajouté à ta liste d'envies ♥", 'success', 2600);
+      }
+    } finally { S.wishing = false; render(); }
+  }
+  // Recherche par nom (sans photo)
+  function byName() { S = { view: 'confirm', busy: false, product: { brand: '', name: '', category: 'other', confidence: 'manual' }, facts: null, verdict: null, photo: null, manual: true, catSure: false }; render(); }
+
   function findDupe() {
     const p = S.product; if (!p) return;
     try { if (window.Analytics && Analytics.event) Analytics.event('dupe_ouvrir', { depuis: 'scan' }); } catch (e) {}
@@ -418,8 +479,9 @@ const ScanProduct = (() => {
       });
       const prod = await idResp.json().catch(() => null);
       if (!idResp.ok || !prod || (!prod.brand && !prod.name)) {
-        S.busy = false; S.view = 'intro'; render();
-        if (typeof showToast === 'function') showToast('Produit non reconnu — réessaie avec une photo plus nette du packaging', 'info', 4000);
+        // Produit non reconnu : pas d'impasse, on propose de le chercher par son nom
+        S.busy = false; S.product = { brand: '', name: '', category: 'other', confidence: 'low' }; S.manual = true; S.notRecognized = true; S.catSure = false; S.view = 'confirm'; render();
+        if (typeof showToast === 'function') showToast("Je n'ai pas reconnu ce produit : écris son nom et je l'analyse ✦", 'info', 4500);
         return;
       }
       // Le TYPE du produit ne doit jamais dépendre de la seule IA : catalogue, puis règles sur le NOM
@@ -445,9 +507,21 @@ const ScanProduct = (() => {
     const prod = S.product;
     const typed = nameEl ? nameEl.value.trim() : '';
     const orig = ((prod.brand ? prod.brand + ' ' : '') + (prod.name || '')).trim();
+    if (!typed && !orig) { if (typeof showToast === 'function') showToast('Écris d’abord le nom du produit.', 'info', 3000); return; }
     if (typed && typed !== orig) { prod.brand = ''; prod.name = typed.slice(0, 120); }   // nom corrigé par elle : on le prend tel quel
     prod.category = cat;                                                                  // le type choisi par elle fait foi
     prod.userConfirmedType = true;
+    return _runAnalysis(prod);
+  }
+
+  // Depuis « Ma liste d'envies » : même analyse, sans photo ni confirmation (le produit est déjà connu)
+  function analyzeProduct(prod, opts) {
+    if (!prod) return;
+    S = { view: 'identifying', busy: false, product: Object.assign({ keyActives: [] }, prod, { userConfirmedType: true }), facts: null, verdict: null, photo: null, fromWish: (opts && opts.fromWish) || null };
+    return _runAnalysis(S.product);
+  }
+
+  async function _runAnalysis(prod) {
     S.busy = true; S.view = 'identifying'; S.searching = true; render();
     try {
       // 2) Trouver la composition (catalogue → recherche automatique → estimation), puis calculer les FAITS
@@ -566,7 +640,7 @@ const ScanProduct = (() => {
       }
     }
     // 2) recherche automatique de la composition (compte nécessaire, comme pour les dupes)
-    const r = await _post('/api/inci', { mode: 'scan', brand: prod.brand || '', name: prod.name || '' }, 40000);
+    const r = await _post('/api/inci', { mode: 'scan', brand: prod.brand || '', name: prod.name || '' }, 20000);
     const d = r.ok && r.data;
     if (d && d.found && Array.isArray(d.inciList) && d.inciList.length >= 8) {
       const actifs = Array.isArray(d.actifs) ? d.actifs.map(a => ({ id: a.id, fr: a.fr, pos: a.pos })) : _actifsFromList(d.inciList);
@@ -742,6 +816,43 @@ const ScanProduct = (() => {
     } catch (e) { return null; }
   }
 
+  // Produits qu'elle POSSÈDE : « Ma routine actuelle » + ceux qu'elle a choisis elle-même (scan, « Modifier ma routine »). Pas les suggestions de Glow Up.
+  function _ownedProducts() {
+    const out = [], seen = new Set(), cat = (AppState.products && AppState.products.catalog) || [];
+    const push = (brand, name, category, p) => {
+      const label = ((brand && !String(name || '').toLowerCase().startsWith(String(brand).toLowerCase())) ? brand + ' ' : '') + (name || '');
+      if (!label.trim() || seen.has(label.toLowerCase())) return;
+      seen.add(label.toLowerCase()); out.push({ label: label.trim(), brand: brand || '', name: name || '', category: category || (p && p.category) || 'other', product: p || null });
+    };
+    try { (CurrentRoutine.list() || []).forEach(e => push(e.brand, e.name, e.category, e.id ? cat.find(x => x.id === e.id) : null)); } catch (e) {}
+    try {
+      ['matin', 'soir'].forEach(sec => (RoutineRenderer.resolveSection(sec) || []).forEach(row => {
+        if (row.overridden && row.product && !row.removed) push(row.product.brand, row.product.name, row.product.category, row.product.custom ? null : row.product);
+      }));
+    } catch (e) {}
+    return out;
+  }
+  /**
+   * « Tu as déjà … dans ta routine, qui fait la même chose » : même catégorie ET, pour les soins ciblés, un même actif clé confirmé par les listes d'ingrédients
+   * (nettoyant / crème / SPF : même rôle). item : { brand, name, category, actifs:[{id,fr,pos}] } → null | { label, kind, active?, same? }
+   */
+  function duplicateWithOwned(item) {
+    try {
+      const cat = _normStep((item && item.category) || 'other');
+      if (!item || cat === 'other') return null;
+      const grp = c => (c === 'serum' || c === 'treatment' ? 'serum' : c);
+      const SINGLE = ['cleanser', 'moisturizer', 'spf'];
+      for (const o of _ownedProducts()) {
+        if (typeof SameProduct !== 'undefined' && SameProduct.same({ brand: item.brand, name: item.name }, { brand: o.brand, name: o.name })) return { same: true, label: o.label };
+        if (grp(_normStep(o.category)) !== grp(cat)) continue;
+        if (SINGLE.includes(cat)) return { label: o.label, kind: 'role' };
+        const shared = _sharedKeyActive(item.actifs, o.product);
+        if (shared) return { label: o.label, kind: 'actifs', active: shared };
+      }
+    } catch (e) {}
+    return null;
+  }
+
   function computeFacts(prod, compoIn) {
     const a = _answers();
     // compo : composition trouvée par _findCompo (catalogue, recherche automatique ou, en dernier recours, estimation).
@@ -841,9 +952,11 @@ const ScanProduct = (() => {
     }
     // Parfum / allergènes de parfum / huiles essentielles : signalés pour peau sensible et grossesse, sans dramatiser
     const fr = compo.fragrance || { parfum: false, allergens: [] };
-    let fragranceNote = '';
+    let fragranceNote = '', fragranceLevel = 'info';
     if (fr.parfum || compo.essentialOils) {
       const what = (compo.essentialOils ? 'des huiles essentielles' : 'du parfum') + (fr.allergens.length ? ' et des allergènes de parfum (' + fr.allergens.join(', ') + ')' : '');
+      if (pregnant) fragranceLevel = 'pregnant';
+      else if (sensitive) fragranceLevel = 'sensitive';
       if (pregnant) fragranceNote = 'Il contient ' + what + ' : par prudence pendant la grossesse, demande l’avis de ton médecin ou de ta sage-femme avant de l’utiliser.';
       else if (sensitive) fragranceNote = 'Il contient ' + what + ' : sur une peau sensible, fais d’abord un petit test sur le poignet ou derrière l’oreille.';
       else fragranceNote = 'Il contient ' + what + ' : sans souci pour la plupart des peaux, à éviter seulement si la tienne réagit facilement.';
@@ -905,12 +1018,13 @@ const ScanProduct = (() => {
     }
     return { verdict, addresses, duplicateOf, conflicts, safety, moment: compo.moment || place.moment, stepText: place.stepText, section: place.section, pos: place.pos,
              basic: isBasic, kindFr: _kindFr(prod), replaceKey: place.replaceKey || null, replacesLabel: place.replacesLabel || null, slotKind, slotActive,
-             missingNotes, activesVerified, level: compo.level, compoDate: compo.date || '', compoVia: compo.via || '',
+             missingNotes, activesVerified, fragranceLevel, level: compo.level, compoDate: compo.date || '', compoVia: compo.via || '',
              keyActives: compo.actifs.map(x => x.fr).concat((compo.extras || []).map(x => x.fr)),
              actifsDetail: compo.actifs.concat(compo.extras || []), fragranceNote, flagship,
              // pas de proposition « remplacer » tant que le verdict n'est pas établi
              replaceOffer: !!(place.replaceKey && verdict !== 'red' && (slotState === 'mine' || slotState === 'suggestion')), slotState,
-             lowBudget: _lowBudgetNow() };
+             lowBudget: _lowBudgetNow(),
+             ownedDup: duplicateWithOwned({ brand: prod.brand, name: prod.name, category: prod.category, actifs: compo.actifs }) };
   }
 
   const _STEP_ORDER = ['cleanser', 'toner', 'exfoliant', 'serum', 'treatment', 'eye', 'moisturizer', 'oil', 'spf'];
@@ -1009,11 +1123,16 @@ const ScanProduct = (() => {
       } else if (typeof showToast === 'function') {
         showToast(replaced ? 'Produit remplacé dans ta routine ' + where + ' ✦' : 'Produit ajouté à ta routine ' + where + ' ✦', 'success', 3200);
       }
+      // Passé de la liste d'envies à la routine : il quitte la liste
+      if (S.fromWish && typeof Wishlist !== 'undefined' && res && res.local !== false) {
+        try { await Wishlist.remove(S.fromWish); if (typeof showToast === 'function') setTimeout(() => showToast("Il quitte ta liste d'envies : il est dans ta routine ✦", 'success', 3200), 400); } catch (e) {}
+        S.fromWish = null;
+      }
       if (AppState.routine && AppState.routine.ruleApplied) showScreen('results');
     } finally { S.saving = false; }
   }
 
-  return { initScreen, scan, confirmType, onFile, reset, goCreateRoutine, addToRoutine, computeFacts, hasProfile, findDupe, _findCompo, _ownEntry };
+  return { initScreen, scan, confirmType, analyzeProduct, duplicateWithOwned, addWish, byName, onFile, reset, goCreateRoutine, addToRoutine, computeFacts, hasProfile, findDupe, _findCompo, _ownEntry };
 })();
 
 if (typeof window !== 'undefined') window.ScanProduct = ScanProduct;
