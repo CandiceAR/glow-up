@@ -39,6 +39,7 @@ const dayOf = (start, n) => ctx.CycleCalc.isoOf(ctx.CycleCalc.dayNum(start) + n 
   console.log('── Écran « Mon profil » : le cycle d’un coup d’œil ──');
   const v = html();
   check('cercle du cycle : « Jour 8 sur 28 », phase folliculaire, 4 couleurs de phases', /Jour 8/.test(v) && /sur 28/.test(v) && /Phase folliculaire/.test(v) && /conic-gradient\([^)]*#D9948B[^)]*#B7CCAE[^)]*#E8C766[^)]*#B9ACD6/.test(v), strip(v).slice(0, 160));
+  check('la mention « facultatif » et « privé » est visible en haut du suivi', /Suivi de mon cycle <em>\(facultatif\)<\/em>/.test(v) && /Privé : ces informations ne sont visibles que par toi/.test(v));
   check('le point du jour est placé sur le cercle (jour 8 sur 28 = 96°)', /rotate\(96\.43deg\)/.test(v));
   check('« Prochaines règles vers le 29 décembre, dans 21 jours »', /Prochaines règles vers le <strong>29 décembre<\/strong>, dans 21 jours/.test(v), strip(v).slice(0, 400));
   check('conseil du jour de la phase affiché dans le profil (rétinol / vitamine C)', /Aujourd’hui, pour ta peau/.test(v) && /vitamine C/.test(v));

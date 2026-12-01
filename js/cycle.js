@@ -341,7 +341,7 @@ const Cycle = (() => {
     else if (!p) status = '<p class="cyc-status">Tes dates ont besoin d’une mise à jour : un tap sur « Mes règles ont commencé aujourd’hui » ou une nouvelle date, et c’est reparti.</p>';
     else status = _ringHtml(p) + `<p class="cyc-p cyc-center">${p.late ? 'Règles attendues depuis ' + _plural(p.late, 'jour') + '.' : 'Prochaines règles vers le <strong>' + esc(_fr(p.nextStart)) + '</strong>, dans ' + _plural(p.daysToNext, 'jour') + '.'}</p>` + _legend();
     return `<div class="cyc-stack">
-      <div class="cyc-card"><h3 class="cyc-h">Suivi de mon cycle</h3>${status}
+      <div class="cyc-card"><h3 class="cyc-h">Suivi de mon cycle <em>(facultatif)</em></h3><p class="cyc-sub">🔒 Privé : ces informations ne sont visibles que par toi.</p>${status}
         <button type="button" class="btn btn-dark cyc-today" onclick="Cycle.startToday()">Mes règles ont commencé aujourd’hui</button></div>
       ${p ? _adviceHtml() : ''}
       ${d.lastStart ? _calendar() : ''}

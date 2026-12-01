@@ -72149,7 +72149,16 @@
       "containsEssentialOils": true,
       "inciSourceUrl": "https://incidecoder.com/products/yepoda-the-bubble-double",
       "inciComposite": "mousse (The Bubble Double) puis baume (The Calm Balm)",
-      "imageUrl": "assets/products/m640.jpg"
+      "imageUrl": "assets/products/m640.jpg",
+      "price": 43,
+      "priceVerified": true,
+      "priceSource": {
+        "name": "Prix indiqué par Candice (page Amazon.fr)",
+        "url": "https://www.amazon.fr/dp/B0G2N164LF"
+      },
+      "priceRetrievedAt": "2026-12-01",
+      "priceNote": "Duo : baume 80 g + mousse 120 ml",
+      "amazonUrl": "https://www.amazon.fr/dp/B0G2N164LF?tag=glowupapp-21"
     }
   ]
 }
