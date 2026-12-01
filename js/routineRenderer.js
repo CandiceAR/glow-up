@@ -252,6 +252,20 @@ const RoutineRenderer = (() => {
     treatment:   20     // sérum du soir (rétinol) en petit budget
   };
 
+  // Le duo « baume démaquillant + mousse à l'acide salicylique » convient à : boutons / points noirs, et PAS à : peau sèche ou sensible,
+  // rougeurs, sensibilité élevée, grossesse (acide salicylique). Les mineures sont filtrées par AgeGuard comme tous les produits.
+  function _eveningComboFits() {
+    const a = AppState.questionnaire?.answers || {};
+    const tags = [].concat(a.concerns || [], a.complexes || []);
+    if (!tags.some(t => ['acne', 'boutons', 'points_noirs', 'imperfections'].includes(t))) return false;
+    const st = AppState.face?.skinAnalysis?.skinType?.type || a.skinType;
+    if (st === 'seche' || st === 'sensible') return false;
+    if (typeof a.sensitivity === 'number' && a.sensitivity >= 6) return false;
+    if (tags.includes('rougeurs')) return false;
+    if ((a.labels || []).includes('grossesse')) return false;
+    return true;
+  }
+
   // ─── Trouver le meilleur produit pour une étape ───────────────
   // excludeIds : Set de product.id déjà utilisés dans la même section (évite les doublons)
   function findBestProductForStep(stepType, excludeIds = null, stepMeta = null) {
@@ -280,6 +294,14 @@ const RoutineRenderer = (() => {
       if (found.length > 0) { pool = found; break; }
     }
     if (!pool.length) return null;
+
+    // Duo de double nettoyage du soir (baume + mousse) : seulement dans la routine du SOIR, et seulement pour une peau à boutons / points noirs qui le supporte
+    if (stepType === 'cleanser') {
+      const inSoir = !!(stepMeta && AppState.routine && (AppState.routine.soir || []).indexOf(stepMeta) >= 0);
+      const fits = inSoir && _eveningComboFits();
+      pool = pool.filter(p => !p.eveningOnly || (p.isCombo && fits));
+      if (!pool.length) return null;
+    }
 
     // Étape « baume lèvres » : même sélection pertinente + variée que le bonus lèvres
     if (stepType === 'lipbalm') {
@@ -329,6 +351,12 @@ const RoutineRenderer = (() => {
     // Adéquation à l'âge — règle CENTRALE (AgeGuard)
     if (typeof AgeGuard !== 'undefined') {
       pool = AgeGuard.filter(pool, AgeGuard.age(AppState.questionnaire?.answers));
+    }
+
+    // Le duo du soir passe en priorité quand le profil s'y prête (il reste filtré par l'âge ci-dessus et par le budget)
+    if (stepType === 'cleanser') {
+      const combo = pool.find(p => p.isCombo && p.eveningOnly && !(excludeIds && excludeIds.has(p.id)));
+      if (combo) return combo;
     }
 
     // Cohérence libellé : si le libellé promet un actif (peptides, vit C…), ne garder
@@ -1023,12 +1051,15 @@ const RoutineRenderer = (() => {
           if (replaced) usedReplaced.add(replaced._key);
         }
       }
-      const applyTip = STEP_APPLY_TIPS[step.step] || '';
+      const applyTip = (product && product.isCombo)
+        ? '🌙 Étape 1 : masse le baume sur le visage, puis rince. Étape 2 : lave avec la mousse, puis rince à l\'eau tiède.'
+        : (STEP_APPLY_TIPS[step.step] || '');
       stepIndex++;
       if (product?.price) products.push(product); // les produits gardés ne comptent pas dans le total
 
       // Titre/conseil cohérents : un produit choisi par l'utilisatrice peut ne pas contenir l'actif annoncé
       let stepLabel = step.label, stepNoteRaw = step.note || '';
+      if (product && product.isCombo) { stepLabel = 'Double nettoyage du soir'; stepNoteRaw = 'Le baume démaquille, puis la mousse purifie les pores.'; }
       if (chosen && !chosen.custom) {
         const missing = _stepRequiredActives(step).filter(a => !_productHasActive(chosen, a));
         if (missing.length) { stepLabel = _neutralLabel(step.label, missing); stepNoteRaw = ''; }

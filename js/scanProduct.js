@@ -1038,6 +1038,8 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
     if (cat === 'spf')                                       { moment = 'Matin ☀️'; section = 'matin'; }
     else if (prodActives.retinol || cat === 'exfoliant' || cat === 'treatment') { moment = 'Soir 🌙'; section = 'soir'; }
     else if (prodActives.vitc)                               { moment = 'Matin ☀️'; section = 'matin'; }
+    // Baume ou huile démaquillante, double nettoyage (dont le duo Yepoda) : c'est un geste du SOIR, il remplace le nettoyant du soir
+    if (cat === 'cleanser' && /baume d[ée]maquillant|cleansing balm|calm balm|huile d[ée]maquillante|cleansing oil|double nettoyage|double cleans/i.test(((prod.brand || '') + ' ' + (prod.name || '')))) { moment = 'Soir 🌙'; section = 'soir'; }
 
     const stepCat = prodActives.retinol ? 'treatment' : cat;
     const idxWanted = _STEP_ORDER.indexOf(stepCat);

@@ -71169,6 +71169,987 @@
       "needsReview": false,
       "curatedBy": "to-retinol-02-2026-11-24",
       "imageUrl": "assets/products/m637.jpg"
+    },
+    {
+      "currency": "EUR",
+      "active": true,
+      "inciRaw": "Olea Europaea Fruit Oil (Olive Oil), Cetearyl Olivate (Olive Oil), Sucrose Polystearate, Cocos Nucifera Oil (Coconut Oil), Sorbitan Olivate (Olive Oil), Butyrospermum Parkii Butter (Shea Butter), Propanediol, Aqua, Decyl Glucoside, Euphorbia Cerifera Wax (Candelilla), Oryza Sativa Bran Wax (Rice), Methyl Glucose Sesquistearate, Spirulina Platensis Extract, Moringa Oleifera Seed Oil, Tocopherol, Curcuma Longa Root Extract, Melia Azadirachta Flower Extract, Helianthus Annuus Seed Oil, Melia Azadirachta Leaf Extract, Coccinia Indica Fruit Extract, Solanum Melongena Fruit Extract, Ocimum Sanctum Leaf Extract, Amber Powder, Corallina Officinalis Extract, Glycerin, Butylene Glycol, 1,2-Hexanediol, Juniperus Mexicana Oil, Cananga Odorata Flower Oil, Citrus Aurantium Dulcis Peel Oil, Citrus Paradisi Peel Oil, Limonene",
+      "inciNormalized": [
+        "olea europaea fruit oil",
+        "cetearyl olivate",
+        "sucrose polystearate",
+        "cocos nucifera oil",
+        "sorbitan olivate",
+        "butyrospermum parkii butter",
+        "propanediol",
+        "aqua",
+        "decyl glucoside",
+        "euphorbia cerifera wax",
+        "oryza sativa bran wax",
+        "methyl glucose sesquistearate",
+        "spirulina platensis extract",
+        "moringa oleifera seed oil",
+        "tocopherol",
+        "curcuma longa root extract",
+        "melia azadirachta flower extract",
+        "helianthus annuus seed oil",
+        "melia azadirachta leaf extract",
+        "coccinia indica fruit extract",
+        "solanum melongena fruit extract",
+        "ocimum sanctum leaf extract",
+        "amber powder",
+        "corallina officinalis extract",
+        "glycerin",
+        "butylene glycol",
+        "1,2-hexanediol",
+        "juniperus mexicana oil",
+        "cananga odorata flower oil",
+        "citrus aurantium dulcis peel oil",
+        "citrus paradisi peel oil",
+        "limonene"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Olea Europaea Fruit Oil (Olive Oil)",
+          "normalized": "olea europaea fruit oil",
+          "position": 1,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Olivate (Olive Oil)",
+          "normalized": "cetearyl olivate",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sucrose Polystearate",
+          "normalized": "sucrose polystearate",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cocos Nucifera Oil (Coconut Oil)",
+          "normalized": "cocos nucifera oil",
+          "position": 4,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Sorbitan Olivate (Olive Oil)",
+          "normalized": "sorbitan olivate",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyrospermum Parkii Butter (Shea Butter)",
+          "normalized": "butyrospermum parkii butter",
+          "position": 6,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Propanediol",
+          "normalized": "propanediol",
+          "position": 7,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Aqua",
+          "normalized": "aqua",
+          "position": 8,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Decyl Glucoside",
+          "normalized": "decyl glucoside",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Euphorbia Cerifera Wax (Candelilla)",
+          "normalized": "euphorbia cerifera wax",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Oryza Sativa Bran Wax (Rice)",
+          "normalized": "oryza sativa bran wax",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Methyl Glucose Sesquistearate",
+          "normalized": "methyl glucose sesquistearate",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Spirulina Platensis Extract",
+          "normalized": "spirulina platensis extract",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Moringa Oleifera Seed Oil",
+          "normalized": "moringa oleifera seed oil",
+          "position": 14,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 15,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Curcuma Longa Root Extract",
+          "normalized": "curcuma longa root extract",
+          "position": 16,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Melia Azadirachta Flower Extract",
+          "normalized": "melia azadirachta flower extract",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Helianthus Annuus Seed Oil",
+          "normalized": "helianthus annuus seed oil",
+          "position": 18,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Melia Azadirachta Leaf Extract",
+          "normalized": "melia azadirachta leaf extract",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Coccinia Indica Fruit Extract",
+          "normalized": "coccinia indica fruit extract",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Solanum Melongena Fruit Extract",
+          "normalized": "solanum melongena fruit extract",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ocimum Sanctum Leaf Extract",
+          "normalized": "ocimum sanctum leaf extract",
+          "position": 22,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Amber Powder",
+          "normalized": "amber powder",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Corallina Officinalis Extract",
+          "normalized": "corallina officinalis extract",
+          "position": 24,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 25,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Butylene Glycol",
+          "normalized": "butylene glycol",
+          "position": 26,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "1,2-Hexanediol",
+          "normalized": "1,2-hexanediol",
+          "position": 27,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Juniperus Mexicana Oil",
+          "normalized": "juniperus mexicana oil",
+          "position": 28,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Cananga Odorata Flower Oil",
+          "normalized": "cananga odorata flower oil",
+          "position": 29,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Citrus Aurantium Dulcis Peel Oil",
+          "normalized": "citrus aurantium dulcis peel oil",
+          "position": 30,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Citrus Paradisi Peel Oil",
+          "normalized": "citrus paradisi peel oil",
+          "position": 31,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Limonene",
+          "normalized": "limonene",
+          "position": 32,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Tocopherol"
+      ],
+      "inciSourceKind": "incidecoder",
+      "inciLastVerifiedAt": "2026-12-01",
+      "inciVerificationStatus": "verified",
+      "needsReview": false,
+      "curatedBy": "yepoda-duo-2026-12-01",
+      "id": "m638",
+      "brand": "Yepoda",
+      "name": "The Calm Balm Baume Démaquillant à l'Huile d'Olive et de Coco",
+      "category": "cleanser",
+      "routineEligible": false,
+      "dupeEligible": false,
+      "description": "Baume démaquillant à l'huile d'olive et de coco (80 g) : 1re étape du double nettoyage du soir, il retire maquillage et sébum.",
+      "aliases": [
+        "The Calm Balm",
+        "Yepoda The Calm Balm",
+        "The Calm Balm Cleansing Balm",
+        "The Calm Balm Olive & Coconut Oil Cleansing Balm",
+        "The Calm Balm Baume Démaquillant",
+        "Baume Démaquillant The Calm Balm"
+      ],
+      "concernTags": [
+        "purification"
+      ],
+      "ingredientTags": [
+        "huile"
+      ],
+      "containsEssentialOils": true,
+      "weightG": 80,
+      "eveningOnly": true,
+      "inciSourceUrl": "https://incidecoder.com/products/yepoda-the-calm-balm",
+      "imageUrl": "assets/products/m638.jpg"
+    },
+    {
+      "currency": "EUR",
+      "active": true,
+      "inciRaw": "Aqua, Decyl Glucoside, Glycerin, Sodium Cocoamphoacetate, Lauryl Glucoside, Salicylic Acid (Derived From Wintergreen), Punica Granatum Fruit Extract (Pomegranate), Cyanocobalamin (Vitamin B12), Sodium Cocoyl Glutamate, Sodium Lauryl Glucose Carboxylate, Hydroxyacetophenone, Ethylhexylglycerin, 1,2-Hexanediol, Butylene Glycol, Limonene, Citric Acid, Citrus Nobilis Peel Oil",
+      "inciNormalized": [
+        "aqua",
+        "decyl glucoside",
+        "glycerin",
+        "sodium cocoamphoacetate",
+        "lauryl glucoside",
+        "salicylic acid",
+        "punica granatum fruit extract",
+        "cyanocobalamin",
+        "sodium cocoyl glutamate",
+        "sodium lauryl glucose carboxylate",
+        "hydroxyacetophenone",
+        "ethylhexylglycerin",
+        "1,2-hexanediol",
+        "butylene glycol",
+        "limonene",
+        "citric acid",
+        "citrus nobilis peel oil"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Decyl Glucoside",
+          "normalized": "decyl glucoside",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 3,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Cocoamphoacetate",
+          "normalized": "sodium cocoamphoacetate",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Lauryl Glucoside",
+          "normalized": "lauryl glucoside",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Salicylic Acid (Derived From Wintergreen)",
+          "normalized": "salicylic acid",
+          "position": 6,
+          "family": "bha",
+          "function": "exfoliant BHA",
+          "isActive": true
+        },
+        {
+          "inci": "Punica Granatum Fruit Extract (Pomegranate)",
+          "normalized": "punica granatum fruit extract",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cyanocobalamin (Vitamin B12)",
+          "normalized": "cyanocobalamin",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Cocoyl Glutamate",
+          "normalized": "sodium cocoyl glutamate",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Lauryl Glucose Carboxylate",
+          "normalized": "sodium lauryl glucose carboxylate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydroxyacetophenone",
+          "normalized": "hydroxyacetophenone",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexylglycerin",
+          "normalized": "ethylhexylglycerin",
+          "position": 12,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "1,2-Hexanediol",
+          "normalized": "1,2-hexanediol",
+          "position": 13,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Butylene Glycol",
+          "normalized": "butylene glycol",
+          "position": 14,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Limonene",
+          "normalized": "limonene",
+          "position": 15,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Citric Acid",
+          "normalized": "citric acid",
+          "position": 16,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Citrus Nobilis Peel Oil",
+          "normalized": "citrus nobilis peel oil",
+          "position": 17,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Salicylic Acid (Derived From Wintergreen)"
+      ],
+      "inciSourceKind": "incidecoder",
+      "inciLastVerifiedAt": "2026-12-01",
+      "inciVerificationStatus": "verified",
+      "needsReview": false,
+      "curatedBy": "yepoda-duo-2026-12-01",
+      "id": "m639",
+      "brand": "Yepoda",
+      "name": "The Bubble Double Mousse Nettoyante à l'Acide Salicylique et à la Grenade",
+      "category": "cleanser",
+      "routineEligible": false,
+      "dupeEligible": true,
+      "volumeMl": 120,
+      "description": "Mousse nettoyante à l'acide salicylique et à la grenade (120 ml) : 2e étape du double nettoyage du soir, elle purifie la peau.",
+      "aliases": [
+        "The Bubble Double",
+        "Yepoda The Bubble Double",
+        "The Bubble Double Cleansing Foam",
+        "The Bubble Double Salicylic Acid Pomegranate Cleansing Foam",
+        "The Bubble Double Mousse Nettoyante",
+        "Mousse Nettoyante The Bubble Double"
+      ],
+      "skinTypeTags": [
+        "grasse",
+        "mixte",
+        "normale"
+      ],
+      "concernTags": [
+        "imperfections",
+        "acne",
+        "pores",
+        "purification"
+      ],
+      "ingredientTags": [
+        "salicylique"
+      ],
+      "containsEssentialOils": true,
+      "inciSourceUrl": "https://incidecoder.com/products/yepoda-the-bubble-double",
+      "imageUrl": "assets/products/m639.jpg"
+    },
+    {
+      "currency": "EUR",
+      "active": true,
+      "inciRaw": "Mousse The Bubble Double : Aqua, Decyl Glucoside, Glycerin, Sodium Cocoamphoacetate, Lauryl Glucoside, Salicylic Acid (Derived From Wintergreen), Punica Granatum Fruit Extract (Pomegranate), Cyanocobalamin (Vitamin B12), Sodium Cocoyl Glutamate, Sodium Lauryl Glucose Carboxylate, Hydroxyacetophenone, Ethylhexylglycerin, 1,2-Hexanediol, Butylene Glycol, Limonene, Citric Acid, Citrus Nobilis Peel Oil || Baume The Calm Balm : Olea Europaea Fruit Oil (Olive Oil), Cetearyl Olivate (Olive Oil), Sucrose Polystearate, Cocos Nucifera Oil (Coconut Oil), Sorbitan Olivate (Olive Oil), Butyrospermum Parkii Butter (Shea Butter), Propanediol, Aqua, Decyl Glucoside, Euphorbia Cerifera Wax (Candelilla), Oryza Sativa Bran Wax (Rice), Methyl Glucose Sesquistearate, Spirulina Platensis Extract, Moringa Oleifera Seed Oil, Tocopherol, Curcuma Longa Root Extract, Melia Azadirachta Flower Extract, Helianthus Annuus Seed Oil, Melia Azadirachta Leaf Extract, Coccinia Indica Fruit Extract, Solanum Melongena Fruit Extract, Ocimum Sanctum Leaf Extract, Amber Powder, Corallina Officinalis Extract, Glycerin, Butylene Glycol, 1,2-Hexanediol, Juniperus Mexicana Oil, Cananga Odorata Flower Oil, Citrus Aurantium Dulcis Peel Oil, Citrus Paradisi Peel Oil, Limonene",
+      "inciNormalized": [
+        "aqua",
+        "decyl glucoside",
+        "glycerin",
+        "sodium cocoamphoacetate",
+        "lauryl glucoside",
+        "salicylic acid",
+        "punica granatum fruit extract",
+        "cyanocobalamin",
+        "sodium cocoyl glutamate",
+        "sodium lauryl glucose carboxylate",
+        "hydroxyacetophenone",
+        "ethylhexylglycerin",
+        "1,2-hexanediol",
+        "butylene glycol",
+        "limonene",
+        "citric acid",
+        "citrus nobilis peel oil",
+        "olea europaea fruit oil",
+        "cetearyl olivate",
+        "sucrose polystearate",
+        "cocos nucifera oil",
+        "sorbitan olivate",
+        "butyrospermum parkii butter",
+        "propanediol",
+        "euphorbia cerifera wax",
+        "oryza sativa bran wax",
+        "methyl glucose sesquistearate",
+        "spirulina platensis extract",
+        "moringa oleifera seed oil",
+        "tocopherol",
+        "curcuma longa root extract",
+        "melia azadirachta flower extract",
+        "helianthus annuus seed oil",
+        "melia azadirachta leaf extract",
+        "coccinia indica fruit extract",
+        "solanum melongena fruit extract",
+        "ocimum sanctum leaf extract",
+        "amber powder",
+        "corallina officinalis extract",
+        "juniperus mexicana oil",
+        "cananga odorata flower oil",
+        "citrus aurantium dulcis peel oil",
+        "citrus paradisi peel oil"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Decyl Glucoside",
+          "normalized": "decyl glucoside",
+          "position": 2,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 3,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Cocoamphoacetate",
+          "normalized": "sodium cocoamphoacetate",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Lauryl Glucoside",
+          "normalized": "lauryl glucoside",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Salicylic Acid (Derived From Wintergreen)",
+          "normalized": "salicylic acid",
+          "position": 6,
+          "family": "bha",
+          "function": "exfoliant BHA",
+          "isActive": true
+        },
+        {
+          "inci": "Punica Granatum Fruit Extract (Pomegranate)",
+          "normalized": "punica granatum fruit extract",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cyanocobalamin (Vitamin B12)",
+          "normalized": "cyanocobalamin",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Cocoyl Glutamate",
+          "normalized": "sodium cocoyl glutamate",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Lauryl Glucose Carboxylate",
+          "normalized": "sodium lauryl glucose carboxylate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Hydroxyacetophenone",
+          "normalized": "hydroxyacetophenone",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexylglycerin",
+          "normalized": "ethylhexylglycerin",
+          "position": 12,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "1,2-Hexanediol",
+          "normalized": "1,2-hexanediol",
+          "position": 13,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Butylene Glycol",
+          "normalized": "butylene glycol",
+          "position": 14,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Limonene",
+          "normalized": "limonene",
+          "position": 15,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        },
+        {
+          "inci": "Citric Acid",
+          "normalized": "citric acid",
+          "position": 16,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Citrus Nobilis Peel Oil",
+          "normalized": "citrus nobilis peel oil",
+          "position": 17,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Olea Europaea Fruit Oil (Olive Oil)",
+          "normalized": "olea europaea fruit oil",
+          "position": 18,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Olivate (Olive Oil)",
+          "normalized": "cetearyl olivate",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sucrose Polystearate",
+          "normalized": "sucrose polystearate",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cocos Nucifera Oil (Coconut Oil)",
+          "normalized": "cocos nucifera oil",
+          "position": 21,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Sorbitan Olivate (Olive Oil)",
+          "normalized": "sorbitan olivate",
+          "position": 22,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyrospermum Parkii Butter (Shea Butter)",
+          "normalized": "butyrospermum parkii butter",
+          "position": 23,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Propanediol",
+          "normalized": "propanediol",
+          "position": 24,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Euphorbia Cerifera Wax (Candelilla)",
+          "normalized": "euphorbia cerifera wax",
+          "position": 25,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Oryza Sativa Bran Wax (Rice)",
+          "normalized": "oryza sativa bran wax",
+          "position": 26,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Methyl Glucose Sesquistearate",
+          "normalized": "methyl glucose sesquistearate",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Spirulina Platensis Extract",
+          "normalized": "spirulina platensis extract",
+          "position": 28,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Moringa Oleifera Seed Oil",
+          "normalized": "moringa oleifera seed oil",
+          "position": 29,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopherol",
+          "normalized": "tocopherol",
+          "position": 30,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Curcuma Longa Root Extract",
+          "normalized": "curcuma longa root extract",
+          "position": 31,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Melia Azadirachta Flower Extract",
+          "normalized": "melia azadirachta flower extract",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Helianthus Annuus Seed Oil",
+          "normalized": "helianthus annuus seed oil",
+          "position": 33,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Melia Azadirachta Leaf Extract",
+          "normalized": "melia azadirachta leaf extract",
+          "position": 34,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Coccinia Indica Fruit Extract",
+          "normalized": "coccinia indica fruit extract",
+          "position": 35,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Solanum Melongena Fruit Extract",
+          "normalized": "solanum melongena fruit extract",
+          "position": 36,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ocimum Sanctum Leaf Extract",
+          "normalized": "ocimum sanctum leaf extract",
+          "position": 37,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Amber Powder",
+          "normalized": "amber powder",
+          "position": 38,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Corallina Officinalis Extract",
+          "normalized": "corallina officinalis extract",
+          "position": 39,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Juniperus Mexicana Oil",
+          "normalized": "juniperus mexicana oil",
+          "position": 40,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Cananga Odorata Flower Oil",
+          "normalized": "cananga odorata flower oil",
+          "position": 41,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Citrus Aurantium Dulcis Peel Oil",
+          "normalized": "citrus aurantium dulcis peel oil",
+          "position": 42,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Citrus Paradisi Peel Oil",
+          "normalized": "citrus paradisi peel oil",
+          "position": 43,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Salicylic Acid (Derived From Wintergreen)",
+        "Tocopherol"
+      ],
+      "inciSourceKind": "incidecoder",
+      "inciLastVerifiedAt": "2026-12-01",
+      "inciVerificationStatus": "verified",
+      "needsReview": false,
+      "curatedBy": "yepoda-duo-2026-12-01",
+      "id": "m640",
+      "brand": "Yepoda",
+      "name": "Yepoda Duo Double Nettoyage à l'Huile d'Olive et à l'Acide Salicylique",
+      "category": "cleanser",
+      "routineEligible": true,
+      "dupeEligible": false,
+      "eveningOnly": true,
+      "isCombo": true,
+      "components": [
+        "m638",
+        "m639"
+      ],
+      "description": "Duo de double nettoyage du soir : 1) le baume The Calm Balm (80 g) démaquille, 2) la mousse The Bubble Double (120 ml) à l'acide salicylique purifie. Il remplace le nettoyant du soir.",
+      "aliases": [
+        "Duo Double Nettoyage",
+        "Yepoda Duo Double Nettoyage",
+        "Yepoda Duo Double Nettoyage à l'Huile d'Olive & à l'Acide Salicylique",
+        "Duo Double Nettoyage à l'Huile d'Olive & à l'Acide Salicylique",
+        "Yepoda Duo Double Nettoyage à l'Huile d'Olive & à l'Acide Salicylique : Baume Démaquillant The Calm Balm (80 g) & Mousse Nettoyante The Bubble Double (120 ml)",
+        "Duo Double Nettoyage Baume Démaquillant The Calm Balm & Mousse Nettoyante The Bubble Double",
+        "The Calm Balm & The Bubble Double",
+        "Double Cleansing Duo"
+      ],
+      "skinTypeTags": [
+        "grasse",
+        "mixte",
+        "normale"
+      ],
+      "concernTags": [
+        "imperfections",
+        "acne",
+        "pores",
+        "purification"
+      ],
+      "ingredientTags": [
+        "salicylique",
+        "huile"
+      ],
+      "containsEssentialOils": true,
+      "inciSourceUrl": "https://incidecoder.com/products/yepoda-the-bubble-double",
+      "inciComposite": "mousse (The Bubble Double) puis baume (The Calm Balm)",
+      "imageUrl": "assets/products/m640.jpg"
     }
   ]
 }
