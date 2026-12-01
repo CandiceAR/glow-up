@@ -135,7 +135,7 @@ const Cycle = (() => {
   }
 
   // ─── Rafraîchissements d'écran ────────────────────────────────
-  function _refresh() { const b = document.getElementById('cycleBlockWrap'); if (b) b.innerHTML = _inner(); try { refreshHome(); } catch (e) {} }
+  function _refresh() { const b = document.getElementById('cycleBlockWrap'); if (b) b.innerHTML = _inner(); }
   function _dailyRefresh() { try { if (typeof DailySkin !== 'undefined' && DailySkin.mount) DailySkin.mount(); } catch (e) {} }
 
   // ─── Affichage ────────────────────────────────────────────────
@@ -192,17 +192,6 @@ const Cycle = (() => {
     return `<div class="cyc-card"><h3 class="cyc-h">Suivi de mon cycle <em>(facultatif)</em></h3><p class="cyc-p">Adapte tes conseils à ta phase du cycle. Tu peux passer cette étape : ta routine fonctionne très bien sans.</p>
       <button type="button" class="btn btn-outline" onclick="Cycle.openConsent()">En savoir plus</button></div>`;
   }
-  // Petite ligne de l'accueil : « Jour 14 de ton cycle · Phase ovulatoire » (rien si le suivi n'est pas activé). Calculée sur l'appareil, rien ne sort.
-  function homeHtml() {
-    if (!isActive()) return '';
-    const p = phase(); if (!p) return '';
-    const txt = p.late
-      ? `Règles attendues depuis ${p.late} jour${p.late > 1 ? 's' : ''} · ${esc(p.label)}`
-      : `Jour ${p.day} de ton cycle · ${esc(p.label)}`;
-    return `<button type="button" class="cyc-home" data-no-track onclick="showScreen('profil')" aria-label="Mon suivi de cycle">🌙 <span>${txt}</span></button>`;
-  }
-  function refreshHome() { const b = document.getElementById('homeCycleLine'); if (b) b.innerHTML = homeHtml(); }
-
   // Bloc de « Mon profil » (rien du tout pour une mineure ou une femme enceinte)
   function profilBlock() {
     if (!eligible()) return '';
@@ -218,11 +207,8 @@ const Cycle = (() => {
     try { const r = await fetch('data/site-flags.json', { cache: 'no-cache' }); const j = await r.json(); _flags.cycleRequiresPremium = !!j.cycleRequiresPremium; } catch (e) { /* par défaut : gratuit */ }
   }
 
-  return { data, eligible, allowed, isActive, isOff, phase, phaseLabel, advice, init, syncFromCloud, profilBlock, questionHtml, homeHtml, refreshHome,
+  return { data, eligible, allowed, isActive, isOff, phase, phaseLabel, advice, init, syncFromCloud, profilBlock, questionHtml,
            openConsent, closeConsent, tickConsent, enable, setOff, setOn, setDate, setLen, setPeriod, startToday, toggleSkin, askDelete, cancelDelete, deleteAll, _resetMemory };
 })();
 
-if (typeof window !== 'undefined') {
-  window.Cycle = Cycle; try { Cycle.init(); } catch (e) {}
-  try { if (typeof document !== 'undefined') { const go = () => { try { Cycle.refreshHome(); } catch (e) {} }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', go); else go(); } } catch (e) {}
-}
+if (typeof window !== 'undefined') { window.Cycle = Cycle; try { Cycle.init(); } catch (e) {} }
