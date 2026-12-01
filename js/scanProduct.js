@@ -341,7 +341,8 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
     } catch (e) { /* le compteur est un confort */ }
   }
   // Petite vignette (96 px) de la photo prise : sert d'image dans « Ma liste d'envies » pour un produit hors catalogue
-  function _thumb(dataUrl) {
+  function _thumb(dataUrl, size, quality) {
+    size = size || 96; quality = quality || 0.6;
     return new Promise(resolve => {
       if (!dataUrl) return resolve(null);
       try {
@@ -349,9 +350,9 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
         img.onload = () => {
           try {
             const side = Math.min(img.width, img.height), sx = (img.width - side) / 2, sy = (img.height - side) / 2;
-            const cv = document.createElement('canvas'); cv.width = 96; cv.height = 96;
-            cv.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, 96, 96);
-            resolve(cv.toDataURL('image/jpeg', 0.6));
+            const cv = document.createElement('canvas'); cv.width = size; cv.height = size;
+            cv.getContext('2d').drawImage(img, sx, sy, side, side, 0, 0, size, size);
+            resolve(cv.toDataURL('image/jpeg', quality));
           } catch (e) { resolve(null); }
         };
         img.onerror = () => resolve(null);
@@ -517,7 +518,7 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
   // Depuis « Ma liste d'envies » : même analyse, sans photo ni confirmation (le produit est déjà connu)
   function analyzeProduct(prod, opts) {
     if (!prod) return;
-    S = { view: 'identifying', busy: false, product: Object.assign({ keyActives: [] }, prod, { userConfirmedType: true }), facts: null, verdict: null, photo: null, fromWish: (opts && opts.fromWish) || null };
+    S = { view: 'identifying', busy: false, product: Object.assign({ keyActives: [] }, prod, { userConfirmedType: true }), facts: null, verdict: null, photo: null, fromWish: (opts && opts.fromWish) || null, wishThumb: (opts && opts.thumb) || null };
     return _runAnalysis(S.product);
   }
 
@@ -1094,7 +1095,10 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
       // Produit du catalogue (actif) → on garde son identifiant ; sinon (inconnu) → une entrée « produit perso » avec marque + nom
       let own = null;
       try { if (typeof SameProduct !== 'undefined') own = ((AppState.products && AppState.products.catalog) || []).find(c => c.category && c.active !== false && SameProduct.same(p, c)) || null; } catch (e) {}
-      const entry = own ? { id: own.id } : { custom: { brand: p.brand || '', name: p.name || '', category: p.category || 'other' } };
+      // Image de la routine : la photo officielle si on l'a ; sinon la petite vignette de SA photo (même de qualité moyenne), pour ne jamais afficher une case vide
+      const needThumb = !(own && own.imageUrl && String(own.imageUrl).trim());
+      const thumb = needThumb ? (S.wishThumb || await _thumb(S.photo, 256, 0.72)) : null;
+      const entry = own ? { id: own.id, thumb } : { custom: { brand: p.brand || '', name: p.name || '', category: p.category || 'other' }, thumb };
       const sec = f.section || 'matin';
       let key = f.replaceKey, replaced = !!(f.replaceKey && f.slotState !== 'empty');
       if (!key) {

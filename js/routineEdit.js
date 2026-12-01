@@ -45,7 +45,9 @@ const RoutineEdit = (() => {
   // d'un choix précédent sur la même étape (ex. « reset: true » ou « removed: true »), et le nouveau produit serait ignoré après relance.
   function _entry(e) {
     e = e || {};
-    return { id: e.id || null, custom: e.custom || null, removed: !!e.removed, reset: !!e.reset };
+    // thumb : petite vignette de la photo prise au scan (jamais autre chose qu'une image ; null si aucune). Toujours écrite, pour ne pas garder l'ancienne après un changement.
+    const thumb = (typeof e.thumb === 'string' && /^data:image\/(jpeg|png|webp);base64,/.test(e.thumb) && e.thumb.length < 60000) ? e.thumb : null;
+    return { id: e.id || null, custom: e.custom || null, removed: !!e.removed, reset: !!e.reset, thumb };
   }
   function _normalizeAll() { const o = _load(); Object.keys(o).forEach(k => { o[k] = _entry(o[k]); }); }
 
@@ -91,13 +93,14 @@ const RoutineEdit = (() => {
     if (!e || e.reset || e.removed) return null;        // « reset » = choix annulé (marque conservée pour que l'annulation se synchronise)
     if (e.id) {
       const p = ((AppState.products && AppState.products.catalog) || []).find(x => x.id === e.id && x.active !== false);
-      return p ? { ...p, userChoice: true } : null;      // produit retiré du catalogue → retour au choix Glow Up
+      if (!p) return null;                               // produit retiré du catalogue → retour au choix Glow Up
+      return { ...p, userChoice: true, imageUrl: (p.imageUrl && String(p.imageUrl).trim()) ? p.imageUrl : (e.thumb || p.imageUrl || '') };   // sans photo officielle : la vignette de sa photo
     }
     if (e.custom && e.custom.name) {
       const c = e.custom;
       const q = encodeURIComponent(((c.brand || '') + ' ' + c.name).trim());
       return { id: 'custom_' + _hash(((c.brand || '') + '|' + c.name).toLowerCase()), brand: c.brand || '', name: c.name,
-               category: c.category || 'other', custom: true, userChoice: true, price: null, imageUrl: '',
+               category: c.category || 'other', custom: true, userChoice: true, price: null, imageUrl: e.thumb || '',
                amazonUrl: 'https://www.amazon.fr/s?k=' + q + '&tag=glowupapp-21' };
     }
     return null;

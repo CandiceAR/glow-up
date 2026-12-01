@@ -81,7 +81,7 @@ const rowOf = (c, sec, type) => c.RR.resolveSection(sec).find(r => r.step.step =
   check('message de confirmation clair : « Produit remplacé dans ta routine du matin »', c.toasts.some(t => /^success: Produit remplacé dans ta routine du matin/.test(t)), c.toasts.join(' | '));
   check('l’ancien produit n’est JAMAIS supprimé du catalogue', c.AppState.products.catalog.some(p => p.id === old.id) && CAT.some(p => p.id === old.id));
   const key = 'matin|moisturizer|0';
-  check('le compte (Firestore) contient le choix, avec ses 4 champs explicites', JSON.stringify(cloud.u1.profile.routineEdits[key]) === JSON.stringify({ id: nw.id, custom: null, removed: false, reset: false }), JSON.stringify(cloud.u1.profile.routineEdits[key]));
+  check('le compte (Firestore) contient le choix, avec tous ses champs explicites (photo officielle : pas de vignette)', JSON.stringify(cloud.u1.profile.routineEdits[key]) === JSON.stringify({ id: nw.id, custom: null, removed: false, reset: false, thumb: null }), JSON.stringify(cloud.u1.profile.routineEdits[key]));
   let c2 = await relaunch('u1', false);
   const r2 = rowOf(c2, 'matin', 'moisturizer');
   check('après relance sur un autre appareil (stockage vide) : le nouveau produit est là, l’ancien n’y est plus', r2.product && r2.product.id === nw.id && r2.overridden, r2.product && r2.product.name);
@@ -144,5 +144,41 @@ const rowOf = (c, sec, type) => c.RR.resolveSection(sec).find(r => r.step.step =
   c.holder.innerHTML = ''; try { c.PF.setTab('overview'); c.PF.render(); } catch (e) { c.logs.push('profil: ' + e.message); }
   const pf = strip(c.holder.innerHTML);
   check('le produit scanné est marqué « Ajouté par moi », les autres « Proposé par Glow Up »', /Ajouté par moi/.test(pf) && /Proposé par Glow Up/.test(pf) && pf.indexOf(nw8.name.slice(0, 20)) >= 0 && pf.slice(pf.indexOf(nw8.name.slice(0, 20))).search(/Ajouté par moi/) < 80, pf.slice(0, 200) + ' | logs: ' + c.logs.join(' ; '));
+  console.log('\n── Photo du produit dans la routine : sa propre photo quand il n’y en a pas d’autre ──');
+  const THUMB = 'data:image/jpeg;base64,/9j/VIGNETTE';
+  const withPhoto = c0 => {   // un vrai appareil photo : l'image se charge, le canevas rend une vignette
+    c0.Image = class { set src(v) { this.width = 300; this.height = 400; setTimeout(() => this.onload && this.onload(), 0); } };
+    c0.document.createElement = () => ({ width: 0, height: 0, getContext: () => ({ drawImage() {} }), toDataURL: () => THUMB });
+    return c0;
+  };
+  c = withPhoto(await startApp('u9'));
+  await scanAndAct(c, { brand: 'Marque Inconnue', name: 'Crème Photo 50 ml', category: 'moisturizer' });
+  let pU = rowOf(c, 'matin', 'moisturizer').product;
+  check('produit hors catalogue : la routine affiche la vignette de SA photo', pU.custom === true && pU.imageUrl === THUMB, String(pU.imageUrl).slice(0, 40));
+  check('… et l’image est bien dans la page de la routine', c.holder.innerHTML.includes('<img src="' + THUMB + '"') && /class="premium-card-image"/.test(c.holder.innerHTML));
+  check('… enregistrée avec le choix sur le compte', cloud.u9.profile.routineEdits['matin|moisturizer|0'].thumb === THUMB);
+  c2 = await relaunch('u9', false);
+  check('… et retrouvée sur un autre appareil', rowOf(c2, 'matin', 'moisturizer').product.imageUrl === THUMB && c2.holder.innerHTML.includes('src="' + THUMB + '"'));
+  // un produit du catalogue qui a sa photo officielle : on garde l'officielle, pas de vignette
+  c = withPhoto(await startApp('u10')); const nw10 = pickCream(c, rowOf(c, 'matin', 'moisturizer').product.id);
+  const hasImg = !!(nw10.imageUrl && nw10.imageUrl.trim());
+  await scanAndAct(c, { brand: nw10.brand, name: nw10.name, category: 'moisturizer' });
+  const e10 = cloud.u10.profile.routineEdits['matin|moisturizer|0'];
+  check('produit du catalogue : ' + (hasImg ? 'sa photo officielle est gardée, aucune vignette enregistrée' : 'sans photo officielle, la vignette de la photo prise est utilisée'), hasImg ? (e10.thumb === null && rowOf(c, 'matin', 'moisturizer').product.imageUrl === nw10.imageUrl) : (e10.thumb === THUMB && rowOf(c, 'matin', 'moisturizer').product.imageUrl === THUMB));
+  // un produit du catalogue SANS photo officielle (cas forcé)
+  c = withPhoto(await startApp('u11')); const nw11 = pickCream(c, rowOf(c, 'matin', 'moisturizer').product.id);
+  c.AppState.products.catalog.find(p => p.id === nw11.id).imageUrl = '';
+  await scanAndAct(c, { brand: nw11.brand, name: nw11.name, category: 'moisturizer' });
+  const p11 = rowOf(c, 'matin', 'moisturizer').product;
+  check('produit du catalogue sans photo officielle : il reste lié au catalogue ET affiche la vignette', p11.id === nw11.id && !p11.custom && p11.imageUrl === THUMB, p11.id + ' ' + p11.imageUrl);
+  // un second produit, scanné sans photo exploitable : l'ancienne vignette ne reste pas sur le nouveau produit (Firestore fusionne les objets)
+  c = withPhoto(await startApp('u12'));
+  await scanAndAct(c, { brand: 'Marque Inconnue', name: 'Crème Première 50 ml', category: 'moisturizer' });
+  c.Image = class { set src(v) { setTimeout(() => this.onerror && this.onerror(), 0); } };   // photo illisible
+  await scanAndAct(c, { brand: 'Marque Inconnue', name: 'Crème Seconde 50 ml', category: 'moisturizer' });
+  const p12 = rowOf(c, 'matin', 'moisturizer').product, e12 = cloud.u12.profile.routineEdits['matin|moisturizer|0'];
+  check('photo illisible : pas d’erreur, le produit s’affiche sans image et ne garde pas la vignette de l’ancien', /Seconde/.test(p12.name) && !p12.imageUrl && e12.thumb === null, JSON.stringify(e12).slice(0, 120));
+  check('sans photo du tout (recherche par nom) : ça marche aussi', (() => { try { c.REd.setChoice('matin|serum|9', { custom: { brand: 'X', name: 'Sérum Test', category: 'serum' } }); return c.REd.exportAll()['matin|serum|9'].thumb === null; } catch (e) { return false; } })());
+  check('une vignette qui n’est pas une image est refusée', (() => { c.REd.setChoice('matin|serum|8', { custom: { brand: 'X', name: 'Sérum Piège', category: 'serum' }, thumb: 'javascript:alert(1)' }); return c.REd.exportAll()['matin|serum|8'].thumb === null; })());
   done('Remplacement après un scan');
 })().catch(e => { console.log('ÉCHEC  exception :', e && e.stack || e); process.exit(1); });

@@ -152,7 +152,7 @@ const Wishlist = (() => {
   function toRoutine(id) {
     const it = _byId(id); if (!it || typeof ScanProduct === 'undefined') return;
     if (typeof showScreen === 'function') showScreen('scan-product');                // écran de résultat à jour : elle choisit « Ajouter » ou « Remplacer »
-    ScanProduct.analyzeProduct({ brand: it.brand, name: it.name, category: it.category, keyActives: (it.actifs || []).map(a => a.fr) }, { fromWish: id });
+    ScanProduct.analyzeProduct({ brand: it.brand, name: it.name, category: it.category, keyActives: (it.actifs || []).map(a => a.fr) }, { fromWish: id, thumb: it.thumb || null });
   }
   function dupe(id) {
     const it = _byId(id); if (!it) return;
