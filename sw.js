@@ -1,4 +1,4 @@
-const CACHE_NAME = 'glowup-v303';
+const CACHE_NAME = 'glowup-v304';
 
 const STATIC_ASSETS = [
   '/',
@@ -26,7 +26,8 @@ const STATIC_ASSETS = [
   '/js/makeupRoutine.js',
   '/js/firestoreProducts.js',
   '/js/subscription.js',
-  '/js/contest.js'
+  '/js/contest.js',
+  '/js/affiliateNote.js'
 ];
 
 // Installation : mise en cache des ressources statiques

@@ -180,7 +180,7 @@ function build(ctx) {
           <h2>Source de la composition</h2>
           <ul>${srcLine(ref.hero.name, { url: ref.source.url, date: ref.retrievedAt, kind: 'incidecoder' })}${srcLine(cat.name, dSrc)}</ul>
           <p>Cette comparaison porte sur les listes d'ingrédients, les contenances et les prix : elle ne dit rien de l'efficacité des produits. Les concentrations réelles, la formulation et la tolérance peuvent différer.</p>
-          ${buy ? `<p><a class="btn" href="${esc(buy)}" target="_blank" rel="noopener nofollow sponsored">Voir ${esc(cat.name)} sur Amazon</a></p><p><small>Lien affilié : nous touchons une petite commission, sans surcoût pour toi.</small></p>` : ''}
+          ${buy ? `<p><a class="btn" href="${esc(buy)}" target="_blank" rel="noopener nofollow sponsored">Voir ${esc(cat.name)} sur Amazon</a></p><p><small>Lien affilié : nous touchons une petite commission, sans surcoût pour toi. En tant que Partenaire Amazon, je réalise un bénéfice sur les achats remplissant les conditions requises.</small></p>` : ''}
         </article>
         <aside class="related"><h2>À lire aussi</h2><ul>${rel.join('')}</ul></aside>
         <div class="backcta"><strong>Envie de savoir si ce produit convient à ta peau&nbsp;?</strong><br><a class="btn" href="/">Faire mon analyse ✦</a></div>
