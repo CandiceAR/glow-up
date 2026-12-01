@@ -250,7 +250,7 @@ const DailySkin = (() => {
     again.innerHTML = (w || cyc.label || cyc.advice.length) ? _cardHtml(city, w, cyc) : '';
   }
 
-  return { getCity, setCity, cityFieldHtml, onInput, pick, clear, profilBlock, getWeather, suggestProduct, placeholder, mount };
+  return { getCity, setCity, cityFieldHtml, onInput, pick, clear, profilBlock, getWeather, suggestProduct, placeholder, mount, profileFlags: _profileFlags };
 })();
 
 if (typeof window !== 'undefined') window.DailySkin = DailySkin;
