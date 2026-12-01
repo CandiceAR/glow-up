@@ -57,11 +57,14 @@ Mis à jour le 22 oct. 2026 d'après le code. Pour chaque ligne : « collectée 
 | Coordonnées | Nom | Oui | Oui | Fonctionnement de l'app | Connexion Google/Apple (prénom affiché) |
 | Contenu utilisateur | Photos ou vidéos | Oui | Oui | Fonctionnement de l'app | Photo envoyée à l'IA pour l'analyse (avec accord) ; miniatures du suivi sur le compte |
 | Contenu utilisateur | Autre contenu utilisateur | Oui | Oui | Fonctionnement de l'app | Réponses au questionnaire, routine, produits scannés/ajoutés |
-| Santé et forme physique | Santé | Oui (prudence) | Oui | Fonctionnement de l'app | Le questionnaire propose « grossesse » et des sensibilités de peau. Mieux vaut déclarer : déclarer en trop est sans risque, l'inverse non |
+| Santé et forme physique | Santé | **Oui — à cocher** | Oui | Fonctionnement de l'app | (mis à jour le 1er déc. 2026) Suivi du cycle FACULTATIF : dates de règles, durée du cycle, boutons et rougeurs notés avec leur zone, réponse « ma peau change… ». S'y ajoutent « grossesse » et les sensibilités de peau du questionnaire |
+| Localisation | Localisation approximative | **Oui — à cocher** | Oui | Fonctionnement de l'app | (mis à jour le 1er déc. 2026) La ville saisie à la main pour la météo (nom, région, pays) est enregistrée dans le profil. Ce n'est PAS le GPS du téléphone (aucune demande d'autorisation de localisation) |
+| Contenu utilisateur | Autre contenu utilisateur | Oui | Oui | Fonctionnement de l'app | (même ligne que ci-dessus) y compris la liste d'envies (10 produits) et les petites vignettes de photo de produit |
 | Identifiants | ID utilisateur | Oui | Oui | Fonctionnement de l'app | Identifiant du compte, rattaché aux scans |
 | Données d'utilisation | Interaction avec le produit | Oui | Non | Analyses | Google Analytics, uniquement après acceptation des cookies |
 
-**Ne PAS cocher** : Achats (aucun abonnement n'est vendu), Localisation, Contacts, Historique de navigation, Données financières, Diagnostics.
+**Pour la ligne « Santé »** : répondre « non utilisée pour le suivi (tracking) », « non partagée avec des tiers à des fins de publicité ». Finalité : « Fonctionnement de l'app » uniquement. Dans la description de l'app, ne PAS dire que l'app « diagnostique », « soigne » ou « prédit la fertilité » : dire « suivi facultatif pour adapter les conseils de soin ».
+**Ne PAS cocher** : Achats (aucun abonnement n'est vendu), Localisation précise, Contacts, Historique de navigation, Données financières, Diagnostics.
 **À re-vérifier avant chaque ajout** : si on ajoute des notifications, des achats intégrés ou le scan en vidéo, ce tableau change.
 **Photos du visage — précision à donner à Apple** : la photo est envoyée à un prestataire d'IA (Anthropic) pour produire l'analyse, après accord explicite de l'utilisatrice ; elle n'est pas stockée par nos serveurs.
 
