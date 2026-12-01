@@ -95,6 +95,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   await sleep(10);
   const CY = ctx.CY, DS = ctx.DS;
   CY.profilBlock(); holder2.innerHTML = '';
+  check('accueil : suivi désactivé → aucune ligne « Jour X de ton cycle »', CY.homeHtml() === '');
   check('par défaut : suivi désactivé, aucune donnée, rien dans le compte', !CY.isActive() && !CY.data().consent && !Object.keys(store).some(k => /cycle/.test(k)) && !cloud.u1);
   CY.openConsent();
   const html0 = holder2.innerHTML;
@@ -107,6 +108,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   check('date des dernières règles et réponse enregistrées', cloud.u1.lastStart === '2026-03-18' && cloud.u1.skin.join() === 'acne' && cloud.u1.cycleLen === 28 && cloud.u1.periodLen === 5);
   check('on ne peut pas saisir une date dans le futur', (await CY.setDate('2026-04-30'), CY.data().lastStart === '2026-03-18'));
   check('le 25 mars, règles du 18 : jour 8, folliculaire (calcul sur le jour local)', CY.phase().day === 8 && CY.phase().phase === 'follicular');
+  const home = CY.homeHtml();
+  check('accueil : « Jour 8 de ton cycle · Phase folliculaire », sans aucune date, hors suivi des clics', /Jour 8 de ton cycle · Phase folliculaire/.test(home) && !/2026|mars/.test(home) && /data-no-track/.test(home), home);
 
   if (process.env.CY_SHOT) { const act = CY.profilBlock(); CY.openConsent(); fs.writeFileSync(process.env.CY_SHOT, '<div style="width:340px">' + act + '</div><hr><div style="width:340px">' + CY.profilBlock() + '</div>'); CY.closeConsent(); }   // aperçu visuel (usage manuel)
   console.log('\n── Confidentialité ──');

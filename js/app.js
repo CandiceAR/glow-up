@@ -207,6 +207,7 @@ function showScreen(name) {
   if (name === 'routine-analyzer'){ if (typeof RoutineAnalyzer !== 'undefined') RoutineAnalyzer.initScreen(); }
   if (name === 'scan-product')    { if (typeof ScanProduct !== 'undefined') ScanProduct.initScreen(); }
   if (name === 'wishlist')        { if (typeof Wishlist !== 'undefined') Wishlist.initScreen(); }
+  if (name === 'home')            { try { if (typeof Cycle !== 'undefined') Cycle.refreshHome(); } catch (e) {} }
   if (name === 'profil')          { if (typeof Profil !== 'undefined') Profil.initScreen(); }
 
   // ─── Écrans avec gating ───────────────────────────────────────
