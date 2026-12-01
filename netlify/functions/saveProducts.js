@@ -74,7 +74,7 @@ exports.handler = async (event) => {
       _meta: {
         version: '1.0',
         source: 'admin',
-        tag: 'kand10ar-21',
+        tag: 'glowupapp21-21',
         lastUpdated: new Date().toISOString().split('T')[0],
         totalProducts: products.length
       },

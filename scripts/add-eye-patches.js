@@ -132,7 +132,7 @@ all.forEach(p => {
   Object.assign(p, { price: AMAZON.value, currency: 'EUR', priceVerified: true, priceSource: { name: AMAZON.name, url: u.asin ? 'https://www.amazon.fr/dp/' + u.asin : '' },
     priceRetrievedAt: DATE, priceNote: AMAZON.note });
   if (u.rating) { p.rating = u.rating; p.reviews = u.reviews; }
-  if (u.asin) { p.asin = u.asin; p.amazonUrl = 'https://www.amazon.fr/dp/' + u.asin + '?tag=glowupapp-21'; }
+  if (u.asin) { p.asin = u.asin; p.amazonUrl = 'https://www.amazon.fr/dp/' + u.asin + '?tag=glowupapp21-21'; }
   if (JSON.stringify(p) !== before) { updated++; console.log('mis à jour :', p.id, p.name); }
 });
 console.log('\n' + added.length + ' patch(s) à ajouter, ' + updated + ' fiche(s) mise(s) à jour.');

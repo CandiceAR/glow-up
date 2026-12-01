@@ -9,7 +9,7 @@ const path = require('path');
 
 const ASSETS_DIR = path.join(__dirname, '../assets');
 const PRODUCTS_FILE = path.join(__dirname, '../data/products-manual.json');
-const TAG = 'kand10ar-21';
+const TAG = 'glowupapp21-21';
 
 // Catégories basées sur des mots-clés dans les noms de fichiers
 const CATEGORY_KEYWORDS = {

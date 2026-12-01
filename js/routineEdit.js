@@ -101,7 +101,7 @@ const RoutineEdit = (() => {
       const q = encodeURIComponent(((c.brand || '') + ' ' + c.name).trim());
       return { id: 'custom_' + _hash(((c.brand || '') + '|' + c.name).toLowerCase()), brand: c.brand || '', name: c.name,
                category: c.category || 'other', custom: true, userChoice: true, price: null, imageUrl: e.thumb || '',
-               amazonUrl: 'https://www.amazon.fr/s?k=' + q + '&tag=glowupapp-21' };
+               amazonUrl: 'https://www.amazon.fr/s?k=' + q + '&tag=glowupapp21-21' };
     }
     return null;
   }

@@ -1,7 +1,7 @@
 /* Yepoda « Duo Double Nettoyage » : prix et lien Amazon donnés par Candice le 1/12/2026.
    • Prix : 43 € (indiqué par Candice, page Amazon).
    • Lien : son lien court amzn.eu/d/0fhSLdap mène à https://www.amazon.fr/dp/B0G2N164LF — sans identifiant partenaire (seulement « social_share ») :
-     on enregistre donc le lien PROPRE avec l'identifiant d'affiliation glowupapp-21 (même forme que les autres produits).
+     on enregistre donc le lien PROPRE avec l'identifiant d'affiliation glowupapp21-21 (même forme que les autres produits).
    Idempotent. Ne touche qu'à cette fiche.
    Usage : node scripts/set-yepoda-duo-price.js [--write] */
 'use strict';
@@ -14,7 +14,7 @@ if (!p) throw new Error('duo Yepoda introuvable');
 p.price = 43; p.priceVerified = true;
 p.priceSource = { name: 'Prix indiqué par Candice (page Amazon.fr)', url: 'https://www.amazon.fr/dp/B0G2N164LF' };
 p.priceRetrievedAt = '2026-12-01'; p.priceNote = 'Duo : baume 80 g + mousse 120 ml';
-p.amazonUrl = 'https://www.amazon.fr/dp/B0G2N164LF?tag=glowupapp-21';
+p.amazonUrl = 'https://www.amazon.fr/dp/B0G2N164LF?tag=glowupapp21-21';
 console.log(p.id, p.name, '→', p.price, '€ |', p.amazonUrl);
 if (!process.argv.includes('--write')) process.exit(0);
 const lead = (raw.split(/\r?\n/)[1] || '').match(/^ */)[0].length || 2;

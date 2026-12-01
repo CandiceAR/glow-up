@@ -1,12 +1,12 @@
 /* ============================================================
-   tests/affiliate.test.js — Tous les liens Amazon du catalogue doivent rapporter : code affilié glowupapp-21, pas de lien court
+   tests/affiliate.test.js — Tous les liens Amazon du catalogue doivent rapporter : code affilié glowupapp21-21, pas de lien court
    (un lien amzn.to garde le code du compte qui l'a créé : le ?tag= ajouté après coup est ignoré par Amazon).
    ============================================================ */
 'use strict';
 const fs = require('fs');
 const { ROOT, check, done, path } = require('./helpers.js');
 
-const TAG = 'glowupapp-21';
+const TAG = 'glowupapp21-21';
 const read = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
 const urls = txt => (txt.match(/https?:\/\/(?:www\.)?(?:amazon\.[a-z.]+|amzn\.[a-z]+|a\.co)\/[^\s"`<>\\]*/gi) || []).map(u => u.replace(/&amp;/g, '&'));
 const tagOf = u => { try { return new URL(u).searchParams.get('tag'); } catch (e) { return null; } };
@@ -31,8 +31,8 @@ sources.forEach(f => {
 
 console.log('\n── Code qui fabrique des liens ──');
 const admin = read('js/adminPanel.js');
-check("panneau admin : code affilié " + TAG, /const TAG\s*=\s*'glowupapp-21'/.test(admin));
-check('catalogue : le code affilié est ' + TAG, /const TAG = 'glowupapp-21'/.test(read('js/productCatalog.js')));
+check("panneau admin : code affilié " + TAG, /const TAG\s*=\s*'glowupapp21-21'/.test(admin));
+check('catalogue : le code affilié est ' + TAG, /const TAG = 'glowupapp21-21'/.test(read('js/productCatalog.js')));
 check("aucun ancien code (kand10ar-21 / kan10ar-21) dans le code ni les pages", ['js/adminPanel.js', 'js/productCatalog.js', 'admin.html', 'index.html', 'build-dupes.js'].every(f => !/kand?10ar-21/.test(read(f))));
 
 done('liens Amazon affiliés');

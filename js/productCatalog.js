@@ -7,7 +7,7 @@
 
 const ProductCatalog = (() => {
 
-  const TAG = 'glowupapp-21';
+  const TAG = 'glowupapp21-21';
 
   // ─── Dupes curés (dupeId → { hero, savings, ... }) ────────────
   let _dupeMap = {};
@@ -54,7 +54,7 @@ const ProductCatalog = (() => {
         // 2a. JSON statique — toujours chargé (source de vérité pour les nouveaux produits)
         let jsonProducts = [];
         try {
-          const res = await fetch('data/products-manual.json?v=115');
+          const res = await fetch('data/products-manual.json?v=116');
           if (res.ok) {
             const data = await res.json();
             jsonProducts = Array.isArray(data) ? data : (data.products || []);

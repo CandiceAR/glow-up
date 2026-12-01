@@ -66,7 +66,7 @@ function analyse(heroName, refInci, dupeCatName, dupeInci) {
 }
 
 function ensureTag(url) {
-  try { const u = new URL(url); if (/amazon\./i.test(u.hostname) && !u.searchParams.get('tag')) u.searchParams.set('tag', 'glowupapp-21'); return u.toString(); } catch (e) { return url; }
+  try { const u = new URL(url); if (/amazon\./i.test(u.hostname) && !u.searchParams.get('tag')) u.searchParams.set('tag', 'glowupapp21-21'); return u.toString(); } catch (e) { return url; }
 }
 
 function build(ctx) {

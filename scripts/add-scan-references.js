@@ -15,7 +15,7 @@ const raw = fs.readFileSync(file, 'utf8');
 const D = JSON.parse(raw);
 const refs = JSON.parse(fs.readFileSync(path.join(ROOT, 'data', 'reference-inci.json'), 'utf8')).refs;
 const DATE = '2026-11-23';
-const amazon = q => 'https://www.amazon.fr/s?k=' + encodeURIComponent(q) + '&tag=glowupapp-21';
+const amazon = q => 'https://www.amazon.fr/s?k=' + encodeURIComponent(q) + '&tag=glowupapp21-21';
 
 const anr = refs.find(r => r.key === 'estee-lauder-advanced-night-repair');
 if (!anr || !Array.isArray(anr.inci) || anr.inci.length < 20) throw new Error('Fiche ANR introuvable dans data/reference-inci.json');
