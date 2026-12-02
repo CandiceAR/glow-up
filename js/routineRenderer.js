@@ -252,6 +252,20 @@ const RoutineRenderer = (() => {
     treatment:   20     // sérum du soir (rétinol) en petit budget
   };
 
+  function _isPregnantProfile() { const a = AppState.questionnaire?.answers || {}; return Array.isArray(a.labels) && a.labels.includes('grossesse'); }
+  // Produit à écarter pendant la grossesse : un rétinoïde (n'importe où dans la liste) ou un AHA / BHA en tête de liste (rang 12 ou mieux : rôle d'actif, pas une trace)
+  function _pregnancyUnsafe(p) {
+    try {
+      const A = (typeof Actifs !== 'undefined') ? Actifs : null;
+      const list = Array.isArray(p.inciNormalized) && p.inciNormalized.length >= 5 ? p.inciNormalized : null;
+      if (A && list) {
+        return A.detect(list).some(x => x.id === 'retinoid' || (['glycolic', 'lactic', 'mandelic', 'salicylic'].includes(x.id) && x.pos <= 12));
+      }
+    } catch (e) { /* on retombe sur les mots-clés */ }
+    const t = ((p.ingredientTags || []).join(' ') + ' ' + (p.name || '')).toLowerCase();
+    return /r[ée]tin|salicyl|glycoli|lactique|mandeli|\baha\b|\bbha\b/.test(t);
+  }
+
   // Le duo « baume démaquillant + mousse à l'acide salicylique » convient à : boutons / points noirs, et PAS à : peau sèche ou sensible,
   // rougeurs, sensibilité élevée, grossesse (acide salicylique). Les mineures sont filtrées par AgeGuard comme tous les produits.
   function _eveningComboFits() {
@@ -353,6 +367,13 @@ const RoutineRenderer = (() => {
       pool = AgeGuard.filter(pool, AgeGuard.age(AppState.questionnaire?.answers));
     }
 
+    // Grossesse : jamais de rétinol ni d'acides exfoliants (AHA / BHA) dans les produits proposés — comme le dit déjà l'avertissement de la routine.
+    // (Avant, les étapes « sérum » pouvaient recevoir un sérum au rétinol : seul le libellé de l'étape était adapté.) Ne vide jamais le choix.
+    if (_isPregnantProfile()) {
+      const safe = pool.filter(p => !_pregnancyUnsafe(p));
+      if (safe.length) pool = safe;
+    }
+
     // Le duo du soir passe en priorité quand le profil s'y prête (il reste filtré par l'âge ci-dessus et par le budget)
     if (stepType === 'cleanser') {
       const combo = pool.find(p => p.isCombo && p.eveningOnly && !(excludeIds && excludeIds.has(p.id)));
@@ -394,6 +415,7 @@ const RoutineRenderer = (() => {
     pool = pool.map(p => {
       let score = (p.rating || 0) * 10;
       if (p.isFeatured) score += 10;
+      if (p.routineBoost) score += Number(p.routineBoost) || 0;   // mise en avant décidée pour une fiche sans note (jamais au-delà d'une note moyenne) : voir routineBoostNote
       if (p.skinTypeTags && skinType && p.skinTypeTags.includes(skinType)) score += 20;
       // Bonus fort par actif promis réellement présent (cohérence libellé ↔ produit)
       score += reqActives.filter(a => _productHasActive(p, a)).length * 40;

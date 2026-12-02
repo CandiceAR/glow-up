@@ -72159,6 +72159,406 @@
       "priceRetrievedAt": "2026-12-01",
       "priceNote": "Duo : baume 80 g + mousse 120 ml",
       "amazonUrl": "https://www.amazon.fr/dp/B0G2N164LF?tag=glowupapp21-21"
+    },
+    {
+      "id": "m641",
+      "name": "RoC Rétinol Correxion Triple Sérum Lissant Rides",
+      "brand": "RoC",
+      "category": "serum",
+      "currency": "EUR",
+      "price": 42.9,
+      "volumeMl": 30,
+      "aliases": [
+        "RoC Retinol Correxion Triple Serum",
+        "Retinol Correxion Triple Serum",
+        "RoC Retinol Correxion Line Smoothing Triple Serum",
+        "Retinol Correxion Lissant Rides Triple Sérum",
+        "RoC Retinol Correxion Wrinkle Smoothing Triple Serum",
+        "Rétinol Correxion Triple Sérum",
+        "RoC Triple Sérum Rétinol Correxion"
+      ],
+      "description": "Triple sérum microencapsulé au rétinol, à l'acide hyaluronique et à la vitamine B5, avec du PDRN d'origine végétale (ginseng). Pour lisser les rides, affiner le grain de peau et hydrater. Sérum au rétinol, proposé le soir.",
+      "concernTags": [
+        "rides",
+        "ridules",
+        "anti_age",
+        "texture",
+        "hydratation"
+      ],
+      "ingredientTags": [
+        "retinol",
+        "hyaluronique",
+        "panthenol",
+        "pdrn"
+      ],
+      "active": true,
+      "priceVerified": true,
+      "priceSource": {
+        "name": "Prix relevé par Candice sur la page de la marque (RoC)",
+        "url": ""
+      },
+      "priceRetrievedAt": "2026-12-01",
+      "priceNote": "30 ml à 42,90 €",
+      "volumeSource": {
+        "type": "indiqué sur la fiche de la marque (30 ml)",
+        "retrievedAt": "2026-12-01"
+      },
+      "inciRaw": "Aqua (Water/Eau), Isononyl Isononanoate, Caprylic/Capric Triglyceride, Bis-Stearyl Dimethicone, Propanediol, Pentaerythrityl Tetraisostearate, Diglycerin, Hydrogenated Poly(C6-20 Olefin), Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Panthenol, Hydroxyacetophenone, HDI/Trimethylol Hexyllactone Crosspolymer, Caprylyl Glycol, Retinol, Sodium Polyglutamate, Sodium Hydroxide, Polyglycerin-3, Undecane, Glycerin, Dilauryl Thiodipropionate, Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate, Cellulose Gum, Tridecane, Benzotriazolyl Dodecyl p-Cresol, Panax Ginseng Callus Culture Extract, Polyglycerin-4, Alcohol, Octyldodecanol, Tocopheryl Acetate, Tris(Tetramethylhydroxypiperidinol) Citrate, Sodium DNA, Sorbitan Oleate, Sodium Hyaluronate, Trisodium Ethylenediamine Disuccinate, 1,2-Hexanediol, Citric Acid, Red 28 Lake (CI 45410)",
+      "inciNormalized": [
+        "aqua",
+        "isononyl isononanoate",
+        "caprylic/capric triglyceride",
+        "bis-stearyl dimethicone",
+        "propanediol",
+        "pentaerythrityl tetraisostearate",
+        "diglycerin",
+        "hydrogenated poly",
+        "acrylates/c10-30 alkyl acrylate crosspolymer",
+        "panthenol",
+        "hydroxyacetophenone",
+        "hdi/trimethylol hexyllactone crosspolymer",
+        "caprylyl glycol",
+        "retinol",
+        "sodium polyglutamate",
+        "sodium hydroxide",
+        "polyglycerin-3",
+        "undecane",
+        "glycerin",
+        "dilauryl thiodipropionate",
+        "pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate",
+        "cellulose gum",
+        "tridecane",
+        "benzotriazolyl dodecyl p-cresol",
+        "panax ginseng callus culture extract",
+        "polyglycerin-4",
+        "alcohol",
+        "octyldodecanol",
+        "tocopheryl acetate",
+        "tris citrate",
+        "sodium dna",
+        "sorbitan oleate",
+        "sodium hyaluronate",
+        "trisodium ethylenediamine disuccinate",
+        "1,2-hexanediol",
+        "citric acid",
+        "red 28 lake"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua (Water/Eau)",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Isononyl Isononanoate",
+          "normalized": "isononyl isononanoate",
+          "position": 2,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 3,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Stearyl Dimethicone",
+          "normalized": "bis-stearyl dimethicone",
+          "position": 4,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Propanediol",
+          "normalized": "propanediol",
+          "position": 5,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Pentaerythrityl Tetraisostearate",
+          "normalized": "pentaerythrityl tetraisostearate",
+          "position": 6,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Diglycerin",
+          "normalized": "diglycerin",
+          "position": 7,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Hydrogenated Poly(C6-20 Olefin)",
+          "normalized": "hydrogenated poly",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+          "normalized": "acrylates/c10-30 alkyl acrylate crosspolymer",
+          "position": 9,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Panthenol",
+          "normalized": "panthenol",
+          "position": 10,
+          "family": "soothing",
+          "function": "apaisant",
+          "isActive": true
+        },
+        {
+          "inci": "Hydroxyacetophenone",
+          "normalized": "hydroxyacetophenone",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "HDI/Trimethylol Hexyllactone Crosspolymer",
+          "normalized": "hdi/trimethylol hexyllactone crosspolymer",
+          "position": 12,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 13,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Retinol",
+          "normalized": "retinol",
+          "position": 14,
+          "family": "retinoid",
+          "function": "rétinoïde",
+          "isActive": true
+        },
+        {
+          "inci": "Sodium Polyglutamate",
+          "normalized": "sodium polyglutamate",
+          "position": 15,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hydroxide",
+          "normalized": "sodium hydroxide",
+          "position": 16,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Polyglycerin-3",
+          "normalized": "polyglycerin-3",
+          "position": 17,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Undecane",
+          "normalized": "undecane",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 19,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Dilauryl Thiodipropionate",
+          "normalized": "dilauryl thiodipropionate",
+          "position": 20,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Pentaerythrityl Tetra-di-t-butyl Hydroxyhydrocinnamate",
+          "normalized": "pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate",
+          "position": 21,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cellulose Gum",
+          "normalized": "cellulose gum",
+          "position": 22,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Tridecane",
+          "normalized": "tridecane",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Benzotriazolyl Dodecyl p-Cresol",
+          "normalized": "benzotriazolyl dodecyl p-cresol",
+          "position": 24,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Panax Ginseng Callus Culture Extract",
+          "normalized": "panax ginseng callus culture extract",
+          "position": 25,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Polyglycerin-4",
+          "normalized": "polyglycerin-4",
+          "position": 26,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Alcohol",
+          "normalized": "alcohol",
+          "position": 27,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Octyldodecanol",
+          "normalized": "octyldodecanol",
+          "position": 28,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tocopheryl Acetate",
+          "normalized": "tocopheryl acetate",
+          "position": 29,
+          "family": "antioxidant",
+          "function": "antioxydant",
+          "isActive": true
+        },
+        {
+          "inci": "Tris(Tetramethylhydroxypiperidinol) Citrate",
+          "normalized": "tris citrate",
+          "position": 30,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium DNA",
+          "normalized": "sodium dna",
+          "position": 31,
+          "family": "pdrn_nad",
+          "function": "régénérant",
+          "isActive": true
+        },
+        {
+          "inci": "Sorbitan Oleate",
+          "normalized": "sorbitan oleate",
+          "position": 32,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hyaluronate",
+          "normalized": "sodium hyaluronate",
+          "position": 33,
+          "family": "ha",
+          "function": "humectant",
+          "isActive": true
+        },
+        {
+          "inci": "Trisodium Ethylenediamine Disuccinate",
+          "normalized": "trisodium ethylenediamine disuccinate",
+          "position": 34,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "1,2-Hexanediol",
+          "normalized": "1,2-hexanediol",
+          "position": 35,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Citric Acid",
+          "normalized": "citric acid",
+          "position": 36,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Red 28 Lake (CI 45410)",
+          "normalized": "red 28 lake",
+          "position": 37,
+          "family": "",
+          "function": "",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Panthenol",
+        "Retinol",
+        "Tocopheryl Acetate",
+        "Sodium DNA",
+        "Sodium Hyaluronate"
+      ],
+      "inciSourceUrl": "https://www.parapharmadirect.com/retinol-correxion-lissant-rides-triple-serum-roc-30ml",
+      "inciSourceKind": "retailer",
+      "inciSourceNote": "Même liste (37 ingrédients, même ordre) sur parapharmadirect.com, pharmashopi.com et soin-et-nature.com le 1/12/2026 ; page officielle de la marque non lisible : à comparer avec l'emballage.",
+      "inciLastVerifiedAt": "2026-12-01",
+      "inciVerificationStatus": "verified",
+      "dupeEligible": true,
+      "needsReview": false,
+      "curatedBy": "roc-triple-serum-2026-12-01",
+      "routineBoost": 43,
+      "routineBoostNote": "Mise en avant décidée par Candice le 1/12/2026 : équivaut à une note moyenne (4,3) pour le classement dans la routine ; aucune note affichée.",
+      "imageUrl": "assets/products/m641.jpg"
     }
   ]
 }
