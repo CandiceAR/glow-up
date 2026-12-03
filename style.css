@@ -11147,3 +11147,4 @@ button.cyc-day { cursor: pointer; }
 .fl-pill.on span { color: #e8e2db; }
 .fl-pill[disabled] { opacity: 0.55; cursor: not-allowed; }
 .fl-note { margin: 6px 0 0; font-size: 0.8rem; color: var(--muted); }
+.q-option-disabled { opacity: 0.55; cursor: not-allowed; }

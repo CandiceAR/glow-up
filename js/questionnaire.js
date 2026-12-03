@@ -40,7 +40,9 @@ const Questionnaire = (() => {
       id: 'q0b', key: 'cernesColor', type: 'single', required: false,
       question: 'De quelle couleur sont tes cernes ?',
       subtitle: 'Pour te proposer le bon correcteur coloré dans ta routine maquillage',
-      skipIf: (answers) => !answers.complexes?.includes('cernes'),
+      // La couleur ne sert qu'au correcteur du MAQUILLAGE (le parcours maquillage la redemande : mq_cernes_color) : on ne l'impose plus au parcours soin,
+      // pour que « Cernes » n'ajoute pas de question (la routine soin se règle sur « légères / marquées »).
+      skipIf: (answers) => true || !answers.complexes?.includes('cernes'),
       options: [
         { value: 'bleu_violet', emoji: '💜', label: 'Bleus / Violets', desc: 'Circulation sanguine visible, fatigue, peau fine' },
         { value: 'marron',      emoji: '🟤', label: 'Marrons / Bruns',  desc: 'Hyperpigmentation, soleil, hérédité' },
@@ -59,6 +61,18 @@ const Questionnaire = (() => {
         { value: 'poches',  emoji: '🫧', label: 'Des poches gonflées',  desc: 'Yeux gonflés, surtout le matin' },
         { value: 'cernes',  emoji: '🌑', label: 'Des cernes foncés',    desc: 'Cercles bleutés, bruns ou gris' },
         { value: 'les_deux', emoji: '😴', label: 'Les deux',            desc: 'Poches et cernes' }
+      ]
+    },
+
+    // Q0d — Cernes légères ou marquées (conditionnel : UNIQUEMENT si « Cernes & poches » est coché) : règle dure « contour des yeux à l'acide hyaluronique »
+    {
+      id: 'q0d', key: 'cernesLevel', type: 'single', required: false,
+      question: 'Tes cernes sont plutôt…',
+      subtitle: 'Pour choisir le bon contour des yeux',
+      skipIf: (answers) => !answers.complexes?.includes('cernes') || !!AppState.questionnaire?.reused?.cernesLevel,
+      options: [
+        { value: 'legeres',  emoji: '🌤', label: 'Légères',  desc: 'Un peu de fatigue, ça va et vient' },
+        { value: 'marquees', emoji: '🌑', label: 'Marquées', desc: 'Visibles tous les jours, même après une bonne nuit' }
       ]
     },
 
@@ -101,6 +115,15 @@ const Questionnaire = (() => {
         { value: 'mixte',    emoji: '⟡', label: 'Mixte',    desc: 'Zone T grasse, joues sèches' },
         { value: 'sensible', emoji: '△', label: 'Sensible', desc: 'Rougeurs, réactivité fréquente' }
       ]
+    },
+
+    // Q-FLAGSHIP — « Ton actif phare » (choix unique, EN OPTION) : si choisi, la routine DOIT contenir un produit qui le contient (lib/flagship.js)
+    {
+      id: 'q-flagship', key: 'flagshipActive', type: 'flagship', required: false,
+      question: 'Ton actif phare',
+      subtitle: 'Facultatif — la routine contiendra au moins un produit avec cet actif',
+      skipIf: () => !!AppState.questionnaire?.reused?.flagshipActive,
+      options: []
     },
 
     // Q3 — Visage interactif (skip si photo faite)
@@ -525,7 +548,7 @@ const Questionnaire = (() => {
     const r  = AppState.questionnaire.reused = AppState.questionnaire.reused || {};
     const _has = v => v !== undefined && v !== null && !(Array.isArray(v) && !v.length);
     const _empty = v => v === undefined || v === null || (Array.isArray(v) && !v.length);
-    ['skinType', 'complexes', 'cernesColor', 'eyeConcern'].forEach(k => {
+    ['skinType', 'complexes', 'cernesColor', 'eyeConcern', 'cernesLevel', 'flagshipActive'].forEach(k => {
       if (_empty(a[k]) && _has(src[k])) { a[k] = src[k]; pf[k] = src[k]; r[k] = true; }
     });
     if (prof.skinAnalysis && AppState.face?.skinAnalysis) r.face = true;
@@ -648,10 +671,28 @@ const Questionnaire = (() => {
       case 'textarea':  return _renderTextarea(q);
       case 'city':      return (typeof DailySkin !== 'undefined') ? DailySkin.cityFieldHtml('dsQCity', true) : '';
       case 'cycle-skin': return (typeof Cycle !== 'undefined') ? Cycle.questionHtml() : '';
+      case 'flagship':   return _renderFlagship(q);
       case 'current-routine': return _renderCurrentRoutine(q);
       case 'prefs-group':     return _renderPrefsGroup(q);
       default:          return '';
     }
+  }
+
+  // ─── « Ton actif phare » : choix unique, en option, une ligne simple par actif (lib/flagship.js). La sécurité grise le rétinol quand il n'est pas recommandé. ─
+  function _renderFlagship(q) {
+    const answers = AppState.questionnaire.answers;
+    const F = (typeof Flagship !== 'undefined') ? Flagship : null;
+    if (!F) return '';
+    const items = F.ACTIFS.map(a => ({ value: a.id, label: a.fr, desc: a.pill, blocked: F.blockedReason(a.id, answers) }))
+      .concat([{ value: 'none', label: 'Pas de préférence', desc: 'Glow Up choisit pour toi.', blocked: null }]);
+    return items.map(o => {
+      const sel = answers[q.key] === o.value;
+      return o.blocked
+        ? `<div class="q-option-premium q-option-disabled" aria-disabled="true"><div class="q-option-body"><div class="q-option-label">${o.label}</div><div class="q-option-desc">${o.blocked}</div></div></div>`
+        : `<div class="q-option-premium${sel ? ' selected' : ''}" data-value="${o.value}" onclick="Questionnaire.selectOption('${q.key}','${o.value}','single')">
+            <div class="q-option-body"><div class="q-option-label">${o.label}</div><div class="q-option-desc">${o.desc}</div></div>
+            <div class="q-option-check">✓</div></div>`;
+    }).join('');
   }
 
   // ─── Écran groupé « Préférences & exclusions » (2 multi-sélecteurs) ─

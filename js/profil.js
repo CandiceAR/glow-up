@@ -165,6 +165,52 @@ const Profil = (() => {
     </section>`;
   }
 
+  // ─── « Mon actif phare » + « Mes cernes » : modifiables ici sans refaire le questionnaire (enregistrés sur le compte, la routine se met à jour) ───
+  function _flagshipBlock(a) {
+    if (typeof Flagship === 'undefined') return '';
+    const cur = a.flagshipActive || 'none', lvl = Flagship.cernesLevel(a);
+    const pills = Flagship.ACTIFS.map(x => {
+      const why = Flagship.blockedReason(x.id, a);
+      return why ? `<button type="button" class="fl-pill" disabled><strong>${x.fr}</strong><span>${why}</span></button>`
+                 : `<button type="button" class="fl-pill${cur === x.id ? ' on' : ''}" aria-pressed="${cur === x.id}" onclick="Profil.setFlagship('${x.id}')"><strong>${x.fr}</strong><span>${x.pill}</span></button>`;
+    }).join('') + `<button type="button" class="fl-pill${cur === 'none' ? ' on' : ''}" aria-pressed="${cur === 'none'}" onclick="Profil.setFlagship('none')"><strong>Pas de préférence</strong><span>Glow Up choisit pour toi.</span></button>`;
+    const chips = [['aucune', 'Pas de cernes'], ['legeres', 'Légères'], ['marquees', 'Marquées']].map(([v, l]) => `<button type="button" class="cyc-chip${lvl === v ? ' on' : ''}" aria-pressed="${lvl === v}" onclick="Profil.setCernes('${v}')">${l}</button>`).join('');
+    return `<div class="pf-row pf-row--stack" data-pf-flagship><span class="pf-row-l">Mon actif phare <em>(facultatif)</em></span><div class="fl-pills" style="width:100%">${pills}</div>
+      <p class="fl-note">Ta routine contiendra au moins un produit avec cet actif.</p></div>
+      <div class="pf-row pf-row--stack"><span class="pf-row-l">Mes cernes</span><div class="cyc-chips" style="width:100%">${chips}</div>
+      <p class="fl-note">Cernes légères : un peu de fatigue, ça va et vient. Marquées : visibles tous les jours, même après une bonne nuit. Dans les deux cas, un contour des yeux à l’acide hyaluronique, matin et soir.</p></div>`;
+  }
+  // Enregistre (appareil + compte) puis régénère la routine avec les mêmes réponses : les produits que tu as ajoutés toi-même ne changent pas.
+  function _applyPrefChange(mutate, msg) {
+    try {
+      const q = AppState.questionnaire = AppState.questionnaire || { answers: {}, completed: true };
+      q.answers = q.answers || {}; mutate(q.answers); q.completed = true;
+      if (typeof RulesEngine !== 'undefined' && AppState.routine && AppState.routine.ruleApplied) {
+        const answers = Object.assign({}, q.answers);
+        if (answers.complexes && !answers.concerns) answers.concerns = answers.complexes;
+        const { routine } = RulesEngine.evaluate(answers);
+        if (routine) { routine.seed = AppState.routine.seed; AppState.routine = routine; }
+      }
+      if (typeof RoutineSaver !== 'undefined') { RoutineSaver.saveProfile(); if (AppState.routine) RoutineSaver.save(); }
+      if (typeof showToast === 'function') showToast(msg, 'success', 2600);
+    } catch (e) { console.error('[Profil] préférence non enregistrée :', e && e.message); if (typeof showToast === 'function') showToast('Impossible d’enregistrer pour l’instant. Réessaie dans un instant.', 'error', 4000); }
+    render();
+  }
+  function setFlagship(id) {
+    if (typeof Flagship === 'undefined' || (id !== 'none' && !Flagship.known(id))) return;
+    if (id !== 'none' && Flagship.blockedReason(id, _answers())) return;
+    _applyPrefChange(a => { a.flagshipActive = id; }, id === 'none' ? 'C’est noté : pas d’actif phare ✦' : 'Ton actif phare : ' + Flagship.BY_ID[id].fr + ' ✦ Ta routine est mise à jour.');
+  }
+  function setCernes(level) {
+    if (['aucune', 'legeres', 'marquees'].indexOf(level) < 0) return;
+    _applyPrefChange(a => {
+      a.cernesLevel = level;
+      const has = (a.complexes || []).indexOf('cernes') >= 0;
+      if (level === 'aucune') { a.complexes = (a.complexes || []).filter(x => x !== 'cernes'); a.concerns = (a.concerns || []).filter(x => x !== 'cernes'); }
+      else if (!has) { a.complexes = (a.complexes || []).concat('cernes'); a.concerns = (a.concerns || []).concat('cernes'); }
+    }, level === 'aucune' ? 'C’est noté : pas de cernes ✦' : 'Cernes ' + (level === 'legeres' ? 'légères' : 'marquées') + ' ✦ Ta routine est mise à jour.');
+  }
+
   function _cPeau() {
     const a = _answers(), f = _face();
     const stLabel = { normale: 'Normale', grasse: 'Grasse', seche: 'Sèche', mixte: 'Mixte', sensible: 'Sensible' };
@@ -182,6 +228,7 @@ const Profil = (() => {
         ${row('Texture préférée', a.texture)}
         ${row('Budget', a.budget)}
         ${row('Préférences', prefs)}
+        ${_flagshipBlock(a)}
         ${typeof DailySkin !== 'undefined' ? DailySkin.profilBlock() : ''}
         ${typeof Cycle !== 'undefined' ? Cycle.profilBlock() : ''}
       ` : `<div class="pf-empty"><p>Fais ton diagnostic pour compléter ton profil.</p><button class="btn btn-dark" onclick="startGlowUp()">Commencer ✦</button></div>`}
@@ -256,7 +303,7 @@ const Profil = (() => {
     if (typeof Contest !== 'undefined') Contest.mount();
   }
 
-  return { initScreen, render, setTab, setMoment, revokeAI };
+  return { initScreen, render, setTab, setMoment, revokeAI, setFlagship, setCernes };
 })();
 
 if (typeof window !== 'undefined') window.Profil = Profil;

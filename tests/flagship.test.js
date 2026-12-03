@@ -193,5 +193,18 @@ const SIX = ['hyaluronic', 'retinoid', 'vitaminec', 'niacinamide', 'ceramide', '
   const noEye = await gen({ complexes: ['cernes'], cernesLevel: 'legeres' }, 'seed1', p => !(F.isEyeContour(p) && F.has(p, 'hyaluronic')));
   const calls2 = []; vm.runInContext('globalThis.ExternalSources = { requestForActive: id => (globalThis.__calls = (globalThis.__calls || []).concat(id)) }', noEye); noEye.RR.renderResults();
   check('catalogue SANS contour à l’acide hyaluronique : pas de contour sans acide hyaluronique, et les sources externes sont sollicitées', !eyeRows(noEye, 'matin').some(r => r.product) && noEye.AppState.flagshipMissing && noEye.AppState.flagshipMissing['hyaluronic-eye'] === true && (vm.runInContext('globalThis.__calls || []', noEye)).includes('hyaluronic-eye'));
+  console.log('\n── « Mon profil » : modifier sans refaire le questionnaire ──');
+  const pc = await gen({}, 'seed2'); const uidP = pc.AppState.user.uid;
+  pc.PF.setTab('peau'); pc.PF.render();
+  check('« Mon profil » affiche les 6 actifs (pastilles), « Pas de préférence » et les cernes (aucune / légères / marquées)', ['Acide hyaluronique', 'Rétinol', 'Vitamine C', 'Niacinamide', 'Céramides', 'SPF', 'Pas de préférence', 'Pas de cernes', 'Légères', 'Marquées'].every(t => pc.holder.innerHTML.includes('>' + t + '<')) && /facultatif/.test(pc.holder.innerHTML));
+  pc.PF.setFlagship('niacinamide'); await new Promise(r => setTimeout(r, 20));
+  check('actif phare modifié dans le profil : enregistré sur l’appareil ET sur le compte', pc.AppState.questionnaire.answers.flagshipActive === 'niacinamide' && cloud[uidP] && cloud[uidP].profile.answers.flagshipActive === 'niacinamide');
+  check('… et la routine est mise à jour (une étape exige la niacinamide, produit qui en contient)', pc.AppState.routine.matin.concat(pc.AppState.routine.soir).some(s => s.flagship === 'niacinamide') && prods(pc).some(x => F.has(x.p, 'niacinamide')));
+  pc.PF.setCernes('marquees'); await new Promise(r => setTimeout(r, 20));
+  check('cernes « marquées » dans le profil : enregistrées, « Cernes » ajouté aux préoccupations, contour à l’acide hyaluronique matin et soir', pc.AppState.questionnaire.answers.cernesLevel === 'marquees' && pc.AppState.questionnaire.answers.complexes.includes('cernes') && cloud[uidP].profile.answers.cernesLevel === 'marquees' && eyeRows(pc, 'matin').length === 1 && eyeRows(pc, 'soir').length === 1);
+  pc.PF.setCernes('aucune'); await new Promise(r => setTimeout(r, 20));
+  check('« Pas de cernes » : plus aucun contour imposé, la case « Cernes » est retirée', !pc.AppState.questionnaire.answers.complexes.includes('cernes') && eyeRows(pc, 'matin').length === 0 && eyeRows(pc, 'soir').length === 0);
+  const pg = await gen({ labels: ['grossesse'] }, 'seed2'); pg.PF.setTab('peau'); pg.PF.render(); pg.PF.setFlagship('retinoid');
+  check('grossesse : la pastille Rétinol est grisée avec sa raison, et un clic ne change rien', /Pas recommandé pendant la grossesse/.test(pg.holder.innerHTML) && pg.AppState.questionnaire.answers.flagshipActive !== 'retinoid');
   done('Actif phare + cernes');
 })().catch(e => { console.log('ÉCHEC  exception :', e && e.stack || e); process.exit(1); });
