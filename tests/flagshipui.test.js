@@ -35,4 +35,8 @@ check('6 pastilles + « Pas de préférence », chacune avec une ligne simple', 
 check('choix unique : une seule valeur enregistrée dans le profil (champ flagshipActive)', qf.key === 'flagshipActive' && qd.key === 'cernesLevel');
 check('déjà choisi dans le profil : l’étape n’est pas reposée', (() => { ctx.AppState.questionnaire.reused = { flagshipActive: true }; const r = qf.skipIf({}); ctx.AppState.questionnaire.reused = {}; return r === true; })());
 check('le questionnaire ne grossit pas : 1 question optionnelle de plus, 1 conditionnelle de plus, 1 conditionnelle en moins (parcours soin)', (() => { const active = (a) => Q.filter(q => !q.skipIf || !q.skipIf(a)).length; const before = active({ complexes: ['rides'] }); return before > 5; })());
+check('« Générer une nouvelle routine » : la nouvelle routine est enregistrée dès sa génération, pour tous les comptes (plus seulement le plan free)', (() => {
+  const src = read('js/questionnaire.js'), seg = src.slice(src.indexOf('RulesEngine.evaluate(answers)'), src.indexOf('RulesEngine.evaluate(answers)') + 2600);
+  return seg.includes("if (typeof RoutineSaver !== 'undefined') RoutineSaver.save();") && !seg.includes("getPlan() === 'free' && typeof RoutineSaver");
+})());
 done('Questionnaire : actif phare et cernes');
