@@ -240,14 +240,24 @@ const RulesEngine = (() => {
 
     // ── « Autre chose à me dire » : les molécules demandées (acide hyaluronique, céramides…) ont chacune une étape qui
     //    EXIGE un produit qui la contient (voir lib/requestedActives.js). Après toutes les autres adaptations (sécurité incluse).
+    // ── Règles DURES « cernes » et « actif phare » (lib/flagship.js) : contour des yeux à l'acide hyaluronique matin ET soir, actif phare exigé dans une étape,
+    //    1 seul sérum visage par moment de la journée, au moins 1 actif phare le matin ET le soir. La sécurité (grossesse, âge) passe avant.
+    let result = adapted;
+    if (typeof Flagship !== 'undefined') {
+      result = Flagship.applyAll(adapted, answers);
+      if (answers && answers.flagshipActive && answers.flagshipActive !== 'none') logEntry('FLAGSHIP', 'Actif phare : ' + answers.flagshipActive + (result.flagshipBlocked ? ' (bloqué : ' + result.flagshipBlocked.reason + ')' : ''));
+      if (Flagship.cernesLevel(answers) !== 'aucune') logEntry('CERNES', 'Cernes ' + Flagship.cernesLevel(answers) + ' : contour des yeux à l\'acide hyaluronique matin et soir');
+    }
+
     if (typeof RequestedActives !== 'undefined') {
-      const withRequests = RequestedActives.adapt(adapted, answers);
+      let withRequests = RequestedActives.adapt(result, answers);
       const asked = RequestedActives.parse(answers && answers.freeText).wanted;
       if (asked.length) logEntry('REQUEST', 'Molécules demandées : ' + asked.map(a => a.fr).join(', '));
+      if (typeof Flagship !== 'undefined') withRequests = Flagship.singleSerum(withRequests);   // une demande en texte libre ne doit pas recréer un 2e sérum
       return withRequests;
     }
 
-    return adapted;
+    return result;
   }
 
   function evaluate(answers) {

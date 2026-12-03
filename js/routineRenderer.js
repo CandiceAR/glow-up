@@ -252,6 +252,39 @@ const RoutineRenderer = (() => {
     treatment:   20     // sérum du soir (rétinol) en petit budget
   };
 
+  // Aucun produit du catalogue ne convient : on prévient les sources externes (si branchées) et on garde la trace, jamais un produit sans l'actif.
+  function _flagshipMissing(id, step) {
+    try {
+      AppState.flagshipMissing = AppState.flagshipMissing || {};
+      AppState.flagshipMissing[id] = true;
+      if (typeof ExternalSources !== 'undefined' && ExternalSources.requestForActive) ExternalSources.requestForActive(id, step);
+    } catch (e) { /* trace seulement */ }
+  }
+  // Contour des yeux « cernes » : tous les contours (crèmes, sérums ; pas les patchs) dont la LISTE contient de l'acide hyaluronique.
+  function _eyeHaPool(catalog) {
+    let pool = catalog.filter(p => p.active !== false && Flagship.isEyeContour(p) && Flagship.has(p, 'hyaluronic'));
+    if (_isPregnantProfile()) { const safe = pool.filter(p => !_pregnancyUnsafe(p)); if (safe.length) pool = safe; }     // ex. crème yeux au rétinal : écartée pendant la grossesse
+    if (typeof AgeGuard !== 'undefined') pool = AgeGuard.filter(pool, AgeGuard.age(AppState.questionnaire?.answers));
+    return pool;
+  }
+  function _pickEyeHA(step, catalog) {
+    const pool = _eyeHaPool(catalog);
+    if (!pool.length) { _flagshipMissing('hyaluronic-eye', step); return null; }
+    const skinType = AppState.face?.skinAnalysis?.skinType?.type || AppState.questionnaire?.answers?.skinType || null;
+    const fit = pool.filter(p => !skinType || !p.skinTypeTags || !p.skinTypeTags.length || p.skinTypeTags.includes(skinType));
+    const base = fit.length ? fit : pool;
+    // Cernes marquées : acide hyaluronique + caféine EN PRIORITÉ, dès que l'un d'eux convient au profil
+    const pref = step.eyeLevel === 'marquees' ? base.filter(p => p.containsCaffeine === true) : [];
+    const cand = pref.length ? pref : base;
+    const scored = cand.map(p => {
+      let s = (p.rating || 0) * 10 + (p.isFeatured ? 10 : 0) + (Number(p.routineBoost) || 0);
+      if (_isLowBudget() && p.price > 0) s += (20 - Math.min(20, p.price)) * 2;
+      s += _seededRandom('jit_eyeHA_' + p.id) * 15;
+      return { p, s };
+    }).sort((a, b) => b.s - a.s);
+    const top = scored.slice(0, Math.min(3, scored.length));
+    return top[Math.floor(_seededRandom('pick_eyeHA') * top.length)].p;       // même graine le matin et le soir : le MÊME contour matin et soir
+  }
   function _isPregnantProfile() { const a = AppState.questionnaire?.answers || {}; return Array.isArray(a.labels) && a.labels.includes('grossesse'); }
   // Produit à écarter pendant la grossesse : un rétinoïde (n'importe où dans la liste) ou un AHA / BHA en tête de liste (rang 12 ou mieux : rôle d'actif, pas une trace)
   function _pregnancyUnsafe(p) {
@@ -287,6 +320,10 @@ const RoutineRenderer = (() => {
     const catalog  = (AppState.products.catalog || []).filter(p => p.routineEligible !== false);
     if (!catalog.length) return null;
     const reqActives = _stepRequiredActives(stepMeta);   // actifs promis par le libellé
+    // Étape « actif phare » ou « contour des yeux cernes » : l'actif est décidé par la LISTE d'ingrédients (jamais par le nom ni le marketing)
+    const _has = (p, a) => (stepMeta && (stepMeta.flagship || stepMeta.eyeHA) && typeof Flagship !== 'undefined' && Flagship.known(a)) ? Flagship.has(p, a) : _productHasActive(p, a);
+    // Contour des yeux « cernes » : acide hyaluronique obligatoire (marquées : avec caféine en priorité)
+    if (stepMeta && stepMeta.eyeHA && typeof Flagship !== 'undefined') return _pickEyeHA(stepMeta, catalog);
 
     // ── SPF : sélection intelligente via la base SPF dédiée ──
     if (stepType === 'spf') {
@@ -308,6 +345,16 @@ const RoutineRenderer = (() => {
       if (found.length > 0) { pool = found; break; }
     }
     if (!pool.length) return null;
+
+    // Actif phare : au moins UN produit qui contient vraiment l'actif (liste d'ingrédients). Aucun dans la catégorie de l'étape → on élargit aux sérums et crèmes ;
+    // toujours aucun → on le signale (sources externes) et l'étape reste sans produit plutôt que d'en proposer un qui ne l'a pas.
+    if (stepMeta && stepMeta.flagship && stepMeta.flagship !== 'spf' && typeof Flagship !== 'undefined') {
+      const fid = stepMeta.flagship;
+      let strict = pool.filter(p => Flagship.has(p, fid));
+      if (!strict.length) strict = catalog.filter(p => ['serum', 'moisturizer'].includes(p.category) && Flagship.has(p, fid));
+      if (!strict.length) { _flagshipMissing(fid, stepMeta); return null; }
+      pool = strict;
+    }
 
     // Duo de double nettoyage du soir (baume + mousse) : seulement dans la routine du SOIR, et seulement pour une peau à boutons / points noirs qui le supporte
     if (stepType === 'cleanser') {
@@ -342,9 +389,9 @@ const RoutineRenderer = (() => {
     // vraiment (tous si possible, sinon au moins un) — avant les filtres de budget et de peau, qui ne doivent pas les écarter.
     const must = (stepMeta && Array.isArray(stepMeta.mustHave)) ? stepMeta.mustHave : [];
     if (must.length) {
-      const all = pool.filter(p => must.every(a => _productHasActive(p, a)));
+      const all = pool.filter(p => must.every(a => _has(p, a)));
       if (all.length) pool = all;
-      else { const some = pool.filter(p => must.some(a => _productHasActive(p, a))); if (some.length) pool = some; }
+      else { const some = pool.filter(p => must.some(a => _has(p, a))); if (some.length) pool = some; }
     }
 
     // Filtrer par prix plafond si petit budget
@@ -383,7 +430,7 @@ const RoutineRenderer = (() => {
     // Cohérence libellé : si le libellé promet un actif (peptides, vit C…), ne garder
     // que les produits qui le contiennent réellement (sinon on sur-promet).
     if (reqActives.length) {
-      const matching = pool.filter(p => reqActives.some(a => _productHasActive(p, a)));
+      const matching = pool.filter(p => reqActives.some(a => _has(p, a)));
       if (matching.length) pool = matching;   // fallback : si aucun ne matche, on garde le pool
     }
 
@@ -418,7 +465,7 @@ const RoutineRenderer = (() => {
       if (p.routineBoost) score += Number(p.routineBoost) || 0;   // mise en avant décidée pour une fiche sans note (jamais au-delà d'une note moyenne) : voir routineBoostNote
       if (p.skinTypeTags && skinType && p.skinTypeTags.includes(skinType)) score += 20;
       // Bonus fort par actif promis réellement présent (cohérence libellé ↔ produit)
-      score += reqActives.filter(a => _productHasActive(p, a)).length * 40;
+      score += reqActives.filter(a => _has(p, a)).length * 40;
       // Bonus pour les molécules demandées que ce type d'étape peut porter (couvre aussi la routine « essentielle » à petit budget)
       if (_wantedIds.length) score += _wantedIds.filter(a => _hostsActive(a, stepType) && _productHasActive(p, a)).length * 80;
       // Bonus +30 : adéquation problématique → actifs (priorité réduite si déjà couvert)
@@ -478,10 +525,11 @@ const RoutineRenderer = (() => {
     if (!_coversSpf(moisturizer)) return steps;
     const spfV = _spfValueOf(moisturizer);
     // Supprimer l'étape SPF et renommer l'étape moisturizer
+    const spfFlag = (steps.find(s => s.step === 'spf') || {}).flagship;   // « Ton actif phare : SPF » passe à la crème qui protège
     return steps
       .filter(s => s.step !== 'spf')
       .map(s => s.step === 'moisturizer'
-        ? { ...s, label: s.label.includes('SPF') ? s.label : s.label + ' + SPF' + (spfV ? ' ' + spfV : ''), note: 'Hydrate et protège en une étape' }
+        ? { ...s, label: s.label.includes('SPF') ? s.label : s.label + ' + SPF' + (spfV ? ' ' + spfV : ''), note: 'Hydrate et protège en une étape', ...(spfFlag ? { flagship: spfFlag } : {}) }
         : s
       );
   }
@@ -1176,6 +1224,7 @@ const RoutineRenderer = (() => {
           </div>
           <div class="premium-card-content">
             ${product.userChoice ? '<span class="user-choice-tag">✦ Ton choix</span>' : ''}
+            ${(step && step.flagship && step.flagship === (AppState.questionnaire?.answers?.flagshipActive) && typeof Flagship !== 'undefined' && Flagship.has(product, step.flagship)) ? '<span class="flagship-badge">Ton actif phare ✨</span>' : ''}
             <span class="premium-card-brand">${brand || ''}</span>
             <h3 class="premium-card-name">${name || ''}</h3>
             ${sentence ? `<p class="premium-card-desc">💡 ${sentence}</p>` : ''}
@@ -1499,6 +1548,14 @@ const RoutineRenderer = (() => {
 
   function getAlternatives(step, chosen) {
     if (!chosen) return [];
+    // Contour des yeux « cernes » : TOUS les autres contours à l'acide hyaluronique restent proposés (aucun n'est écarté, pas de limite à 3)
+    if (step.eyeHA && typeof Flagship !== 'undefined') {
+      const marq = step.eyeLevel === 'marquees';
+      return _eyeHaPool((AppState.products.catalog || []).filter(p => p.routineEligible !== false)).filter(p => p.id !== chosen.id)
+        .map(p => ({ p, s: (marq && p.containsCaffeine ? 1000 : 0) + (p.rating || 0) * 10 + (p.price != null ? 1 : 0) }))
+        .sort((a, b) => b.s - a.s)
+        .map(x => ({ product: x.p, reason: 'Acide hyaluronique' + (x.p.containsCaffeine ? ' + caféine' : '') }));
+    }
     // SPF : via le moteur SPF (déjà personnalisé)
     if (step.step === 'spf') {
       const reco = _spfReco();
@@ -1562,7 +1619,7 @@ const RoutineRenderer = (() => {
       return `
         <details class="alts alts--fold">
           <summary class="alts-sum">
-            <span>✦ Voir ${alts.length} alternative${alts.length > 1 ? 's' : ''} pour toi</span>
+            <span>${step.eyeHA ? `✦ Voir les ${alts.length} autre${alts.length > 1 ? 's' : ''} contour${alts.length > 1 ? 's' : ''} à l’acide hyaluronique` : `✦ Voir ${alts.length} alternative${alts.length > 1 ? 's' : ''} pour toi`}</span>
             <svg class="alts-chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
           </summary>
           <div class="alts-list">${alts.map(a => _altCard(a.product, a.reason)).join('')}</div>
@@ -2079,6 +2136,6 @@ const RoutineRenderer = (() => {
 
   return { renderResults, renderConversionBlocksMakeup, saveRoutineNow, findBestProductForStep, toggleAccordion,
            resolveSection, stepRequiredActives: _stepRequiredActives, productHasActive: _productHasActive,
-           isLowBudget: _isLowBudget, lowBudgetSoirStep: _lowBudgetSoirStep };
+           isLowBudget: _isLowBudget, lowBudgetSoirStep: _lowBudgetSoirStep, getAlternatives };
 
 })();
