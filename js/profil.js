@@ -79,7 +79,7 @@ const Profil = (() => {
   }
 
   // ─── Sous-onglets ─────────────────────────────────────────────
-  const TABS = [['peau', '💧', 'Ta peau'], ['produits', '🧴', 'Mes produits'], ['evolution', '📈', 'Mon évolution'], ['dupe', '✨', 'Mes dupes']];
+  const TABS = [['peau', '💧', 'Ta peau'], ['produits', '🧴', 'Mes produits'], ['routines', '🗓', 'Mes routines'], ['evolution', '📈', 'Mon évolution'], ['dupe', '✨', 'Mes dupes']];
   function _renderTabs() {
     return `<div class="pf-tabs">${TABS.map(([k, e, l]) =>
       `<button class="pf-tab${_tab === k ? ' active' : ''}" onclick="Profil.setTab('${k}')"><span class="pf-tab-ic">${e}</span><span class="pf-tab-l">${l}</span></button>`).join('')}</div>`;
@@ -90,6 +90,7 @@ const Profil = (() => {
     switch (_tab) {
       case 'peau':      return _cPeau();
       case 'produits':  return _cProduits();
+      case 'routines':  return (typeof RoutineHistory !== 'undefined') ? RoutineHistory.tabHtml() : '';
       case 'evolution': return _cEvolution();
       case 'dupe':      return _cDupe();
       default:          return _cOverview();
@@ -189,7 +190,7 @@ const Profil = (() => {
         const answers = Object.assign({}, q.answers);
         if (answers.complexes && !answers.concerns) answers.concerns = answers.complexes;
         const { routine } = RulesEngine.evaluate(answers);
-        if (routine) { routine.seed = AppState.routine.seed; AppState.routine = routine; }
+        if (routine) { routine.seed = AppState.routine.seed; routine.generatedAt = AppState.routine.generatedAt; AppState.routine = routine; }
       }
       if (typeof RoutineSaver !== 'undefined') { RoutineSaver.saveProfile(); if (AppState.routine) RoutineSaver.save(); }
       if (typeof showToast === 'function') showToast(msg, 'success', 2600);

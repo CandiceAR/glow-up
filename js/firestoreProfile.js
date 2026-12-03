@@ -57,6 +57,19 @@ const FirestoreProfile = (() => {
     } catch (e) { console.error('[FirestoreProfile] deleteCycle ÉCHOUÉ :', e && e.message, e && e.code); return { ok: false, error: (e && (e.code || e.message)) || 'erreur' }; }
   }
 
+  // ─── Historique « Mes routines » : champ users/{uid}.routineHistory (un TABLEAU : remplacé en entier à chaque écriture, jamais de reste d'une routine effacée) ───
+  async function saveRoutineHistory(uid, list) {
+    if (!db || !uid) return { ok: true, signedIn: false };
+    try { await db.collection('users').doc(uid).set({ routineHistory: JSON.parse(JSON.stringify(list || [])) }, { merge: true }); return { ok: true }; }
+    catch (e) { console.error('[FirestoreProfile] saveRoutineHistory ÉCHOUÉ :', e && e.message, e && e.code); return { ok: false, error: (e && (e.code || e.message)) || 'erreur' }; }
+  }
+  // tableau ([] si rien) ; null si la lecture a échoué (on n'écrase alors rien)
+  async function loadRoutineHistory(uid) {
+    if (!db || !uid) return null;
+    try { const doc = await db.collection('users').doc(uid).get(); return (doc.exists && Array.isArray(doc.data().routineHistory)) ? doc.data().routineHistory : []; }
+    catch (e) { console.error('[FirestoreProfile] loadRoutineHistory ÉCHOUÉ :', e && e.message); return null; }
+  }
+
   // ─── Liste d'envies : champ users/{uid}.wishlist, UNE entrée par produit (écrite / supprimée seule : jamais d'écrasement des autres) ───
   async function saveWish(uid, item) {
     if (!db || !uid) return { ok: true, signedIn: false };
@@ -115,6 +128,6 @@ const FirestoreProfile = (() => {
     }
   }
 
-  return { init, save, load, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle, saveWish, deleteWish, loadWish };
+  return { init, save, load, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle, saveWish, deleteWish, loadWish, saveRoutineHistory, loadRoutineHistory };
 
 })();

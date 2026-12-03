@@ -114,6 +114,14 @@ const RoutineEdit = (() => {
     _refreshScreens();
     return saved;
   }
+  // Nouvelle routine générée : TOUS les choix précédents (produits ajoutés, remplacés, retirés) sont effacés. Chaque choix est marqué « annulé » (reset) avec ses champs
+  // complets : Firestore fusionne les objets, c'est ce marquage qui efface aussi la copie du compte. L'enregistrement de la nouvelle routine l'envoie ensuite.
+  function resetAll() {
+    const o = _load(); let n = 0;
+    Object.keys(o).forEach(k => { if (o[k] && (o[k].id || o[k].custom || o[k].removed)) n++; o[k] = _entry({ reset: true }); });
+    try { localStorage.setItem(_lsKey(), JSON.stringify(o)); } catch (e) { console.error('[RoutineEdit] écriture locale impossible :', e && e.message); }
+    return n;
+  }
   function hasChoice(key) { const e = _load()[key]; return !!e && !e.reset; }
   // Étape volontairement vidée par l'utilisatrice (« Retirer ce produit ») : l'étape reste, sans produit
   function isRemoved(key) { const e = _load()[key]; return !!e && !!e.removed && !e.reset; }
@@ -322,7 +330,7 @@ const RoutineEdit = (() => {
     if (box) box.scrollTop = 0;
   }
 
-  return { open, close, setMoment, pick, back, search, choose, useCustom, reset,
+  return { open, close, setMoment, pick, back, search, choose, useCustom, reset, resetAll,
            resolve, hasChoice, isRemoved, remove, setChoice, exportAll, importAll, migrateGuestToUser };
 })();
 

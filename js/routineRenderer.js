@@ -2134,7 +2134,20 @@ const RoutineRenderer = (() => {
     return html;
   }
 
-  return { renderResults, renderConversionBlocksMakeup, saveRoutineNow, findBestProductForStep, toggleAccordion,
+  // « Photo » de la routine telle que l'utilisatrice la voit (produits choisis, ajoutés par elle ou gardés) : sert à l'historique « Mes routines ».
+  function snapshotRoutine() {
+    const r = AppState.routine; if (!r || !r.ruleApplied) return null;
+    const low = _isLowBudget(), lowSoir = low ? _lowBudgetSoirStep() : null;
+    const one = row => {
+      if (row.removed) return null;
+      const p = row.product || row.kept; if (!p || !p.name) return null;
+      return { step: row.step.step, label: String(row.step.label || '').slice(0, 90), brand: p.brand || '', name: String(p.name).slice(0, 120), imageUrl: (row.product && row.product.imageUrl && !/^data:/.test(row.product.imageUrl)) ? row.product.imageUrl : '', price: (row.product && row.product.price) || null, mine: !!(row.overridden || row.kept) };
+    };
+    const rows = sec => resolveSection(sec).filter(x => !(low && sec === 'soir' && !(lowSoir && x.step.step === lowSoir.step))).map(one).filter(Boolean);
+    return { ruleName: r.ruleName || r.ruleApplied || 'Routine', matin: rows('matin'), soir: rows('soir') };
+  }
+
+  return { renderResults, renderConversionBlocksMakeup, snapshotRoutine, saveRoutineNow, findBestProductForStep, toggleAccordion,
            resolveSection, stepRequiredActives: _stepRequiredActives, productHasActive: _productHasActive,
            isLowBudget: _isLowBudget, lowBudgetSoirStep: _lowBudgetSoirStep, getAlternatives };
 

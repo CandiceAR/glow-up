@@ -93,6 +93,8 @@ const Auth = (() => {
           // Charger le profil Firestore (cross-device), puis restaurer
           // Suivi du cycle (facultatif) : relire la copie du compte, séparée du profil
           try { if (typeof Cycle !== 'undefined' && Cycle.syncFromCloud) Cycle.syncFromCloud(user.uid); } catch (e) {}
+          // Mes routines : l'historique des anciennes routines est retrouvé sur le compte
+          try { if (typeof RoutineHistory !== 'undefined' && RoutineHistory.syncFromCloud) RoutineHistory.syncFromCloud(user.uid); } catch (e) {}
           // Ma liste d'envies : retrouvée sur le compte (celle d'invitée la rejoint)
           try { if (typeof Wishlist !== 'undefined' && Wishlist.syncFromCloud) Wishlist.syncFromCloud(user.uid).then(() => { try { if (AppState.screen === 'wishlist') Wishlist.render(); } catch (e) {} }); } catch (e) {}
           if (typeof FirestoreProfile !== 'undefined' && typeof RoutineSaver !== 'undefined') {
