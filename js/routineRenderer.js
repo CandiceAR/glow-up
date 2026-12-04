@@ -20,6 +20,8 @@ const RoutineRenderer = (() => {
     return Math.random().toString(36).slice(2) + Date.now().toString(36);
   }
 
+  // Nouvel écran (js/routineScreen.js) : chaque étape affichée est notée ici pour la frise des actifs et le budget (affichage seulement)
+  const _rsCollect = [];
   function _refreshSeed() {
     const r = AppState.routine;
     if (r) {
@@ -721,6 +723,43 @@ const RoutineRenderer = (() => {
     return `${l1}<br>${l2}`;
   }
 
+  // ─── Nouvel écran « routine générée » : on vend un ACTIF, pas un produit (affichage seulement ; la génération n'est pas touchée) ───
+  function _renderResultsV2(c) {
+    const { routine, matnSteps, lowBudget, lowSoir, isLocked, hasRetinol, totalNow } = c;
+    const container = document.getElementById('resultsContent');
+    _rsCollect.length = 0;
+    const matinHtml = renderRoutineSection('Routine du matin', matnSteps, '🌅', hasRetinol);
+    const soirHtml = lowBudget ? renderLowBudgetSoir(lowSoir, hasRetinol)
+      : (isLocked ? renderLockedSection('Routine du soir', routine.soir, '🌙') : renderRoutineSection('Routine du soir', routine.soir, '🌙', hasRetinol));
+    const ess = lowBudget ? null : (() => {
+      const it = _rsCollect.filter(x => x.section === 'matin' && x.product && x.product.price && ['cleanser', 'moisturizer', 'spf'].includes(x.step.step));
+      return { total: it.reduce((t, x) => t + x.product.price, 0), count: it.length };
+    })();
+    const full = { total: totalNow, count: _rsCollect.filter(x => x.product || x.kept).length };
+    container.innerHTML = `<div class="rs-page" data-aff-skip>
+      ${RoutineScreen.header(routine)}
+      ${RoutineScreen.frise(_rsCollect.map(x => x.active))}
+      ${RoutineScreen.budget(ess, full)}
+      ${typeof CurrentRoutine !== 'undefined' ? CurrentRoutine.renderRecapBlock() : ''}
+      ${RoutineScreen.safetyNotes(routine.warnings)}
+      ${_renderAssociationsBlock()}
+      ${matinHtml}
+      ${_renderLipCareTip()}
+      ${isLocked ? _renderVitrineBanner() : ''}
+      ${soirHtml}
+      ${typeof Contest !== 'undefined' ? Contest.html('results') : ''}
+      ${renderSaveBanner()}
+      ${(AppState.routineChoice !== 'makeup' && typeof SkinRetake !== 'undefined') ? SkinRetake.cardHtml('routine') : ''}
+      ${AppState.routineChoice !== 'makeup' ? renderSkinJourneyTeaser() : ''}
+      ${renderConversionBlocks(isLocked)}
+      ${renderProductsCTA()}
+      ${RoutineScreen.affiliateNote()}
+      ${renderDebugLog(routine.log)}
+    </div>`;
+    if (typeof Contest !== 'undefined') Contest.mount();
+    RoutineScreen.mountWeather();
+  }
+
   function renderResults() {
     _refreshSeed(); // nouveau tirage produit à chaque génération
     const container = document.getElementById('resultsContent');
@@ -745,6 +784,7 @@ const RoutineRenderer = (() => {
     const hasRetinol = _routineHasRetinol({ matin: matnSteps, soir: soirForTotal });
     const totalNow = _computeGlobalTotal({ ...routine, matin: matnSteps, soir: soirForTotal }).total;
     const lowCount = matnSteps.length + (lowSoir ? 1 : 0);
+    if (typeof RoutineScreen !== 'undefined' && RoutineScreen.enabled) { _renderResultsV2({ routine, matnSteps, lowBudget, lowSoir, isLocked, hasRetinol, totalNow }); return; }
 
     container.innerHTML = `
       <div class="results-header">
@@ -1155,6 +1195,19 @@ const RoutineRenderer = (() => {
       // Étapes ajoutées avec un conseil précis (ex. rétinol : « le soir, 2–3x/semaine ») : il passe avant le conseil générique
       const tip = step.priorityNote ? (stepNote || applyTip || '') : (applyTip || stepNote || '');
       const spfExtras = step.step === 'spf' ? _renderSpfExtras() : '';
+      if (typeof RoutineScreen !== 'undefined' && RoutineScreen.enabled && (product || kept)) {
+        const m = STEP_APPLY_META[step.step] || null;
+        const applyHtml = [m ? '<p><strong>' + m.qty + '</strong> · ' + m.freq + '</p>' : '', (m && m.how) ? '<p>' + m.how + '</p>' : '', tip ? '<p>' + tip + '</p>' : ''].join('');
+        let dupe = null, altsHtml = '';
+        if (product && !product.custom && !kept) {
+          try { if (typeof ProductCatalog !== 'undefined' && ProductCatalog.findDupe) { const d = ProductCatalog.findDupe(product); if (d && d.status === 'found' && d.dupe) dupe = d; } } catch (e) {}
+          try { altsHtml = getAlternatives(step, product).map(a => _altCard(a.product, a.reason)).join(''); } catch (e) {}
+        }
+        const card = RoutineScreen.stepCard({ index: stepIndex, section: sectionName, step: Object.assign({}, step, { label: stepLabel }), product: kept ? null : product, kept, replaced, applyHtml, altsHtml, dupe });
+        blocks.push(card.html);
+        _rsCollect.push({ section: sectionName, step, product: kept ? null : product, kept, active: card.active });
+        continue;
+      }
       blocks.push(`
         <div class="cg-step">
           <div class="cg-step-meta">
@@ -1179,6 +1232,8 @@ const RoutineRenderer = (() => {
           </div>
         </div>`);
     }
+
+    if (typeof RoutineScreen !== 'undefined' && RoutineScreen.enabled) return RoutineScreen.section(isMatin ? 'Matin' : 'Soir', blocks);
 
     // Calcul total section
     const total = products.reduce((s, p) => s + (p.price || 0), 0);
@@ -2153,7 +2208,7 @@ const RoutineRenderer = (() => {
     return { ruleName: r.ruleName || r.ruleApplied || 'Routine', matin: rows('matin'), soir: rows('soir') };
   }
 
-  return { renderResults, renderConversionBlocksMakeup, snapshotRoutine, saveRoutineNow, findBestProductForStep, toggleAccordion,
+  return { renderResults, renderConversionBlocksMakeup, snapshotRoutine, getScreenSteps: () => _rsCollect.slice(), saveRoutineNow, findBestProductForStep, toggleAccordion,
            resolveSection, stepRequiredActives: _stepRequiredActives, productHasActive: _productHasActive,
            isLowBudget: _isLowBudget, lowBudgetSoirStep: _lowBudgetSoirStep, getAlternatives };
 

@@ -481,20 +481,15 @@ const ProductCatalog = (() => {
     const canCompare = isComparable(product);
     const compareUrl = `https://www.google.com/search?q=${encodeURIComponent((product.brand || '') + ' ' + (product.name || ''))}&tbm=shop`;
     return `
-      ${canCompare ? '<p class="pc-value">✨ Compare les prix du marché en 1 clic</p>' : ''}
       <div class="premium-card-ctas">
-        ${canCompare ? `<a class="pc-cta pc-cta--compare"
-           href="${compareUrl}" target="_blank" rel="noopener"
-           onclick="event.stopPropagation()">
-          🔍 Comparer les prix sur tout le marché
-        </a>` : ''}
         <a class="pc-cta pc-cta--buy"
            href="${url}" target="_blank"
            rel="noopener nofollow${isAmazon ? ' sponsored' : ''}"
            onclick="event.stopPropagation();${isAmazon ? ` trackAmazonClick('${product.id}')` : ''}">
           ${isSearch ? 'Voir sur Amazon →' : (isAmazon ? 'Acheter maintenant →' : 'Voir le produit →')}
         </a>
-      </div>`;
+      </div>
+      ${canCompare ? `<a class="pc-compare-link" href="${compareUrl}" target="_blank" rel="noopener" onclick="event.stopPropagation()">Comparer les prix</a>` : ''}`;
   }
 
   // ─── Prévisualisations carnation ──────────────────────────────

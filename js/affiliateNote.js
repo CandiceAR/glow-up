@@ -24,6 +24,7 @@
       if (a.getAttribute('data-aff-note')) return;
       a.setAttribute('data-aff-note', '1');
       if (!isAffiliate(a)) return;
+      if (a.closest && a.closest('[data-aff-skip]')) return;                      // écran de routine : la mention est affichée UNE fois, en bas de page
       if (a.querySelector('div, img, section, figure, ul')) return;               // lien-carte : on ne le double pas
       const next = a.nextElementSibling;
       if (next && next.classList && next.classList.contains('aff-note')) return;

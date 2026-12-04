@@ -11168,3 +11168,58 @@ button.cyc-day { cursor: pointer; }
 .rh-lab { font-size: 0.72rem; color: var(--muted); }
 .rh-mine { font-style: normal; font-size: 0.7rem; color: var(--muted); }
 .rh-note { margin-top: 12px; font-size: 0.8rem; }
+
+/* ══ Écran « routine générée » : on vend un ACTIF, pas un produit (js/routineScreen.js) — Instrument Serif + Inter, luxe accessible ══ */
+.rs-page { --rs-bg: #FFFCF8; --rs-zone: #F3ECE2; --rs-ink: #3A2822; --rs-acc: #C4553F; --rs-line: #C9A98A; --rs-peach: #EECCB3; --rs-soft: #7A6358;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif; color: var(--rs-ink); background: var(--rs-bg); font-size: 15px; line-height: 1.5; padding: 8px 0 32px; }
+.rs-page *, .rs-page *::before, .rs-page *::after { box-sizing: border-box; }
+.rs-kicker { margin: 0 0 6px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rs-acc); font-weight: 600; }
+.rs-title { margin: 0 0 10px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: clamp(2.1rem, 8.5vw, 2.8rem); line-height: 1.05; color: var(--rs-ink); }
+.rs-diag { margin: 0 0 6px; font-size: 15px; }
+.rs-weather { color: var(--rs-soft); font-size: 14px; }
+.rs-weather a { color: var(--rs-acc); }
+.rs-link { background: none; border: 0; padding: 8px 0; font: inherit; font-size: 13px; color: var(--rs-ink); text-decoration: underline; cursor: pointer; }
+.rs-frise { background: var(--rs-zone); border-radius: 16px; padding: 14px 16px; margin: 18px 0; }
+.rs-label { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.16em; font-weight: 600; color: var(--rs-ink); }
+.rs-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.rs-chip { border: 1px solid var(--rs-line); border-radius: 999px; padding: 6px 14px; font-size: 13px; background: var(--rs-bg); color: var(--rs-ink); }
+.rs-chip--phare { background: var(--rs-acc); border-color: var(--rs-acc); color: var(--rs-bg); font-weight: 600; }
+.rs-budget { margin: 0 0 18px; border-top: 1px solid var(--rs-line); border-bottom: 1px solid var(--rs-line); }
+.rs-b-row { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 0; font-size: 15px; }
+.rs-b-row + .rs-b-row { border-top: 1px solid var(--rs-peach); }
+.rs-b-row em { font-style: normal; color: var(--rs-soft); font-size: 13px; }
+.rs-b-row strong { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 1.5rem; }
+.rs-section { margin-top: 30px; }
+.rs-h2 { margin: 0 0 4px; font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; font-size: 2.1rem; color: var(--rs-ink); }
+.rs-step { padding: 26px 0 22px; border-top: 1px solid var(--rs-line); }
+.rs-eyebrow { margin: 0 0 8px; font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--rs-soft); font-weight: 500; }
+.rs-active { margin: 0 0 10px; font-family: 'Instrument Serif', Georgia, serif; font-style: italic; font-weight: 400; font-size: clamp(2.4rem, 13.5vw, 3.25rem); line-height: 1.02; color: var(--rs-acc); }
+.rs-benefit { margin: 0 0 6px; font-weight: 700; font-size: 16px; }
+.rs-others { margin: 0 0 6px; font-size: 13px; color: var(--rs-soft); }
+.rs-pillwrap { margin: 8px 0 4px; }
+.rs-pill { display: inline-block; background: var(--rs-peach); border-radius: 999px; padding: 6px 14px; font-size: 13px; font-weight: 600; color: var(--rs-ink); }
+.rs-foryou { margin: 8px 0 14px; font-size: 14px; }
+.rs-note { margin: 0 0 8px; font-size: 13px; color: var(--rs-soft); }
+.rs-product { display: flex; gap: 12px; align-items: center; padding: 10px 0 6px; }
+.rs-pimg { flex: none; width: 60px; height: 60px; border-radius: 12px; background: var(--rs-zone); display: flex; align-items: center; justify-content: center; overflow: hidden; }
+.rs-pimg img { width: 100%; height: 100%; object-fit: contain; }
+.rs-ptxt { display: flex; flex-direction: column; min-width: 0; font-size: 13px; line-height: 1.35; }
+.rs-pbrand { font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--rs-soft); }
+.rs-pname { font-size: 14px; font-weight: 600; color: var(--rs-ink); }
+.rs-pmeta { font-size: 13px; color: var(--rs-soft); }
+.rs-dupe { display: block; background: none; border: 0; padding: 8px 0; font: inherit; font-size: 14px; color: var(--rs-acc); text-align: left; cursor: pointer; }
+.rs-btn { display: block; width: 100%; margin-top: 8px; padding: 14px 18px; border: 0; border-radius: 999px; background: var(--rs-acc); color: var(--rs-bg); font: 600 15px 'Inter', sans-serif; text-align: center; text-decoration: none; cursor: pointer; }
+.rs-btn:focus-visible, .rs-dupe:focus-visible, .rs-link:focus-visible { outline: 2px solid var(--rs-ink); outline-offset: 2px; }
+.rs-fold { border-top: 1px solid var(--rs-line); margin-top: 16px; }
+.rs-fold > summary { padding: 13px 0; font-size: 14px; font-weight: 600; cursor: pointer; list-style: none; display: flex; justify-content: space-between; }
+.rs-fold > summary::-webkit-details-marker { display: none; }
+.rs-fold > summary::after { content: '+'; color: var(--rs-acc); font-weight: 400; font-size: 1.2rem; line-height: 1; }
+.rs-fold[open] > summary::after { content: '–'; }
+.rs-foldbody { padding: 0 0 12px; font-size: 14px; }
+.rs-foldbody p { margin: 0 0 6px; }
+.rs-prec { margin-top: 8px; border-bottom: 1px solid var(--rs-line); }
+.rs-aff { margin: 28px 0 0; font-size: 13px; color: var(--rs-soft); }
+/* « Comparer les prix » : lien discret dans la page produit */
+.pc-compare-link { display: inline-block; margin: 8px 0 0; font-size: 13px; color: var(--muted, #7A6358); text-decoration: underline; }
+.rs-safety { margin: 12px 0 0; padding: 12px 16px; list-style: none; background: var(--rs-peach); border-radius: 12px; font-size: 14px; }
+.rs-safety li + li { margin-top: 6px; }

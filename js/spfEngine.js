@@ -27,7 +27,7 @@ const SpfEngine = (() => {
   async function load() {
     if (_loaded && (AppState.products.spfCatalog || []).length) return AppState.products.spfCatalog;
     try {
-      const res  = await fetch('data/spfProducts.json?v=1');
+      const res  = await fetch('data/spfProducts.json?v=2');
       const data = await res.json();
       const list = Array.isArray(data) ? data : (data.products || []);
       // Injecter le tag affilié si un buyUrl Amazon est présent
