@@ -39,4 +39,15 @@ check('« Générer une nouvelle routine » : la nouvelle routine est enregistr�
   const src = read('js/questionnaire.js'), seg = src.slice(src.indexOf('RulesEngine.evaluate(answers)'), src.indexOf('RulesEngine.evaluate(answers)') + 2600);
   return seg.includes("if (typeof RoutineSaver !== 'undefined') RoutineSaver.save();") && !seg.includes("getPlan() === 'free' && typeof RoutineSaver");
 })());
+const QQ = vm.runInContext('Questionnaire', ctx);
+const T0 = Date.parse('2026-12-01T10:00:00.000Z');
+ctx.AppState.routine = null;
+check('première routine : l’analyse de « Ma routine actuelle » compte toujours', QQ._analysisIsFresh({ result: {}, savedAt: 1 }) === true);
+ctx.AppState.routine = { ruleApplied: 'R1', generatedAt: '2026-12-01T10:00:00.000Z' };
+vm.runInContext("globalThis.RoutineHistory = { _generatedAt: () => AppState.routine.generatedAt }", ctx);
+check('analyse PLUS ANCIENNE que la routine en cours : ses produits « à garder » ne reviennent pas (la nouvelle routine change vraiment)', QQ._analysisIsFresh({ result: {}, savedAt: T0 - 86400000 }) === false);
+check('analyse refaite APRÈS la routine : elle est utilisée pour la suivante', QQ._analysisIsFresh({ result: {}, savedAt: T0 + 3600000 }) === true);
+check('analyse sans date : jamais ressortie sur une routine existante', QQ._analysisIsFresh({ result: {} }) === false);
+check('l’intégration des produits gardés est bloquée pour une analyse trop ancienne', (() => { const s = read('js/questionnaire.js'); return s.includes('if (!ra || !ra.result || !_analysisIsFresh(ra)) return;'); })());
+ctx.AppState.routine = null;
 done('Questionnaire : actif phare et cernes');

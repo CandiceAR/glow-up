@@ -406,7 +406,8 @@ const Questionnaire = (() => {
     mode = 'skincare';
 
     // Réutiliser « Analyser ma routine » (photo + quiz déjà collectés)
-    const ra    = _loadAnalysisLS();
+    const ra0   = _loadAnalysisLS();
+    const ra    = _analysisIsFresh(ra0) ? ra0 : null;      // analyse plus ancienne que la routine en cours : on ne la ressert pas
     const reuse = !keepAnalysis && !!(ra && (ra.faceAnalysis || ra.quiz));
     if (reuse && ra.faceAnalysis) {
       AppState.face = AppState.face || {};
@@ -1764,12 +1765,23 @@ const Questionnaire = (() => {
 
   // Réintègre les bons produits de « Analyser ma routine » dans la routine générée.
   // Si l'utilisatrice n'a pas fait l'analyse → rien n'est ajouté (routine 100% nouveaux produits).
+  // L'analyse de « Ma routine actuelle » ne sert qu'à la routine qui la SUIT : une analyse plus ancienne que la routine en cours ne ramène plus ses produits « à garder »
+  // (sinon, à chaque nouvelle routine, les mêmes produits gardés revenaient et la routine ne changeait pas). Première routine : l'analyse compte toujours.
+  function _analysisIsFresh(ra) {
+    if (!ra) return false;
+    const r = AppState.routine;
+    if (!r || !r.ruleApplied) return true;
+    let cur = NaN;
+    try { cur = (typeof RoutineHistory !== 'undefined' && RoutineHistory._generatedAt) ? Date.parse(RoutineHistory._generatedAt()) : NaN; } catch (e) {}
+    if (!(cur > 0)) return false;
+    return Number(ra.savedAt) > cur;
+  }
   function _integrateRoutineAnalysisProducts() {
     let ra = AppState.routineAnalysis;
     if (!ra) {
       try { ra = JSON.parse(localStorage.getItem('glow_routine_analysis') || 'null'); AppState.routineAnalysis = ra; } catch (e) {}
     }
-    if (!ra || !ra.result) return;
+    if (!ra || !ra.result || !_analysisIsFresh(ra)) return;
     if (typeof CurrentRoutine === 'undefined' || typeof RoutineVerdict === 'undefined') return;
     // Seuls les produits « Adapté » d'après le verdict de l'analyse sont gardés. On ne se fie PAS à la liste « keepProducts »
     // enregistrée (d'anciennes analyses y avaient mis des produits « Peu adapté ») : on la recalcule depuis les verdicts,
@@ -2227,7 +2239,7 @@ const Questionnaire = (() => {
   }
 
   return {
-    startSkincare, startMakeup,
+    startSkincare, startMakeup, _analysisIsFresh,
     reset, render,
     selectOption, selectMkOption, selectMkMulti,
     onSlider, toggleZone, onTextarea,
