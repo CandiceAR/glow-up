@@ -52,6 +52,10 @@ const RoutineRenderer = (() => {
     return 'data:image/svg+xml,' + encodeURIComponent(svg);
   }
 
+  // ─── Photos : on ne propose pas (quand un autre choix existe) un produit sans vraie photo. Le visuel SPF généré n'est pas une photo. ───
+  function _hasRealPhoto(p) { const u = String((p && p.imageUrl) || '').trim(); return !!u && !/^data:image\/svg/i.test(u); }
+  function _preferPhoto(list) { const w = (list || []).filter(_hasRealPhoto); return w.length ? w : (list || []); }
+
   // ─── SPF : convertir une fiche spfProducts → format carte produit ─
   function _spfAsProduct(p, description) {
     if (!p) return null;
@@ -265,7 +269,7 @@ const RoutineRenderer = (() => {
     let pool = catalog.filter(p => p.active !== false && Flagship.isEyeContour(p) && Flagship.has(p, 'hyaluronic'));
     if (_isPregnantProfile()) { const safe = pool.filter(p => !_pregnancyUnsafe(p)); if (safe.length) pool = safe; }     // ex. crème yeux au rétinal : écartée pendant la grossesse
     if (typeof AgeGuard !== 'undefined') pool = AgeGuard.filter(pool, AgeGuard.age(AppState.questionnaire?.answers));
-    return pool;
+    return _preferPhoto(pool);
   }
   function _pickEyeHA(step, catalog) {
     const pool = _eyeHaPool(catalog);
@@ -328,8 +332,8 @@ const RoutineRenderer = (() => {
     // ── SPF : sélection intelligente via la base SPF dédiée ──
     if (stepType === 'spf') {
       const reco = _spfReco();
-      if (reco?.primary) return _spfAsProduct(reco.primary, reco.reason);
-      // sinon fallback : ancien comportement (catégorie spf du catalogue)
+      if (reco?.primary) { const sp = _spfAsProduct(reco.primary, reco.reason); if (_hasRealPhoto(sp)) return sp; }   // la base SPF n'a pas de photos : on lui préfère un SPF du catalogue qui en a une
+      // sinon : catégorie spf du catalogue (avec photo)
     }
 
     // Skin type : analyse faciale en priorité, sinon questionnaire
@@ -345,6 +349,7 @@ const RoutineRenderer = (() => {
       if (found.length > 0) { pool = found; break; }
     }
     if (!pool.length) return null;
+    pool = _preferPhoto(pool);     // jamais un produit sans photo quand un autre convient
 
     // Actif phare : au moins UN produit qui contient vraiment l'actif (liste d'ingrédients). Aucun dans la catégorie de l'étape → on élargit aux sérums et crèmes ;
     // toujours aucun → on le signale (sources externes) et l'étape reste sans produit plutôt que d'en proposer un qui ne l'a pas.
@@ -352,6 +357,7 @@ const RoutineRenderer = (() => {
       const fid = stepMeta.flagship;
       let strict = pool.filter(p => Flagship.has(p, fid));
       if (!strict.length) strict = catalog.filter(p => ['serum', 'moisturizer'].includes(p.category) && Flagship.has(p, fid));
+      strict = _preferPhoto(strict);
       if (!strict.length) { _flagshipMissing(fid, stepMeta); return null; }
       pool = strict;
     }
@@ -897,7 +903,7 @@ const RoutineRenderer = (() => {
     const cat = (AppState.products && AppState.products.catalog) || [];
     const a = (AppState.questionnaire && AppState.questionnaire.answers) || {};
     const u = _reasonProfile();
-    let pool = cat.filter(p => p.category === 'lipbalm' && p.active !== false);
+    let pool = _preferPhoto(cat.filter(p => p.category === 'lipbalm' && p.active !== false));
     // 1) uniquement ceux étiquetés « lèvres gercées » (repli : tous les baumes si aucun n'est étiqueté)
     const suited = pool.filter(p => (p.concernTags || []).includes('levres_gercees'));
     if (suited.length) pool = suited;
@@ -1559,8 +1565,8 @@ const RoutineRenderer = (() => {
     // SPF : via le moteur SPF (déjà personnalisé)
     if (step.step === 'spf') {
       const reco = _spfReco();
-      return (reco?.alternatives || []).slice(0, 3)
-        .map(p => ({ product: _spfAsProduct(p), reason: _altReason(p, chosen, step) }));
+      const alts = (reco?.alternatives || []).slice(0, 3).map(p => ({ product: _spfAsProduct(p), reason: _altReason(p, chosen, step) })).filter(a => _hasRealPhoto(a.product));
+      if (alts.length) return alts;     // sinon : SPF du catalogue avec photo (ci-dessous)
     }
     const cats    = STEP_TO_CATEGORIES[step.step] || [step.step];
     const catalog = (AppState.products.catalog || []).filter(p => p.routineEligible !== false);
@@ -1573,7 +1579,7 @@ const RoutineRenderer = (() => {
       const clean = pool.filter(p => !misfit.test(p.name || ''));
       if (clean.length) pool = clean;
     }
-    pool = pool.filter(p => p.id !== chosen.id);
+    pool = _preferPhoto(pool.filter(p => p.id !== chosen.id));
     const altReq = _stepRequiredActives(step);
     if (altReq.length) {
       const matching = pool.filter(p => altReq.some(a => _productHasActive(p, a)));
