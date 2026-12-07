@@ -319,6 +319,28 @@ const RoutineRenderer = (() => {
     return true;
   }
 
+  // La routine du soir contient-elle un rétinoïde (rétinol, rétinal…) ? Lu sur les étapes ET sur les produits déjà choisis (liste d'ingrédients).
+  function _soirHasRetinoid() {
+    const soir = (AppState.routine && AppState.routine.soir) || [];
+    if (soir.some(s => s && (s.flagship === 'retinoid' || /r[ée]tin/i.test(String(s.label || '')) || (Array.isArray(s.mustHave) && s.mustHave.some(a => /retin/i.test(a)))))) return true;
+    if ((AppState.questionnaire?.answers || {}).flagshipActive === 'retinoid') return true;
+    return false;
+  }
+  // Profils « à privilégier » d'une fiche produit (champ favorProfiles du catalogue) : un bonus de classement, jamais une exclusion.
+  // { skinTypes:[…], concerns:[…], mature:true, retinoidSupport:true } — plafonné à 60 points (≈ l'écart d'une note de 4,5 à 0 sur 10 points près).
+  function _favorBonus(p, skinType) {
+    const f = p && p.favorProfiles; if (!f) return 0;
+    const a = AppState.questionnaire?.answers || {};
+    const tags = [].concat(a.concerns || [], a.complexes || []);
+    let b = 0;
+    if (skinType && Array.isArray(f.skinTypes) && f.skinTypes.includes(skinType)) b += 20;
+    if (Array.isArray(f.concerns)) b += Math.min(2, tags.filter((t, i) => tags.indexOf(t) === i && f.concerns.includes(t)).length) * 15;
+    if (typeof a.sensitivity === 'number' && a.sensitivity >= 6 && Array.isArray(f.skinTypes) && f.skinTypes.includes('sensible')) b += 10;
+    if (f.mature && /^(40|45|50|55|60)/.test(String(a.ageGroup || ''))) b += 15;
+    if (f.retinoidSupport && _soirHasRetinoid()) b += 25;
+    return Math.min(60, b);
+  }
+
   // ─── Trouver le meilleur produit pour une étape ───────────────
   // excludeIds : Set de product.id déjà utilisés dans la même section (évite les doublons)
   function findBestProductForStep(stepType, excludeIds = null, stepMeta = null) {
@@ -362,6 +384,13 @@ const RoutineRenderer = (() => {
       strict = _preferPhoto(strict);
       if (!strict.length) { _flagshipMissing(fid, stepMeta); return null; }
       pool = strict;
+    }
+
+    // Produits « du soir » (timeOfUse: 'soir' dans le catalogue : crèmes de nuit, sérums au rétinol…) : seulement pour une étape de la routine du SOIR
+    // (les étapes du matin peuvent être des copies, et la crème du petit budget sert matin ET soir : on teste donc l'appartenance au soir). Ne vide jamais le choix.
+    if (!(stepMeta && AppState.routine && (AppState.routine.soir || []).indexOf(stepMeta) >= 0)) {
+      const dayOk = pool.filter(p => p.timeOfUse !== 'soir');
+      if (dayOk.length) pool = dayOk;
     }
 
     // Duo de double nettoyage du soir (baume + mousse) : seulement dans la routine du SOIR, et seulement pour une peau à boutons / points noirs qui le supporte
@@ -472,6 +501,9 @@ const RoutineRenderer = (() => {
       if (p.isFeatured) score += 10;
       if (p.routineBoost) score += Number(p.routineBoost) || 0;   // mise en avant décidée pour une fiche sans note (jamais au-delà d'une note moyenne) : voir routineBoostNote
       if (p.skinTypeTags && skinType && p.skinTypeTags.includes(skinType)) score += 20;
+      const favor = _favorBonus(p, skinType);   // profils « à privilégier » enregistrés dans la fiche produit (favorProfiles)
+      score += favor;
+      p = Object.assign({}, p, { _favor: favor });
       // Bonus fort par actif promis réellement présent (cohérence libellé ↔ produit)
       score += reqActives.filter(a => _has(p, a)).length * 40;
       // Bonus pour les molécules demandées que ce type d'étape peut porter (couvre aussi la routine « essentielle » à petit budget)
@@ -493,6 +525,12 @@ const RoutineRenderer = (() => {
 
     // Choix stable parmi les top-10 (déterministe via le seed de la routine)
     const topN = pool.slice(0, Math.min(10, pool.length));
+    // Un produit dont la fiche désigne CE profil comme prioritaire (favorProfiles, bonus ≥ 45) compte triple dans le tirage ; les autres gardent une chance égale.
+    const w = topN.map(p => (p._favor >= 45 ? 3 : 1)), tot = w.reduce((a, b) => a + b, 0);
+    if (tot > topN.length) {
+      let r = _seededRandom('pick_' + stepType) * tot;
+      for (let i = 0; i < topN.length; i++) { r -= w[i]; if (r < 0) return topN[i]; }
+    }
     return topN[Math.floor(_seededRandom('pick_' + stepType) * topN.length)] || null;
   }
 

@@ -76552,6 +76552,352 @@
       "inciVerificationStatus": "verified",
       "inciMatchNote": "Liste relevée sous le nom « Hylaronic Eye Cream » (faute de frappe du site) : même produit.",
       "imageUrl": "assets/products/m651.jpg"
+    },
+    {
+      "id": "m652",
+      "name": "CeraVe Crème Hydratante Visage (sans SPF) 52ml",
+      "brand": "CeraVe",
+      "category": "moisturizer",
+      "currency": "EUR",
+      "volumeMl": 52,
+      "aliases": [
+        "CeraVe Facial Moisturising Lotion",
+        "CeraVe Facial Moisturizing Lotion",
+        "CeraVe PM Facial Moisturizing Lotion",
+        "CeraVe Crème Hydratante Visage",
+        "CeraVe Crème Hydratante Visage 52ml",
+        "CeraVe Lotion Hydratante Visage",
+        "CeraVe Crème de nuit hydratante"
+      ],
+      "description": "Crème hydratante visage sans SPF, texture légère, à l'acide hyaluronique, aux 3 céramides essentiels (NP, AP, EOP), à la niacinamide et au cholestérol. Hydrate, repulpe et renforce la barrière cutanée. Sans parfum, sans alcool dénaturé. Proposée comme crème de nuit.",
+      "routineRole": "night_cream",
+      "timeOfUse": "soir",
+      "texture": "légère",
+      "freeFrom": [
+        "parfum",
+        "alcool dénaturé"
+      ],
+      "priceTier": "accessible",
+      "keyActives": [
+        {
+          "name": "Acide hyaluronique",
+          "inci": [
+            "Sodium Hyaluronate"
+          ],
+          "benefit": "Hydratation et effet repulpant."
+        },
+        {
+          "name": "3 céramides (NP, AP, EOP)",
+          "inci": [
+            "Ceramide NP",
+            "Ceramide AP",
+            "Ceramide EOP"
+          ],
+          "benefit": "Restaure et renforce la barrière cutanée."
+        },
+        {
+          "name": "Niacinamide",
+          "inci": [
+            "Niacinamide"
+          ],
+          "benefit": "Apaise et renforce la barrière cutanée."
+        },
+        {
+          "name": "Glycérine",
+          "inci": [
+            "Glycerin"
+          ],
+          "benefit": "Maintient l'hydratation."
+        },
+        {
+          "name": "Cholestérol",
+          "inci": [
+            "Cholesterol"
+          ],
+          "benefit": "Soutient la barrière lipidique."
+        }
+      ],
+      "favorProfiles": {
+        "skinTypes": [
+          "seche",
+          "sensible"
+        ],
+        "concerns": [
+          "secheresse",
+          "deshydratation",
+          "rougeurs",
+          "rides",
+          "fermete"
+        ],
+        "mature": true,
+        "retinoidSupport": true,
+        "note": "Peaux sèches et déshydratées ; sensibles, fines et fragiles ; barrière cutanée altérée ; tiraillements ; peaux matures (hydratation + réparation) ; personnes sous rétinol ou rétinal (soutien de la barrière)."
+      },
+      "concernTags": [
+        "hydratation",
+        "secheresse",
+        "deshydratation",
+        "barriere",
+        "sensibilite",
+        "rougeurs",
+        "anti_age"
+      ],
+      "ingredientTags": [
+        "hyaluronique",
+        "ceramides",
+        "niacinamide",
+        "glycerine",
+        "cholesterol"
+      ],
+      "skinTypeTags": [
+        "seche",
+        "sensible",
+        "normale",
+        "mixte"
+      ],
+      "active": true,
+      "inciRaw": "Aqua/Water, Glycerin, Caprylic/Capric Triglyceride, Niacinamide, Cetearyl Alcohol, Potassium Phosphate, Ceramide NP, Ceramide AP, Ceramide EOP, Carbomer, Dimethicone, Ceteareth-20, Behentrimonium Methosulfate, Sodium Lauroyl Lactylate, Sodium Hyaluronate, Cholesterol, Phenoxyethanol, Disodium EDTA, Dipotassium Phosphate, Caprylyl Glycol, Phytosphingosine, Xanthan Gum, Polyglyceryl-3 Diisostearate, Ethylhexylglycerin",
+      "inciNormalized": [
+        "aqua/water",
+        "glycerin",
+        "caprylic/capric triglyceride",
+        "niacinamide",
+        "cetearyl alcohol",
+        "potassium phosphate",
+        "ceramide np",
+        "ceramide ap",
+        "ceramide eop",
+        "carbomer",
+        "dimethicone",
+        "ceteareth-20",
+        "behentrimonium methosulfate",
+        "sodium lauroyl lactylate",
+        "sodium hyaluronate",
+        "cholesterol",
+        "phenoxyethanol",
+        "disodium edta",
+        "dipotassium phosphate",
+        "caprylyl glycol",
+        "phytosphingosine",
+        "xanthan gum",
+        "polyglyceryl-3 diisostearate",
+        "ethylhexylglycerin"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua/Water",
+          "normalized": "aqua/water",
+          "position": 1,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 2,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylic/Capric Triglyceride",
+          "normalized": "caprylic/capric triglyceride",
+          "position": 3,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Niacinamide",
+          "normalized": "niacinamide",
+          "position": 4,
+          "family": "niacinamide",
+          "function": "vitamine B3",
+          "isActive": true
+        },
+        {
+          "inci": "Cetearyl Alcohol",
+          "normalized": "cetearyl alcohol",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Potassium Phosphate",
+          "normalized": "potassium phosphate",
+          "position": 6,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Ceramide NP",
+          "normalized": "ceramide np",
+          "position": 7,
+          "family": "ceramide",
+          "function": "barrière",
+          "isActive": true
+        },
+        {
+          "inci": "Ceramide AP",
+          "normalized": "ceramide ap",
+          "position": 8,
+          "family": "ceramide",
+          "function": "barrière",
+          "isActive": true
+        },
+        {
+          "inci": "Ceramide EOP",
+          "normalized": "ceramide eop",
+          "position": 9,
+          "family": "ceramide",
+          "function": "barrière",
+          "isActive": true
+        },
+        {
+          "inci": "Carbomer",
+          "normalized": "carbomer",
+          "position": 10,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 11,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Ceteareth-20",
+          "normalized": "ceteareth-20",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Behentrimonium Methosulfate",
+          "normalized": "behentrimonium methosulfate",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Lauroyl Lactylate",
+          "normalized": "sodium lauroyl lactylate",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hyaluronate",
+          "normalized": "sodium hyaluronate",
+          "position": 15,
+          "family": "ha",
+          "function": "humectant",
+          "isActive": true
+        },
+        {
+          "inci": "Cholesterol",
+          "normalized": "cholesterol",
+          "position": 16,
+          "family": "lipid",
+          "function": "barrière",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 17,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Disodium EDTA",
+          "normalized": "disodium edta",
+          "position": 18,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Dipotassium Phosphate",
+          "normalized": "dipotassium phosphate",
+          "position": 19,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Caprylyl Glycol",
+          "normalized": "caprylyl glycol",
+          "position": 20,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Phytosphingosine",
+          "normalized": "phytosphingosine",
+          "position": 21,
+          "family": "ceramide",
+          "function": "barrière",
+          "isActive": true
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 22,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Polyglyceryl-3 Diisostearate",
+          "normalized": "polyglyceryl-3 diisostearate",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexylglycerin",
+          "normalized": "ethylhexylglycerin",
+          "position": 24,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Niacinamide",
+        "Ceramide NP",
+        "Ceramide AP",
+        "Ceramide EOP",
+        "Sodium Hyaluronate",
+        "Phytosphingosine"
+      ],
+      "inciSourceUrl": "https://incidecoder.com/products/cerave-facial-moisturising-lotion-9",
+      "inciSourceKind": "incidecoder",
+      "inciSourceNote": "Même liste (24 ingrédients, même ordre) sur deux fiches INCIDecoder (cerave-facial-moisturising-lotion-9 et cerave-pm-facial-moisturizing-lotion) le 7/12/2026 : à comparer avec l'emballage.",
+      "inciLastVerifiedAt": "2026-12-07",
+      "inciVerificationStatus": "verified",
+      "dupeEligible": true,
+      "needsReview": true,
+      "needsReviewReason": "Prix et lien Amazon à fournir par Candice.",
+      "curatedBy": "cerave-creme-nuit-2026-12-07",
+      "curatedAt": "2026-12-07",
+      "imageUrl": "assets/products/m652.webp",
+      "routineBoost": 43,
+      "routineBoostNote": "Demande de Candice du 7/12/2026 (crème de nuit à privilégier pour certains profils) : équivaut à une note moyenne (4,3) pour le classement ; aucune note affichée."
     }
   ]
 }
