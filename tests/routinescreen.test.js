@@ -140,7 +140,8 @@ const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&am
   const sizes = [...blk.matchAll(/font-size:\s*([\d.]+)px/g)].map(m => +m[1]);
   check('polices Instrument Serif + Inter chargées, couleurs de la charte', /Instrument\+Serif/.test(read('index.html')) && /Inter:wght/.test(read('index.html')) && ['#FFFCF8', '#F3ECE2', '#3A2822', '#C4553F', '#C9A98A', '#EECCB3'].every(c => blk.includes(c)));
   check('texte minimum 13 px dans tout le nouvel écran (' + sizes.length + ' tailles contrôlées)', sizes.length > 10 && sizes.every(s => s >= 13), String(sizes.filter(s => s < 13)));
-  check('l’actif en grand : Inter gras, droit (lisible), terracotta', /\.rs-active\s*\{[^}]*'Inter'[^}]*font-style: normal[^}]*font-weight: 700[^}]*2\.6rem/.test(blk.replace(/\n/g, ' ')) && /\.rs-active[^}]*color: var\(--rs-acc\)/.test(blk.replace(/\n/g, ' ')));
+  check('l’actif en titre de fiche : Inter gras, droit, 26 px, couleur du texte (lisible)', /\.rs-active\s*\{[^}]*'Inter'[^}]*font-style: normal[^}]*font-weight: 700[^}]*font-size: 26px[^}]*color: var\(--rs-ink\)/.test(blk.replace(/\n/g, ' ')));
+  check('un seul orange, réservé au bouton principal et à l’actif phare (#E8742C)', /--rs-cta: #E8742C/.test(blk) && /\.rs-btn\s*\{[^}]*background: var\(--rs-cta\)/.test(blk.replace(/\n/g, ' ')) && /\.rs-chip--phare\s*\{[^}]*background: var\(--rs-cta\)/.test(blk.replace(/\n/g, ' ')));
   check('« Lien affilié » : l’écran de routine est exclu des mentions par bouton', /data-aff-skip/.test(read('js/affiliateNote.js')) && all.every(h => /data-aff-skip/.test(h)));
   done('Écran routine refondu');
 })().catch(e => { console.log('ÉCHEC  exception :', e && e.stack || e); process.exit(1); });

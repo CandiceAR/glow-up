@@ -72,8 +72,8 @@ const RoutineScreen = (() => {
     if (!(full && full.total > 0)) return '';
     const plur = n => n + ' produit' + (n > 1 ? 's' : '');
     return `<section class="rs-budget" aria-label="Budget">
-      ${essential && essential.total > 0 ? `<div class="rs-b-row"><span>L’essentiel <em>· ${plur(essential.count)}</em></span><strong>${eur(essential.total)}</strong></div>` : ''}
-      <div class="rs-b-row"><span>Routine complète <em>· ${plur(full.count)}</em></span><strong>${eur(full.total)}</strong></div>
+      ${essential && essential.total > 0 ? `<div class="rs-b-row"><span class="rs-b-name">L’essentiel</span><strong>${eur(essential.total)}</strong><em>${plur(essential.count)}</em></div>` : ''}
+      <div class="rs-b-row"><span class="rs-b-name">Routine complète</span><strong>${eur(full.total)}</strong><em>${plur(full.count)}</em></div>
     </section>`;
   }
 
@@ -83,8 +83,9 @@ const RoutineScreen = (() => {
     let name = String(p.name || '');
     if (brand && name.toLowerCase().indexOf(brand.toLowerCase()) === 0) name = name.slice(brand.length).replace(/^[\s\-–:]+/, '') || name;   // la marque n'est pas répétée dans le nom
     const img = p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '';
-    const meta = [p.rating ? '★ ' + String(p.rating).replace('.', ',') : '', p.price != null ? eur(p.price) : ''].filter(Boolean).join(' · ');
-    return `<div class="rs-product"><span class="rs-pimg">${img}</span><span class="rs-ptxt"><span class="rs-pbrand">${esc(brand)}</span><span class="rs-pname">${esc(name)}</span>${meta ? `<span class="rs-pmeta">${meta}</span>` : ''}</span></div>`;
+    const meta = p.rating ? '★ ' + String(p.rating).replace('.', ',') : '';
+    const price = p.price != null ? `<span class="rs-pprice">${eur(p.price)}</span>` : '';
+    return `<div class="rs-product"><span class="rs-pimg">${img}</span><span class="rs-ptxt"><span class="rs-pbrand">${esc(brand)}</span><span class="rs-pname">${esc(name)}</span>${meta ? `<span class="rs-pmeta">${meta}</span>` : ''}</span>${price}</div>`;
   }
   function dupeLine(d) {
     if (!d || !d.dupe || !(d.savings > 0)) return '';
@@ -113,12 +114,10 @@ const RoutineScreen = (() => {
       <p class="rs-eyebrow">${esc(eyebrow)}</p>
       <h3 class="rs-active">${esc(act.fr)}</h3>
       ${act.benefit ? `<p class="rs-benefit">${esc(act.benefit)}</p>` : ''}
-      ${others}${retinolPill}
       <p class="rs-foryou">${esc(s ? s.forYou(act.id, answers(), st) : '')}</p>
+      ${others}${retinolPill}
       ${o.replaced ? `<p class="rs-note">À la place de ton <strong>${esc((o.replaced.brand ? o.replaced.brand + ' ' : '') + o.replaced.name)}</strong></p>` : ''}
-      ${prod}
-      ${o.product && !o.kept ? dupeLine(o.dupe) : ''}
-      ${btn}
+      <div class="rs-buy">${prod}${btn}${o.product && !o.kept ? dupeLine(o.dupe) : ''}</div>
       ${o.applyHtml ? `<details class="rs-fold"><summary>Comment l’appliquer</summary><div class="rs-foldbody">${o.applyHtml}</div></details>` : ''}
       ${o.altsHtml ? `<details class="rs-fold"><summary>Autres produits avec le même actif</summary><div class="rs-foldbody rs-alts">${o.altsHtml}</div></details>` : ''}
     </article>`;
