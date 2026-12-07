@@ -611,7 +611,11 @@ const RoutineAnalyzer = (() => {
   };
   const ACT = { keep: '✅', replace: '🔄', add: '➕' };
 
-  function _pName(ref) { const p = S.products[ref]; return p ? ((p.brand ? p.brand + ' ' : '') + p.name) : `produit ${ref + 1}`; }
+  function _pName(ref) {
+    const p = S.products[ref]; if (!p) return `produit ${ref + 1}`;
+    const b = String(p.brand || '').trim(), n = String(p.name || '');
+    return (b && n.toLowerCase().indexOf(b.toLowerCase()) !== 0 ? b + ' ' : '') + n;   // la marque n'est pas répétée si le nom commence déjà par elle
+  }
 
   function _scoreColor(s) { return s >= 80 ? 'var(--success)' : s >= 55 ? 'var(--orange)' : 'var(--error)'; }
 
@@ -736,6 +740,53 @@ const RoutineAnalyzer = (() => {
       </div>`;
   }
 
+  // ── « L'actif manquant » (lib/missingActive.js) : lu dans la LISTE D'INGRÉDIENTS de la fiche catalogue ; rien si la fiche n'en a pas ──
+  const _esc = t => String(t == null ? '' : t).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function _catalogFor(e) {
+    if (!e) return null;
+    const byId = _catProd(e); if (byId) return byId;
+    const cat = AppState.products.catalog || [];
+    return (typeof RoutineVerdict !== 'undefined') ? (cat.find(x => RoutineVerdict.same(x, { brand: e.brand, name: e.name })) || null) : null;
+  }
+  function _missingActiveFor(ref) {
+    if (typeof MissingActive === 'undefined') return null;
+    const prod = _catalogFor(S.products[ref]); if (!prod) return null;
+    const routineHasSpf = S.products.some(e => { const c = _catalogFor(e); return c ? MissingActive.hasSpf(c) : ['spf', 'sunscreen'].includes(e.category); });
+    try {
+      return MissingActive.analyze(prod, {
+        answers: AppState.questionnaire?.answers || {}, moment: S.moment || null, catalog: AppState.products.catalog || [], routineHasSpf,
+        ageFilter: (typeof AgeGuard !== 'undefined') ? (list => AgeGuard.filter(list, AgeGuard.age(AppState.questionnaire?.answers))) : null
+      });
+    } catch (e) { return null; }
+  }
+  function _missingActiveBlock(ref) {
+    const m = _missingActiveFor(ref);
+    if (!m) return '';
+    if (m.status === 'complete') return `<p class="ra-miss-ok">✓ ${_esc(m.message)}</p>`;
+    if (m.status !== 'partial') return '';
+    const a = m.alternative;
+    const altHtml = a ? `
+        <div class="ra-miss-alt">
+          <p class="ra-miss-alt-h">Avec ${_esc(MissingActive.MISS[m.top])} en plus</p>
+          <div class="ra-miss-prod">
+            ${a.imageUrl ? `<img src="${_esc(a.imageUrl)}" class="ra-miss-img" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}
+            <div class="ra-miss-info">
+              <span class="ra-miss-brand">${_esc(a.brand || '')}</span>
+              <span class="ra-miss-name">${_esc(a.name || '')}</span>
+              <span class="ra-miss-meta">${[a.price != null ? Number(a.price).toFixed(2).replace('.', ',') + ' €' : '', a.volumeMl ? a.volumeMl + ' ml' : ''].filter(Boolean).join(' · ')}</span>
+            </div>
+          </div>
+          ${m.highlights.length ? `<ul class="ra-miss-list">${m.highlights.map(h => `<li>✓ ${_esc(h)}</li>`).join('')}</ul>` : ''}
+          ${(typeof ProductCatalog !== 'undefined' && ProductCatalog.openProductModal) ? `<button type="button" class="ra-miss-btn" onclick="ProductCatalog.openProductModal('${_esc(a.id)}')">Voir le produit</button>` : ''}
+          ${m.spfNote ? `<p class="ra-miss-spf">☀️ ${_esc(m.spfNote)}</p>` : ''}
+        </div>` : '';
+    return `<div class="ra-miss">
+        <p class="ra-miss-msg"><strong>${_esc(m.message)}</strong> ${_esc(m.why)}</p>
+        ${altHtml}
+        <p class="ra-miss-keep">Ton produit reste dans ta routine, à toi de choisir.</p>
+      </div>`;
+  }
+
   function _renderDetail(r) {
     // Cartes produit
     const cards = (r.products || []).map(p => {
@@ -753,6 +804,7 @@ const RoutineAnalyzer = (() => {
           ${p.problemIngredients?.length ? `<div class="ra-ing"><span class="ra-ing-h ra-ing-bad">À surveiller</span>${p.problemIngredients.map(x => `<span class="ra-tag ra-tag-bad">${x}</span>`).join('')}</div>` : ''}
           ${p.redundantWith != null ? `<p class="ra-pcard-note">🔁 Fait doublon avec <strong>${_pName(p.redundantWith)}</strong></p>` : ''}
           ${p.missingNote ? `<p class="ra-pcard-note">➕ ${p.missingNote}</p>` : ''}
+          ${p.verdict === 'discouraged' ? '' : _missingActiveBlock(p.ref)}
         </div>`;
     }).join('');
 

@@ -32,7 +32,7 @@
     firmness:     { primary: ['retinoid', 'peptides'],                            secondary: ['vitamin_c', 'niacinamide'] },
     radiance:     { primary: ['vitamin_c'],                                       secondary: ['niacinamide', 'glycolic_acid', 'lactic_acid'] },
     pigmentation: { primary: ['vitamin_c', 'niacinamide', 'azelaic_acid', 'tranexamic_acid'], secondary: ['glycolic_acid'] },
-    dehydration:  { primary: ['hyaluronic_acid', 'glycerin'],                     secondary: ['panthenol', 'beta_glucan'] },
+    dehydration:  { primary: ['hyaluronic_acid', 'ceramides', 'glycerin'],        secondary: ['panthenol', 'beta_glucan'] },   // céramides : ils retiennent l'eau (décision de Candice, 7/12/2026)
     dryness:      { primary: ['ceramides', 'squalane', 'cholesterol', 'fatty_acids'], secondary: ['panthenol'] },
     redness:      { primary: ['panthenol', 'centella'],                           secondary: ['beta_glucan', 'ectoine', 'niacinamide'] },
     pores:        { primary: ['niacinamide', 'salicylic_acid'],                   secondary: ['retinoid', 'glycolic_acid'] },
@@ -162,7 +162,7 @@
   }
 
   const API = {
-    CONCERNS, RULES, ACTIVE_LABEL,
+    CONCERNS, RULES, ACTIVE_LABEL, ACTIVE_RE,
     scoreProductForConcern, rankForConcern, concernsCovered, concernsForTags, detectActives, hasActive,
     concern: k => CONCERNS.find(c => c.key === k) || null,
   };

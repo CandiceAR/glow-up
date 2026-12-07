@@ -59258,7 +59258,290 @@
         "seche",
         "mixte"
       ],
-      "description": "Soin de jour Eucerin Hyaluron-Filler + Elasticity SPF30 — comble les rides, améliore l’élasticité et atténue les taches. Peaux matures. Protection solaire intégrée (geste anti-âge n°1)."
+      "description": "Soin de jour Eucerin Hyaluron-Filler + Elasticity SPF30 — comble les rides, améliore l’élasticité et atténue les taches. Peaux matures. Protection solaire intégrée (geste anti-âge n°1).",
+      "inciRaw": "Aqua, Glycerin, Alcohol Denat, C12-15 Alkyl Benzoate, Butyl Methoxydibenzoylmethane, Butylene Glycol Dicaprylate/Dicaprate, Ethylhexyl Salicylate, Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine, Cetearyl Alcohol, Dibutyl Adipate, Ethylhexyl Triazone, Phenylbenzimidazole Sulfonic Acid, Tapioca Starch, Behenyl Alcohol, Silybum Marianum Seed Oil, Sodium Hyaluronate, Arctium Lappa Fruit Extract, Glyceryl Stearate, Sodium Stearoyl Glutamate, Xanthan Gum, Acrylates/C10-30 Alkyl Acrylate Crosspolymer, Carbomer, Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate, Trisodium EDTA, Sodium Chloride, Sodium Hydroxide, Dimethicone, Ethylhexylglycerin, Phenoxyethanol, Parfum",
+      "inciNormalized": [
+        "aqua",
+        "glycerin",
+        "alcohol denat",
+        "c12-15 alkyl benzoate",
+        "butyl methoxydibenzoylmethane",
+        "butylene glycol dicaprylate/dicaprate",
+        "ethylhexyl salicylate",
+        "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+        "cetearyl alcohol",
+        "dibutyl adipate",
+        "ethylhexyl triazone",
+        "phenylbenzimidazole sulfonic acid",
+        "tapioca starch",
+        "behenyl alcohol",
+        "silybum marianum seed oil",
+        "sodium hyaluronate",
+        "arctium lappa fruit extract",
+        "glyceryl stearate",
+        "sodium stearoyl glutamate",
+        "xanthan gum",
+        "acrylates/c10-30 alkyl acrylate crosspolymer",
+        "carbomer",
+        "pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate",
+        "trisodium edta",
+        "sodium chloride",
+        "sodium hydroxide",
+        "dimethicone",
+        "ethylhexylglycerin",
+        "phenoxyethanol",
+        "parfum"
+      ],
+      "inciStructured": [
+        {
+          "inci": "Aqua",
+          "normalized": "aqua",
+          "position": 1,
+          "family": "solvant",
+          "function": "solvant",
+          "isActive": false
+        },
+        {
+          "inci": "Glycerin",
+          "normalized": "glycerin",
+          "position": 2,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Alcohol Denat",
+          "normalized": "alcohol denat",
+          "position": 3,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "C12-15 Alkyl Benzoate",
+          "normalized": "c12-15 alkyl benzoate",
+          "position": 4,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butyl Methoxydibenzoylmethane",
+          "normalized": "butyl methoxydibenzoylmethane",
+          "position": 5,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Butylene Glycol Dicaprylate/Dicaprate",
+          "normalized": "butylene glycol dicaprylate/dicaprate",
+          "position": 6,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Salicylate",
+          "normalized": "ethylhexyl salicylate",
+          "position": 7,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Bis-Ethylhexyloxyphenol Methoxyphenyl Triazine",
+          "normalized": "bis-ethylhexyloxyphenol methoxyphenyl triazine",
+          "position": 8,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Cetearyl Alcohol",
+          "normalized": "cetearyl alcohol",
+          "position": 9,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Dibutyl Adipate",
+          "normalized": "dibutyl adipate",
+          "position": 10,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexyl Triazone",
+          "normalized": "ethylhexyl triazone",
+          "position": 11,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Phenylbenzimidazole Sulfonic Acid",
+          "normalized": "phenylbenzimidazole sulfonic acid",
+          "position": 12,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Tapioca Starch",
+          "normalized": "tapioca starch",
+          "position": 13,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Behenyl Alcohol",
+          "normalized": "behenyl alcohol",
+          "position": 14,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Silybum Marianum Seed Oil",
+          "normalized": "silybum marianum seed oil",
+          "position": 15,
+          "family": "emollient",
+          "function": "émollient",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hyaluronate",
+          "normalized": "sodium hyaluronate",
+          "position": 16,
+          "family": "ha",
+          "function": "humectant",
+          "isActive": true
+        },
+        {
+          "inci": "Arctium Lappa Fruit Extract",
+          "normalized": "arctium lappa fruit extract",
+          "position": 17,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Glyceryl Stearate",
+          "normalized": "glyceryl stearate",
+          "position": 18,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Stearoyl Glutamate",
+          "normalized": "sodium stearoyl glutamate",
+          "position": 19,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Xanthan Gum",
+          "normalized": "xanthan gum",
+          "position": 20,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Acrylates/C10-30 Alkyl Acrylate Crosspolymer",
+          "normalized": "acrylates/c10-30 alkyl acrylate crosspolymer",
+          "position": 21,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Carbomer",
+          "normalized": "carbomer",
+          "position": 22,
+          "family": "texture",
+          "function": "texture",
+          "isActive": false
+        },
+        {
+          "inci": "Pentaerythrityl Tetra-Di-T-Butyl Hydroxyhydrocinnamate",
+          "normalized": "pentaerythrityl tetra-di-t-butyl hydroxyhydrocinnamate",
+          "position": 23,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Trisodium EDTA",
+          "normalized": "trisodium edta",
+          "position": 24,
+          "family": "chelator",
+          "function": "stabilisant",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Chloride",
+          "normalized": "sodium chloride",
+          "position": 25,
+          "family": "",
+          "function": "",
+          "isActive": false
+        },
+        {
+          "inci": "Sodium Hydroxide",
+          "normalized": "sodium hydroxide",
+          "position": 26,
+          "family": "ph",
+          "function": "pH",
+          "isActive": false
+        },
+        {
+          "inci": "Dimethicone",
+          "normalized": "dimethicone",
+          "position": 27,
+          "family": "occlusive",
+          "function": "occlusif",
+          "isActive": false
+        },
+        {
+          "inci": "Ethylhexylglycerin",
+          "normalized": "ethylhexylglycerin",
+          "position": 28,
+          "family": "humectant",
+          "function": "humectant",
+          "isActive": false
+        },
+        {
+          "inci": "Phenoxyethanol",
+          "normalized": "phenoxyethanol",
+          "position": 29,
+          "family": "preservative",
+          "function": "conservateur",
+          "isActive": false
+        },
+        {
+          "inci": "Parfum",
+          "normalized": "parfum",
+          "position": 30,
+          "family": "fragrance",
+          "function": "parfum",
+          "isActive": false
+        }
+      ],
+      "actives": [
+        "Sodium Hyaluronate"
+      ],
+      "inciSourceUrl": "https://incidecoder.com/products/eucerin-hyaluron-filler-elasticity-day-spf-30",
+      "inciSourceKind": "incidecoder",
+      "inciSourceNote": "Une seule source (INCIDecoder, 7/12/2026) : à comparer avec l'emballage.",
+      "inciLastVerifiedAt": "2026-12-07",
+      "inciVerificationStatus": "verified"
     },
     {
       "imageUrl": "",
