@@ -136,7 +136,8 @@ module.exports = async (req, res) => {
     if (!apiKey) return res.status(503).json({ error: 'ANTHROPIC_API_KEY manquante' });
     const G = await AI.guard(req, res, 'inciPhoto', { ai: true, auth: true });
     if (!G) return;
-    if (_quotaBlocked(res, await AI.quotaStatus(G.user.uid, G.cfg, searchId))) return;
+    // « Analyser ma routine » (from: 'routine') ne consomme pas le quota de dupes, comme le mode « scan » : la photo reste limitée par IP et par le plafond de coût du jour.
+    if (body.from !== 'routine' && _quotaBlocked(res, await AI.quotaStatus(G.user.uid, G.cfg, searchId))) return;
     try {
       const out = await readPhoto(body.photo, apiKey);
       if (out.error) return res.status(out.status).json({ error: out.error });

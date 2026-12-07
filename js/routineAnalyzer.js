@@ -104,6 +104,7 @@ const RoutineAnalyzer = (() => {
           <button class="btn btn-dark" onclick="RoutineAnalyzer.toStep2()">Continuer →</button>
         </div>
         <input type="file" id="raProdPhoto" accept="image/*" style="display:none" onchange="RoutineAnalyzer.onProductPhoto(this)">
+        <input type="file" id="raInciPhoto" accept="image/*" style="display:none" onchange="RoutineAnalyzer.onInciPhoto(this)">
       </div>`;
   }
 
@@ -123,7 +124,8 @@ const RoutineAnalyzer = (() => {
         ${img ? `<img src="${img}" class="ra-item-img" alt="" loading="lazy" onerror="this.style.display='none'">` : '<div class="ra-item-img ra-item-noimg">🧴</div>'}
         <div class="ra-item-main">
           <span class="ra-item-cat">${_catLabel(e.category)}</span>
-          <span class="ra-item-name">${e.brand ? e.brand + ' ' : ''}${e.name}</span>
+          <span class="ra-item-name">${(e.brand && String(e.name || '').toLowerCase().indexOf(String(e.brand).toLowerCase()) !== 0) ? e.brand + ' ' : ''}${e.name}</span>
+          ${_compoLine(e)}
         </div>
         <button type="button" class="ra-remove" onclick="RoutineAnalyzer.removeProduct('${e._key}')">×</button>
       </div>`;
@@ -131,6 +133,93 @@ const RoutineAnalyzer = (() => {
   }
 
   function _catLabel(c) { return (typeof CurrentRoutine !== 'undefined') ? CurrentRoutine.catLabel(c) : c; }
+
+  // ─── Composition de chaque produit ajouté : trouvée TOUTE SEULE, par trois filets dans l'ordre ───
+  //  1) la fiche du catalogue (liste d'ingrédients vérifiée) ; 2) la recherche automatique (/api/inci, mode « scan » : bases ouvertes puis web vérifié,
+  //  gardée en mémoire côté serveur) ; 3) la photo de la liste d'ingrédients au dos du produit (/api/inci, mode « photo »). Jamais rien de deviné à partir du nom.
+  //  e.compo = { state: 'loading' | 'ok' | 'none', list: [...], via: 'catalogue' | 'web' | 'photo', reason }
+  const _VIA = { catalogue: 'fiche vérifiée par Glow Up', web: 'composition trouvée en ligne', photo: 'lue sur ta photo' };
+  async function _raPost(path, payload, timeoutMs) {
+    const controller = new AbortController(), tid = setTimeout(() => controller.abort(), timeoutMs || 30000);
+    try {
+      const u = (typeof firebase !== 'undefined') && firebase.auth && firebase.auth().currentUser;
+      const idToken = u ? await u.getIdToken() : null;
+      if (!idToken) return { status: 401, ok: false, data: null };
+      const resp = await fetch(apiUrl(path), { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(Object.assign({}, payload, { idToken })), signal: controller.signal });
+      return { status: resp.status, ok: resp.ok, data: await resp.json().catch(() => null) };
+    } catch (e) { return { status: 0, ok: false, data: null }; }
+    finally { clearTimeout(tid); }
+  }
+  function _catalogInci(e) {
+    const c = _catalogFor(e);
+    if (!c || typeof MissingActive === 'undefined' || !MissingActive.hasInci(c)) return null;
+    return (Array.isArray(c.inciNormalized) && c.inciNormalized.length >= 5) ? c.inciNormalized : String(c.inciRaw || '').split(',').map(s => s.trim()).filter(Boolean);
+  }
+  function _resolveCompo(e) {
+    if (!e) return Promise.resolve();
+    const own = _catalogInci(e);
+    if (own) { e.compo = { state: 'ok', list: own, via: 'catalogue' }; return Promise.resolve(); }
+    e.compo = { state: 'loading' };
+    e._compoP = (async () => {
+      const r = await _raPost('/api/inci', { mode: 'scan', brand: e.brand || '', name: e.name || '' }, 45000);
+      const d = r.ok && r.data;
+      if (d && d.found && Array.isArray(d.inciList) && d.inciList.length >= 8) e.compo = { state: 'ok', list: d.inciList.slice(0, 80), via: 'web' };
+      else e.compo = { state: 'none', reason: r.status === 401 ? 'login' : (r.status === 429 ? 'limit' : 'notfound') };
+      if (S.products.indexOf(e) >= 0 && S.view === 'products') _refreshList();
+    })();
+    return e._compoP;
+  }
+  // La fiche servant à lire les actifs : celle du catalogue si elle a sa liste, sinon le produit avec la composition trouvée
+  function _productFor(e) {
+    if (!e) return null;
+    const c = _catalogFor(e);
+    if (c && typeof MissingActive !== 'undefined' && MissingActive.hasInci(c)) return c;
+    if (e.compo && e.compo.state === 'ok' && Array.isArray(e.compo.list))
+      return Object.assign({}, c || {}, { id: (c && c.id) || e.id || e._key, brand: e.brand || (c && c.brand) || '', name: e.name || (c && c.name) || '', category: e.category || (c && c.category) || 'other',
+        inciNormalized: e.compo.list.map(x => String(x).toLowerCase()), inciRaw: e.compo.list.join(', ') });
+    return c || { id: e.id || e._key, brand: e.brand || '', name: e.name || '', category: e.category || 'other' };
+  }
+  function _compoLine(e) {
+    const k = e.compo; if (!k || typeof MissingActive === 'undefined') return '';
+    if (k.state === 'loading') return '<span class="ra-compo ra-compo--load"><span class="ra-mini-spin"></span> Glow Up lit sa composition…</span>';
+    if (k.state === 'ok') {
+      const p = _productFor(e), acts = MissingActive.activesOf(p).slice(0, 5);
+      return `<span class="ra-compo ra-compo--ok"><strong>${MissingActive.inciCount(p)} ingrédients lus</strong> · ${_VIA[k.via] || ''}</span>
+          ${acts.length ? `<span class="ra-compo-chips">${acts.map(a => `<span class="ra-compo-chip">✓ ${_esc(a.label)}</span>`).join('')}</span>` : ''}`;
+    }
+    if (k.reason === 'login') return `<span class="ra-compo ra-compo--none">Connecte-toi pour que Glow Up lise sa composition.</span>
+          <button type="button" class="ra-compo-btn" onclick="RoutineAnalyzer.loginForCompo()">Me connecter</button>`;
+    return `<span class="ra-compo ra-compo--none">Composition pas encore connue : retourne ton produit.</span>
+          <button type="button" class="ra-compo-btn" onclick="RoutineAnalyzer.pickInciPhoto('${e._key}')">📷 Photographier la liste d’ingrédients</button>`;
+  }
+  function loginForCompo() {
+    if (typeof openAuthModal === 'function') openAuthModal('login', () => { S.products.forEach(e => { if (e.compo && e.compo.state === 'none') _resolveCompo(e); }); _refreshList(); });
+  }
+  // 3e filet : la liste d'ingrédients photographiée au dos du produit (recopiée mot pour mot par le serveur ; illisible = rien)
+  function pickInciPhoto(key) { S._inciKey = key; document.getElementById('raInciPhoto')?.click(); }
+  function onInciPhoto(input) {
+    const file = input.files?.[0]; input.value = '';
+    const e = S.products.find(x => x._key === S._inciKey);
+    if (!file || !e) return;
+    const reader = new FileReader();
+    reader.onload = async ev => {
+      if (typeof AIConsent !== 'undefined' && !(await AIConsent.ensure())) { showToast('Photo non envoyée', 'info', 3000); return; }
+      const photo = await _compress(ev.target.result);
+      const before = e.compo;
+      e.compo = { state: 'loading' }; _refreshList();
+      const r = await _raPost('/api/inci', { mode: 'photo', from: 'routine', photo }, 40000);
+      const d = r.ok && r.data;
+      if (d && d.found && Array.isArray(d.inciList) && d.inciList.length >= 5) {
+        e.compo = { state: 'ok', list: d.inciList.slice(0, 80), via: 'photo' };
+        showToast('✓ Composition lue', 'success', 2200);
+      } else {
+        e.compo = (r.status === 401) ? { state: 'none', reason: 'login' } : (before && before.state === 'none' ? before : { state: 'none', reason: 'notfound' });
+        showToast(r.status === 401 ? 'Connecte-toi pour lire la composition' : 'Liste illisible : reprends la photo de plus près, bien nette', 'warning', 4000);
+      }
+      _refreshList();
+    };
+    reader.readAsDataURL(file);
+  }
 
   function search(q) {
     const box = document.getElementById('raSearchResults');
@@ -149,7 +238,8 @@ const RoutineAnalyzer = (() => {
   function addFromCatalog(id) {
     const p = (AppState.products.catalog || []).find(x => x.id === id);
     if (!p || S.products.some(e => e.id === id)) return;
-    S.products.push({ _key: _mkKey(), id: p.id, brand: p.brand || '', name: p.name || '', category: p.category || 'other', fromCatalog: true });
+    const _e = { _key: _mkKey(), id: p.id, brand: p.brand || '', name: p.name || '', category: p.category || 'other', fromCatalog: true };
+    S.products.push(_e); _resolveCompo(_e);
     const inp = document.getElementById('raSearch'); if (inp) inp.value = '';
     const box = document.getElementById('raSearchResults'); if (box) box.innerHTML = '';
     _refreshList();
@@ -176,7 +266,8 @@ const RoutineAnalyzer = (() => {
     const name  = document.getElementById('raName')?.value?.trim() || '';
     const cat   = document.getElementById('raCat')?.value || 'other';
     if (!name) { showToast('Indique au moins le nom du produit', 'warning'); return; }
-    S.products.push({ _key: _mkKey(), id: null, brand, name, category: cat, fromCatalog: false });
+    const _e = { _key: _mkKey(), id: null, brand, name, category: cat, fromCatalog: false };
+    S.products.push(_e); _resolveCompo(_e);
     const zone = document.getElementById('raManualZone'); if (zone) { zone.dataset.open = '0'; zone.innerHTML = ''; }
     showToast('Produit ajouté ✦', 'success', 1500);
     _refreshList();
@@ -265,8 +356,8 @@ const RoutineAnalyzer = (() => {
         }
         // Corriger la catégorie à partir du nom (l'IA se trompe parfois : sérum ↔ crème…)
         const cat = (typeof CurrentRoutine !== 'undefined') ? CurrentRoutine.inferCategory(data.name, data.category) : (data.category || 'other');
-        S.products.push({ _key: _mkKey(), id: null, brand: data.brand || '', name: data.name || '',
-                          category: cat, fromCatalog: false, photo: thumb });
+        const _e = { _key: _mkKey(), id: null, brand: data.brand || '', name: data.name || '', category: cat, fromCatalog: false, photo: thumb };
+        S.products.push(_e); _resolveCompo(_e);
         showToast(`✓ ${(data.brand ? data.brand + ' ' : '') + data.name} ajouté`, 'success', 2600);
         _refreshList();
       } catch (err) {
@@ -449,10 +540,13 @@ const RoutineAnalyzer = (() => {
 
   async function analyze() {
     S.view = 'analyzing'; S._loadingMsg = null; render();
+    // compositions encore en cours de lecture : on leur laisse jusqu'à 12 s (l'analyse ne reste jamais bloquée)
+    try { await Promise.race([Promise.all(S.products.map(p => p._compoP).filter(Boolean)), new Promise(r => setTimeout(r, 12000))]); } catch (e) {}
     const payloadProducts = S.products.map(p => {
       const cat = _catProd(p);
+      const read = (typeof MissingActive !== 'undefined' && p.compo && p.compo.state === 'ok') ? MissingActive.activesOf(_productFor(p)).map(a => a.label) : [];   // actifs LUS dans la liste d'ingrédients
       return { brand: p.brand, name: p.name, category: p.category,
-               ingredientTags: cat?.ingredientTags || [], description: cat?.description || '' };
+               ingredientTags: (cat?.ingredientTags && cat.ingredientTags.length) ? cat.ingredientTags : read, description: cat?.description || '' };
     });
     _saveUnknowns();
     // Besoins couverts / manquants (table problématique → actifs) — additif pour l'IA
@@ -508,7 +602,8 @@ const RoutineAnalyzer = (() => {
 
   function _persistAnalysis(result) {
     // Produits avec vignette (pour reconsulter l'analyse à l'identique)
-    const productsFull = S.products.map(p => ({ id: p.id || null, brand: p.brand || '', name: p.name || '', category: p.category || 'other', fromCatalog: !!p.id, photo: p.photo || null }));
+    const _keepCompo = p => (p.compo && p.compo.state === 'ok' && p.compo.via !== 'catalogue') ? { compo: { state: 'ok', list: p.compo.list, via: p.compo.via } } : {};
+    const productsFull = S.products.map(p => Object.assign({ id: p.id || null, brand: p.brand || '', name: p.name || '', category: p.category || 'other', fromCatalog: !!p.id, photo: p.photo || null }, _keepCompo(p)));
     const payload = {
       score: result.score,
       moment: S.moment || null,
@@ -532,7 +627,7 @@ const RoutineAnalyzer = (() => {
       if (!uid || typeof firebase === 'undefined' || !firebase.apps.length) return;
       const ra = AppState.routineAnalysis || {};
       // Produits sans vignette pour Firestore (limite de taille du document)
-      const productsLite = (ra.products || []).map(p => ({ id: p.id, brand: p.brand, name: p.name, category: p.category, fromCatalog: p.fromCatalog }));
+      const productsLite = (ra.products || []).map(p => Object.assign({ id: p.id, brand: p.brand, name: p.name, category: p.category, fromCatalog: p.fromCatalog }, p.compo ? { compo: p.compo } : {}));
       await firebase.firestore().collection('users').doc(uid).set({
         routineAnalysis: {
           score: result.score, moment: ra.moment || null, result, products: productsLite,
@@ -569,6 +664,8 @@ const RoutineAnalyzer = (() => {
     if (!ra) { showToast('Aucune analyse enregistrée', 'info'); return; }
     S.result   = ra.result;
     S.products  = (ra.products || []).map(p => ({ _key: _mkKey(), ...p }));
+    S.products.forEach(e => { if (!(e.compo && e.compo.state === 'ok')) { const own = _catalogInci(e); if (own) e.compo = { state: 'ok', list: own, via: 'catalogue' }; else delete e.compo; } });
+    if (ra.quiz) S.quiz = JSON.parse(JSON.stringify(ra.quiz));
     S.moment    = ra.moment || null;
     S.faceSummary = null;
     S.view = 'results'; render();
@@ -636,6 +733,7 @@ const RoutineAnalyzer = (() => {
         <h2>Score de ta routine ${_momentLabel()}</h2>
         ${ring}
       </div>
+      ${_activesTable()}
       ${r.strengths?.length ? `<div class="ra-panel"><h3>💪 Points forts</h3><ul class="ra-ul-ok">${r.strengths.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
       ${r.improvements?.length ? `<div class="ra-panel"><h3>🎯 Axes d'amélioration</h3><ul class="ra-ul-warn">${r.improvements.map(x => `<li>${x}</li>`).join('')}</ul></div>` : ''}
       ${actions ? `<div class="ra-panel ra-actions-panel"><h3>⚡ Tes 3 actions prioritaires</h3>${actions}</div>` : ''}`;
@@ -748,13 +846,41 @@ const RoutineAnalyzer = (() => {
     const cat = AppState.products.catalog || [];
     return (typeof RoutineVerdict !== 'undefined') ? (cat.find(x => RoutineVerdict.same(x, { brand: e.brand, name: e.name })) || null) : null;
   }
+  // Le profil de CETTE analyse : les réponses du mini-questionnaire d'abord (objectif, type de peau, ce qui dérange), sinon celles du grand questionnaire
+  function _profile() {
+    const a = AppState.questionnaire?.answers || {}, q = S.quiz || {};
+    const BOTHER = { boutons: 'acne', points_noirs: 'acne', tiraillements: 'deshydratation', brillance: 'sebum', manque_eclat: 'eclat', rides: 'rides', taches: 'taches', rougeurs: 'rougeurs', texture: 'texture', pores: 'pores' };
+    const SKIN = { seche: 'secheresse', deshydratee: 'deshydratation', sensible: 'rougeurs', reactive: 'rougeurs' };
+    const quiz = [].concat(q.objectives || [], (q.skinDesc || []).map(x => SKIN[x]).filter(Boolean), (q.bother || []).map(x => BOTHER[x]).filter(Boolean));
+    const tags = (quiz.length ? quiz : [].concat(a.concerns || [], a.complexes || [])).filter((t, i, arr) => arr.indexOf(t) === i);
+    return Object.assign({}, a, { concerns: tags, complexes: [] });
+  }
+  // « Les actifs de ta routine » : chaque actif recommandé pour sa peau → dans quel produit il se trouve, ou « manque à ta routine »
+  function _activesTable() {
+    if (typeof MissingActive === 'undefined' || !S.products.length) return '';
+    const prods = S.products.map(_productFor).filter(Boolean);
+    const t = MissingActive.routineTable(prods, _profile(), S.moment || null);
+    if (!t.rows.length) return '';
+    const short = p => { const b = String(p.brand || '').trim(); let n = String(p.name || ''); if (b && n.toLowerCase().indexOf(b.toLowerCase()) === 0) n = n.slice(b.length).trim() || n; return (b ? b + ' ' : '') + n.split(/\s+/).slice(0, 3).join(' '); };
+    const rows = t.rows.map(r => r.in.length
+      ? `<li class="ra-act-row ra-act-row--ok"><span class="ra-act-ic" aria-hidden="true">✓</span><span class="ra-act-txt"><strong>${_esc(r.label)}</strong><em>dans ${r.in.slice(0, 2).map(p => _esc(short(p))).join(' et ')}${r.in.length > 2 ? ' +' + (r.in.length - 2) : ''}</em></span></li>`
+      : `<li class="ra-act-row ra-act-row--miss"><span class="ra-act-ic" aria-hidden="true">+</span><span class="ra-act-txt"><strong>${_esc(r.label)}</strong><em>manque à ta routine · ${_esc((MissingActive.WHY[r.id] || '').replace(/\.$/, ''))}</em></span></li>`).join('');
+    const unread = t.unread.filter(p => !['spf', 'sunscreen', 'cleanser'].includes(p.category));   // un SPF ou un nettoyant sans liste lue ne change rien au tableau
+    return `<div class="ra-panel ra-acts">
+        <h3>Les actifs de ta routine</h3>
+        <p class="ra-acts-sum">Ta routine contient <strong>${t.have} des ${t.total} actifs</strong> recommandés pour ta peau.</p>
+        <ul class="ra-act-list">${rows}</ul>
+        ${unread.length ? `<p class="ra-acts-note">Composition non lue : ${unread.slice(0, 3).map(p => _esc(short(p))).join(', ')}. Ajoute la photo de sa liste d’ingrédients pour un résultat complet.</p>` : ''}
+      </div>`;
+  }
+
   function _missingActiveFor(ref) {
     if (typeof MissingActive === 'undefined') return null;
-    const prod = _catalogFor(S.products[ref]); if (!prod) return null;
-    const routineHasSpf = S.products.some(e => { const c = _catalogFor(e); return c ? MissingActive.hasSpf(c) : ['spf', 'sunscreen'].includes(e.category); });
+    const prod = _productFor(S.products[ref]); if (!prod) return null;
+    const routineHasSpf = S.products.some(e => MissingActive.hasSpf(_productFor(e)));
     try {
       return MissingActive.analyze(prod, {
-        answers: AppState.questionnaire?.answers || {}, moment: S.moment || null, catalog: AppState.products.catalog || [], routineHasSpf,
+        answers: _profile(), moment: S.moment || null, catalog: AppState.products.catalog || [], routineHasSpf,
         ageFilter: (typeof AgeGuard !== 'undefined') ? (list => AgeGuard.filter(list, AgeGuard.age(AppState.questionnaire?.answers))) : null
       });
     } catch (e) { return null; }
@@ -880,7 +1006,7 @@ const RoutineAnalyzer = (() => {
   return {
     initScreen, render, go, start, reconsult,
     search, addFromCatalog, toggleManual, addManual, removeProduct, toStep2,
-    pickProductPhoto, onProductPhoto,
+    pickProductPhoto, onProductPhoto, pickInciPhoto, onInciPhoto, loginForCompo,
     pickCam, pickGal, skipPhoto, onPhoto, reuseFace,
     qToggle, setNotes, analyze, saveAndRegister, buildNewRoutine
   };

@@ -10045,6 +10045,31 @@ em { font-style: italic; color: var(--label); }
 .ra-miss-spf { margin: 10px 0 0; font-size: 13px; font-weight: 600; }
 .ra-miss-keep { margin: 10px 0 0; font-size: 13px; color: #7A6358; }
 .ra-miss-ok { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: #3A6B4A; }
+/* Composition lue toute seule sous chaque produit ajouté (js/routineAnalyzer.js, _compoLine) */
+.ra-item-main { min-width: 0; }
+.ra-compo { display: block; margin-top: 4px; font-size: 13px; color: #7A6358; line-height: 1.4; }
+.ra-compo--ok strong { color: #3A6B4A; font-weight: 700; }
+.ra-compo--load { display: flex; align-items: center; gap: 6px; }
+.ra-compo-chips { display: flex; flex-wrap: wrap; gap: 5px; margin-top: 6px; }
+.ra-compo-chip { font-size: 13px; background: #F3ECE2; color: #3A2822; border-radius: 999px; padding: 3px 10px; animation: raChipIn .35s ease both; }
+.ra-compo-chip:nth-child(2) { animation-delay: .08s; } .ra-compo-chip:nth-child(3) { animation-delay: .16s; }
+.ra-compo-chip:nth-child(4) { animation-delay: .24s; } .ra-compo-chip:nth-child(5) { animation-delay: .32s; }
+@keyframes raChipIn { from { transform: translateY(4px) scale(.96); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .ra-compo-chip { animation: none; } }
+.ra-compo-btn { display: inline-block; margin-top: 6px; padding: 8px 14px; border: 0; border-radius: 999px; background: #E8742C; color: #FFFFFF; font: 600 13px 'Inter', system-ui, sans-serif; cursor: pointer; }
+.ra-compo-btn:focus-visible { outline: 2px solid #3A2822; outline-offset: 2px; }
+/* « Les actifs de ta routine » : un actif par ligne, présent (✓) ou manquant (+) */
+.ra-acts-sum { margin: 0 0 12px; font-size: 14px; color: #3A2822; }
+.ra-act-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.ra-act-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #F3ECE2; }
+.ra-act-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; }
+.ra-act-row--ok .ra-act-ic { background: #3A6B4A; color: #FFFFFF; }
+.ra-act-row--miss { background: #FBEADB; }
+.ra-act-row--miss .ra-act-ic { background: #E8742C; color: #FFFFFF; }
+.ra-act-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.ra-act-txt strong { font-size: 15px; color: #3A2822; }
+.ra-act-txt em { font-style: normal; font-size: 13px; color: #7A6358; }
+.ra-acts-note { margin: 10px 0 0; font-size: 13px; color: #7A6358; }
 
 /* Analyse globale */
 .ra-global-comment { font-size: 14px; color: var(--charcoal); line-height: 1.5; margin: 0 0 10px; }
