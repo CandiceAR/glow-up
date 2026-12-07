@@ -76891,13 +76891,21 @@
       "inciLastVerifiedAt": "2026-12-07",
       "inciVerificationStatus": "verified",
       "dupeEligible": true,
-      "needsReview": true,
-      "needsReviewReason": "Prix et lien Amazon à fournir par Candice.",
+      "needsReview": false,
       "curatedBy": "cerave-creme-nuit-2026-12-07",
       "curatedAt": "2026-12-07",
       "imageUrl": "assets/products/m652.webp",
       "routineBoost": 43,
-      "routineBoostNote": "Demande de Candice du 7/12/2026 (crème de nuit à privilégier pour certains profils) : équivaut à une note moyenne (4,3) pour le classement ; aucune note affichée."
+      "routineBoostNote": "Demande de Candice du 7/12/2026 (crème de nuit à privilégier pour certains profils) : équivaut à une note moyenne (4,3) pour le classement ; aucune note affichée.",
+      "price": 14,
+      "priceVerified": true,
+      "priceSource": {
+        "name": "Prix indiqué par Candice (page Amazon.fr)",
+        "url": "https://www.amazon.fr/dp/B09XN22JBT"
+      },
+      "priceRetrievedAt": "2026-12-07",
+      "amazonUrl": "https://www.amazon.fr/dp/B09XN22JBT?tag=glowupapp21-21",
+      "amazonAsin": "B09XN22JBT"
     }
   ]
 }

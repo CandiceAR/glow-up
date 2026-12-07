@@ -82,7 +82,7 @@ async function gen(extra, seed) {
   const inci = (p && p.inciRaw) || '';
   check('ses 5 actifs + bénéfices sont dans la fiche, et chacun est bien dans la liste d\'ingrédients', p && p.keyActives.length === 5 && p.keyActives.every(k => k.benefit && k.inci.every(i => inci.includes(i))));
   check('profils à privilégier enregistrés (sèche, sensible, déshydratée, mature, sous rétinol)', p && p.favorProfiles.skinTypes.includes('seche') && p.favorProfiles.skinTypes.includes('sensible') && p.favorProfiles.concerns.includes('deshydratation') && p.favorProfiles.mature && p.favorProfiles.retinoidSupport);
-  check('aucun prix, aucune note ni aucun lien inventés', p && p.price == null && p.rating == null && !p.amazonUrl);
+  check('prix 14 € et lien Amazon affilié donnés par Candice ; aucune note inventée', p && p.price === 14 && p.amazonUrl === 'https://www.amazon.fr/dp/B09XN22JBT?tag=glowupapp21-21' && p.rating == null);
 
   console.log('\n── Dans les routines ──');
   const runs = async (extra, n) => { const r = []; for (let k = 0; k < n; k++) r.push(await gen(extra, 's' + JSON.stringify(extra).length + '_' + k)); return r; };
