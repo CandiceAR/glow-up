@@ -10320,6 +10320,10 @@ em { font-style: italic; color: var(--label); }
 .ds-advice-t { margin: 0 0 2px; font-size: 0.95rem; color: var(--charcoal); }
 .ds-advice-why { margin: 0; font-size: 0.82rem; color: var(--muted); line-height: 1.4; }
 .ds-prod { margin: 4px 0 0; font-size: 0.85rem; }
+.ds-facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(96px, 1fr)); gap: 8px; margin: 0 0 12px; }
+.ds-fact { background: #F3ECE2; border-radius: 12px; padding: 8px 10px; min-width: 0; }
+.ds-fact dt { font-size: 13px; color: #7A6358; }
+.ds-fact dd { margin: 0; font-size: 16px; font-weight: 700; color: #3A2822; font-variant-numeric: tabular-nums; }
 .ds-card-ok { margin: 0; font-size: 0.9rem; color: var(--muted); }
 .ds-invite-btn { margin-top: 4px; }
 .pf-row-l { color: var(--muted); flex-shrink: 0; }

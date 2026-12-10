@@ -51,6 +51,21 @@ const Questionnaire = (() => {
       ]
     },
 
+    // Q0d — Cernes : question OBLIGATOIRE, posée à CHAQUE génération de routine (décision de Candice, 10/12/2026), même si le profil est réutilisé.
+    // La réponse précédente est présélectionnée. Elle met à jour « Cernes » dans les préoccupations (voir selectOption) : règle dure « contour des yeux à l'acide hyaluronique ».
+    // Placée AVANT la question des poches (q0c), qui dépend de cette réponse.
+    {
+      id: 'q0d', key: 'cernesLevel', type: 'single', required: true,
+      question: 'As-tu des cernes ?',
+      subtitle: 'Pour choisir le bon contour des yeux',
+      skipIf: () => false,
+      options: [
+        { value: 'aucune',   emoji: '✨', label: 'Pas de cernes', desc: 'Ou trop peu pour que ça me gêne' },
+        { value: 'legeres',  emoji: '🌤', label: 'Légères',  desc: 'Un peu de fatigue, ça va et vient' },
+        { value: 'marquees', emoji: '🌑', label: 'Marquées', desc: 'Visibles tous les jours, même après une bonne nuit' }
+      ]
+    },
+
     // Q0c — Poches gonflées ou cernes ? (conditionnel : complexes contient cernes) — sert à choisir le bon patch pour les yeux
     {
       id: 'q0c', key: 'eyeConcern', type: 'single', required: false,
@@ -61,18 +76,6 @@ const Questionnaire = (() => {
         { value: 'poches',  emoji: '🫧', label: 'Des poches gonflées',  desc: 'Yeux gonflés, surtout le matin' },
         { value: 'cernes',  emoji: '🌑', label: 'Des cernes foncés',    desc: 'Cercles bleutés, bruns ou gris' },
         { value: 'les_deux', emoji: '😴', label: 'Les deux',            desc: 'Poches et cernes' }
-      ]
-    },
-
-    // Q0d — Cernes légères ou marquées (conditionnel : UNIQUEMENT si « Cernes & poches » est coché) : règle dure « contour des yeux à l'acide hyaluronique »
-    {
-      id: 'q0d', key: 'cernesLevel', type: 'single', required: false,
-      question: 'Tes cernes sont plutôt…',
-      subtitle: 'Pour choisir le bon contour des yeux',
-      skipIf: (answers) => !answers.complexes?.includes('cernes') || !!AppState.questionnaire?.reused?.cernesLevel,
-      options: [
-        { value: 'legeres',  emoji: '🌤', label: 'Légères',  desc: 'Un peu de fatigue, ça va et vient' },
-        { value: 'marquees', emoji: '🌑', label: 'Marquées', desc: 'Visibles tous les jours, même après une bonne nuit' }
       ]
     },
 
@@ -1227,6 +1230,19 @@ const Questionnaire = (() => {
 
   // ─── Interactions ─────────────────────────────────────────────
 
+  // La réponse « As-tu des cernes ? » tient « Cernes » à jour dans les préoccupations (même règle que dans Mon profil) : le reste du parcours et la routine s'y fient.
+  function _syncCernes(a, level) {
+    const has = (a.complexes || []).indexOf('cernes') >= 0;
+    if (level === 'aucune') {
+      a.complexes = (a.complexes || []).filter(x => x !== 'cernes');
+      if (Array.isArray(a.concerns)) a.concerns = a.concerns.filter(x => x !== 'cernes');
+      delete a.eyeConcern;
+    } else if (!has) {
+      a.complexes = (a.complexes || []).concat('cernes');
+      if (Array.isArray(a.concerns) && a.concerns.indexOf('cernes') < 0) a.concerns = a.concerns.concat('cernes');
+    }
+  }
+
   function selectOption(key, value, type, max) {
     if (!AppState.questionnaire) AppState.questionnaire = { answers: {}, completed: false, currentQ: 0, photoPreFill: {} };
     const answers = AppState.questionnaire.answers;
@@ -1237,6 +1253,7 @@ const Questionnaire = (() => {
       document.querySelectorAll('.q-option-premium').forEach(el => el.classList.remove('selected'));
       document.querySelector(`[data-value="${value}"]`)?.classList.add('selected');
       answers[key] = value;
+      if (key === 'cernesLevel') _syncCernes(answers, value);
       _updateNextBtn();
       // Auto-avance sur mobile après 220ms
       setTimeout(() => { if (!_isLastQuestion()) next(); }, 220);
@@ -2239,7 +2256,7 @@ const Questionnaire = (() => {
   }
 
   return {
-    startSkincare, startMakeup, _analysisIsFresh,
+    startSkincare, startMakeup, _analysisIsFresh, _syncCernes,
     reset, render,
     selectOption, selectMkOption, selectMkMulti,
     onSlider, toggleZone, onTextarea,

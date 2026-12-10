@@ -231,20 +231,31 @@ const DailySkin = (() => {
     return `<section class="ds-card" data-no-track aria-label="Ma peau aujourd’hui">
       <h2 class="ds-card-h">Ma peau aujourd’hui</h2>
       <p class="ds-card-line">${esc(line)}</p>
+      ${_factsHtml(weather)}
       ${items ? `<ul class="ds-advices">${items}</ul>` : '<p class="ds-card-ok">Rien de particulier aujourd’hui : ta routine est parfaite telle quelle ✦</p>'}
     </section>`;
   }
-  function _inviteHtml() {
+  // Les chiffres du jour, en clair : température, humidité, indice UV, qualité de l'air (seulement ceux que la météo a renvoyés)
+  function _factsHtml(weather) {
+    const DA = window.DailyAdjust, w = (DA && weather) ? DA.normalizeWeather(weather) : null; if (!w) return '';
+    const f = [];
+    if (w.temp !== null) f.push(['Température', Math.round(w.temp) + ' °C']);
+    if (w.humidity !== null) f.push(['Humidité', Math.round(w.humidity) + ' %']);
+    if (w.uv !== null) f.push(['Indice UV', String(Math.round(w.uv))]);
+    if (w.aqi !== null && DA.pollutionLevel) { const p = DA.pollutionLevel(w.aqi); if (p) f.push(['Qualité de l’air', p === 'élevée' ? 'pollution élevée' : p]); }
+    return f.length ? `<dl class="ds-facts">${f.filter(x => x[1]).map(x => `<div class="ds-fact"><dt>${esc(x[0])}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>` : '';
+  }
+  function _inviteHtml(inProfil) {
     return `<section class="ds-card ds-card--invite"><p class="ds-card-line">📍 Ajoute ta ville pour des conseils selon la météo du jour.</p>
-      <button type="button" class="btn btn-outline ds-invite-btn" onclick="showScreen('profil')">Ajouter ma ville</button></section>`;
+      <button type="button" class="btn btn-outline ds-invite-btn" onclick="${inProfil ? "Profil.setTab('peau')" : "showScreen('profil')"}">Ajouter ma ville</button></section>`;
   }
 
   // Appelée à la fin de l'affichage de la routine : remplit le conteneur (sans bloquer la routine)
-  async function mount() {
+  async function mount(opts) {
     const box = document.getElementById('dailySkinCard'); if (!box) return;
     const city = getCity(), cyc = _cycleCtx();
     // Ni ville ni suivi du cycle : simple invitation (facultative). Sinon la carte : météo si la ville répond, cycle si activé.
-    if (!city && !cyc.label && !cyc.advice.length) { box.innerHTML = _inviteHtml(); return; }
+    if (!city && !cyc.label && !cyc.advice.length) { box.innerHTML = _inviteHtml(!!(opts && opts.profil)); return; }
     const w = city ? await getWeather(city) : null;
     const again = document.getElementById('dailySkinCard'); if (!again) return;
     again.innerHTML = (w || cyc.label || cyc.advice.length) ? _cardHtml(city, w, cyc) : '';

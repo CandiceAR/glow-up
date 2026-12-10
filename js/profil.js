@@ -99,7 +99,7 @@ const Profil = (() => {
 
   // En haut de « Mon profil » : le dernier score de peau (avec sa date) et le bouton « Refaire mon analyse de peau »
   const _scoreCard = () => (typeof SkinRetake !== 'undefined') ? SkinRetake.cardHtml('profil') : '';
-  function _cOverview() { return (typeof Wishlist !== 'undefined' ? Wishlist.profilCard() : '') + _scoreCard() + _routineActuelle() + _evolutionTeaser() + _aiConsentBlock(); }
+  function _cOverview() { return (typeof DailySkin !== 'undefined' ? DailySkin.placeholder() : '') + (typeof Wishlist !== 'undefined' ? Wishlist.profilCard() : '') + _scoreCard() + _routineActuelle() + _evolutionTeaser() + _aiConsentBlock(); }
 
   // Photos & IA : l'utilisatrice peut retirer à tout moment l'accord donné avant l'envoi d'une photo
   function _aiConsentBlock() {
@@ -302,6 +302,8 @@ const Profil = (() => {
       <div class="pf-body">${_renderContent()}</div>
       ${_renderTabs()}`;
     if (typeof Contest !== 'undefined') Contest.mount();
+    // Météo, indice UV et conseils du jour : ici seulement (ils ne sont plus sur l'écran de la routine)
+    try { if (typeof DailySkin !== 'undefined' && DailySkin.mount) DailySkin.mount({ profil: true }); } catch (e) { /* le profil s'affiche sans la carte */ }
   }
 
   return { initScreen, render, setTab, setMoment, revokeAI, setFlagship, setCernes };
