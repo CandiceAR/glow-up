@@ -105,6 +105,7 @@ const AI = require(path.join(ROOT, 'lib', 'aiGuard.js'));
     apiUrl: p => p, showToast() {}, showScreen() {}, openAuthModal: (m, cb) => { logged = true; cb(); }, GlassSkin: GS,
     firebase: { auth: () => ({ currentUser: logged ? { getIdToken: async () => 'tok' } : null }) },
     ProductCatalog: { openProductModal() {} }, Wishlist: { MAX: 30, add: async p => { wished.push(p); return { ok: true }; } },
+    FileReader: function () { this.readAsDataURL = () => setTimeout(() => this.onload({ target: { result: 'data:image/jpeg;base64,AAAA' } }), 0); },
     ScanProduct: { _capturePhoto: async () => 'data:image/jpeg;base64,AAAA', _compress: async x => x, _thumb: async () => 'data:image/jpeg;base64,BBBB',
       _ownEntry: p => CAT.find(x => x.name === p.name) || null },
     fetch: async (url, opt) => {
@@ -128,7 +129,14 @@ const AI = require(path.join(ROOT, 'lib', 'aiGuard.js'));
   await UI.scan();
   check('… et un appel direct au scan ne part pas (aucune photo envoyée)', calls.length === 0);
   UI.login(); await wait(20);
-  check('connectée : bouton « Scanner un produit » + « Il te reste 3 scans gratuits ce mois-ci »', /GlassSkinScan\.scan\(\)/.test(box.innerHTML) && /Il te reste 3 scans gratuits ce mois-ci/.test(txt()));
+  check('connectée, sur le site : un VRAI champ photo dans la page (fiable sur iPhone), pas un champ créé par le code', /<label class="btn btn-dark scan-cta gs-file">📸 Scanner un produit<input type="file" accept="image\/\*"[^>]*onchange="GlassSkinScan\.onFile\(this\)"/.test(box.innerHTML));
+  check('… + « Il te reste 3 scans gratuits ce mois-ci »', /Il te reste 3 scans gratuits ce mois-ci/.test(txt()));
+  native = true; UI.render();
+  check('dans l\'app iPhone : le bouton ouvre l\'appareil photo natif', /<button class="btn btn-dark scan-cta" onclick="GlassSkinScan\.scan\(\)">📸 Scanner un produit/.test(box.innerHTML) && !/type="file"/.test(box.innerHTML));
+  native = false; UI.render();
+  UI.onFile({ files: [{}], value: 'x' }); await wait(40);
+  check('photo choisie dans le champ de la page : le scan se déroule jusqu\'au résultat (le cas qui échouait sur iPhone)', /actifs glass skin/.test(box.innerHTML) && calls.some(x => x.url === '/api/identifyProduct'));
+  remaining = 3; calls.length = 0; UI.reset(); await wait(20);
 
   await UI.scan(); await wait(20);
   check('produit du catalogue : résultat tout de suite, « 5/5 actifs glass skin », nom et photo du produit', /<strong>5\/5<\/strong> actifs glass skin/.test(box.innerHTML) && txt().includes(T5.name) && box.innerHTML.includes(T5.imageUrl));
@@ -159,7 +167,8 @@ const AI = require(path.join(ROOT, 'lib', 'aiGuard.js'));
   check('produit non reconnu : message clair + on peut écrire son nom', /Je n’ai pas reconnu ce produit/.test(txt()) && /gsName/.test(box.innerHTML));
   UI.submitName(); await wait(30);
   check('composition introuvable : message clair + « Photographier la liste d\'ingrédients »', /Je n’ai pas trouvé la composition de Marque Crème Inconnue/.test(txt()) && /Photographier la liste d’ingrédients/.test(txt()) && remaining === 3);
-  await UI.inciPhoto(); await wait(30);
+  check('… le bouton de la photo de la liste est aussi un vrai champ dans la page', /gs-file[^>]*>📷 Photographier la liste d’ingrédients<input type="file"[^>]*GlassSkinScan\.onInciFile/.test(box.innerHTML));
+  UI.onInciFile({ files: [{}], value: 'x' }); await wait(40);
   check('… après la photo de la liste : résultat « 2/5 · lue sur ta photo », et le scan est compté', /<strong>2\/5<\/strong>/.test(box.innerHTML) && /lue sur ta photo/.test(txt()) && remaining === 2 && calls.some(x => x.b.mode === 'photo' && x.b.from === 'glass'));
 
   console.log('\n── Rien d\'autre n\'est modifié ──');

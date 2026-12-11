@@ -39,7 +39,7 @@ const GlassSkinScan = (() => {
   function initScreen() { S = { view: uid() ? 'intro' : 'login', quota: null }; render(); if (uid()) loadQuota(); }
   async function loadQuota() {
     const r = await post('/api/inci', { mode: 'glassQuota' }, 8000);
-    if (r.ok && r.data && r.data.quota) { S.quota = r.data.quota; if (S.view === 'intro') render(); }
+    if (r.ok && r.data && r.data.quota) { S.quota = r.data.quota; if (S.view === 'intro') { if (S.quota.remaining === 0) S.view = 'limit'; render(); } }
   }
   function render() {
     const c = document.getElementById('glassSkinContent'); if (!c) return;
@@ -58,11 +58,15 @@ const GlassSkinScan = (() => {
     const q = S.quota; if (!q || q.limit == null) return '';
     return `<p class="scan-tip gs-quota">${q.remaining > 0 ? 'Il te reste <strong>' + q.remaining + ' scan' + (q.remaining > 1 ? 's' : '') + '</strong> gratuit' + (q.remaining > 1 ? 's' : '') + ' ce mois-ci.' : 'Tu as utilisé tes ' + q.limit + ' scans gratuits de ce mois-ci.'}</p>`;
   }
+  // Bouton photo : sur le SITE, un vrai champ fichier dans la page (un champ créé par le code est souvent ignoré par Safari sur iPhone, et la photo « disparaît ») ;
+  // dans l'APP, l'appareil photo natif. Même méthode que « Choisir dans la galerie » du scan existant.
+  function photoBtn(label, kind) {
+    if (isNative()) return `<button class="btn btn-dark scan-cta" onclick="GlassSkinScan.${kind === 'inci' ? 'inciPhoto' : 'scan'}()">${label}</button>`;
+    return `<label class="btn btn-dark scan-cta gs-file">${label}<input type="file" accept="image/*" style="display:none" onchange="GlassSkinScan.${kind === 'inci' ? 'onInciFile' : 'onFile'}(this)"></label>`;
+  }
   function vIntro() {
     return `<div class="scan-wrap">${head('Prends un produit en photo : Glow Up lit sa liste d’ingrédients et compte ses actifs glass skin.')}
-      <div class="scan-actions">
-        <button class="btn btn-dark scan-cta" onclick="GlassSkinScan.scan()">📸 Scanner un produit</button>
-      </div>
+      <div class="scan-actions">${photoBtn('📸 Scanner un produit', 'scan')}</div>
       ${quotaLine()}
       <button type="button" class="scan-byname" onclick="GlassSkinScan.byName()">✍️ Pas de photo ? Écris le nom du produit</button></div>`;
   }
@@ -79,7 +83,7 @@ const GlassSkinScan = (() => {
   function vInci() {
     const p = S.product || {};
     return `<div class="scan-wrap">${head('Je n’ai pas trouvé la composition de <strong>' + esc(((p.brand ? p.brand + ' ' : '') + (p.name || 'ce produit')).trim()) + '</strong>. Retourne-le et prends en photo sa liste d’ingrédients.')}
-      <div class="scan-actions"><button class="btn btn-dark scan-cta" onclick="GlassSkinScan.inciPhoto()">📷 Photographier la liste d’ingrédients</button></div>
+      <div class="scan-actions">${photoBtn('📷 Photographier la liste d’ingrédients', 'inci')}</div>
       <p class="scan-tip">Astuce : cadre de près la ligne qui commence par « Ingredients » ou « Aqua », bien nette.</p>
       <button type="button" class="scan-byname" onclick="GlassSkinScan.reset()">Scanner un autre produit</button></div>`;
   }
@@ -138,11 +142,23 @@ const GlassSkinScan = (() => {
     findCompo();
   }
 
-  async function scan() {
+  function readFile(input, then) {
+    const f = input.files && input.files[0]; input.value = '';
+    if (!f) return;
+    if (!gate()) return;
+    const rd = new FileReader();
+    rd.onload = e => then(e.target.result);
+    rd.onerror = () => toast('Lecture de la photo impossible. Réessaie.', 'error');
+    rd.readAsDataURL(f);
+  }
+  function onFile(input) { readFile(input, raw => scan(raw)); }
+  function onInciFile(input) { readFile(input, raw => inciPhoto(raw)); }
+
+  async function scan(rawIn) {
     if (S.busy || !gate()) return;
     const SP = (typeof ScanProduct !== 'undefined') ? ScanProduct : null;
-    if (!SP || !SP._capturePhoto) return;
-    const raw = await SP._capturePhoto();
+    if (!SP || !SP._compress) return;
+    const raw = rawIn || await SP._capturePhoto();
     if (!raw) return;   // annulé
     if (typeof AIConsent !== 'undefined' && !(await AIConsent.ensure())) { toast('Sans ton accord, la photo n’est pas envoyée à notre IA.', 'info', 4500); return; }
     S.busy = true; S.scanId = newId(); S.view = 'loading'; S.msg = 'Glow Up regarde ton produit…'; render();
@@ -155,7 +171,7 @@ const GlassSkinScan = (() => {
       if (!resp.ok || !prod || (!prod.brand && !prod.name)) { S.product = { brand: '', name: '', category: 'other' }; S.notRecognized = true; S.view = 'name'; render(); return; }
       S.product = { brand: prod.brand || '', name: prod.name || '', category: prod.category || 'other' };
       await findCompo();
-    } catch (e) { S.busy = false; S.view = 'intro'; render(); toast('Le scan n’a pas abouti. Réessaie dans un instant.', 'error'); }
+    } catch (e) { S.busy = false; S.view = 'intro'; render(); try { console.warn('[GlassSkin] scan échoué :', e && e.stack || e); } catch (_) {} toast('Le scan n’a pas abouti (' + String((e && e.message) || e).slice(0, 80) + '). Réessaie.', 'error', 7000); }
   }
 
   // La composition : fiche du catalogue, sinon recherche automatique, sinon photo de la liste d'ingrédients
@@ -173,10 +189,10 @@ const GlassSkinScan = (() => {
     if (d && d.found && Array.isArray(d.inciList) && d.inciList.length >= 8) return show(d.inciList, 'web');
     S.view = 'inci'; render();
   }
-  async function inciPhoto() {
+  async function inciPhoto(rawIn) {
     const SP = (typeof ScanProduct !== 'undefined') ? ScanProduct : null;
-    if (S.busy || !SP || !SP._capturePhoto) return;
-    const raw = await SP._capturePhoto();
+    if (S.busy || !SP || !SP._compress) return;
+    const raw = rawIn || await SP._capturePhoto();
     if (!raw) return;
     if (typeof AIConsent !== 'undefined' && !(await AIConsent.ensure())) { toast('Photo non envoyée', 'info'); return; }
     S.busy = true; S.view = 'loading'; S.msg = 'Glow Up lit la liste d’ingrédients…'; render();
@@ -231,6 +247,6 @@ const GlassSkinScan = (() => {
     if (r.ok && r.data && r.data.url) window.location.href = r.data.url; else toast('Le paiement n’a pas pu s’ouvrir. Réessaie plus tard.', 'error');
   }
 
-  return { initScreen, render, reset, login, scan, byName, submitName, inciPhoto, addWish, checkout };
+  return { initScreen, render, reset, login, scan, onFile, onInciFile, byName, submitName, inciPhoto, addWish, checkout };
 })();
 if (typeof window !== 'undefined') window.GlassSkinScan = GlassSkinScan;
