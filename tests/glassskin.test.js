@@ -164,7 +164,9 @@ const AI = require(path.join(ROOT, 'lib', 'aiGuard.js'));
 
   console.log('\n── Rien d\'autre n\'est modifié ──');
   const idx = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8'), sp = fs.readFileSync(path.join(ROOT, 'js', 'scanProduct.js'), 'utf8');
-  check('accueil : une carte « Scan Glass Skin » juste sous « Scanner un produit », même style', idx.indexOf("showScreen('glass-skin')") > idx.indexOf('<h3>Scanner un produit</h3>') && idx.indexOf("showScreen('glass-skin')") < idx.indexOf("onclick=\"showScreen('wishlist')\"") && /df-home-cta df-home-cta--main df-home-cta--scan" onclick="showScreen\('glass-skin'\)"/.test(idx));
+  const gl = idx.indexOf('<h3>Scanner ma glass skin</h3>'), mk = idx.indexOf('<h3>Créer ma routine skincare</h3>'), sc = idx.indexOf('<h3>Scanner un produit</h3>');
+  check('accueil, liste des actions : la carte « Scanner ma glass skin » est juste sous « Créer ma routine skincare » (avant « Scanner un produit »), même style', mk > 0 && gl > mk && gl < sc && /df-home-cta df-home-cta--main df-home-cta--scan" onclick="showScreen\('glass-skin'\)"/.test(idx));
+  check('accueil, bandeau du haut : un bouton « Scanner ma glass skin » sous « Scanner un produit », même style que lui', /btn btn-hero btn-hero--scan" onclick="showScreen\('scan-product'\)">📷 Scanner un produit<\/button>[\s\S]{0,260}btn btn-hero btn-hero--scan" onclick="showScreen\('glass-skin'\)">🪞 Scanner ma glass skin<\/button>/.test(idx));
   check('« Scanner un produit » : seuls trois outils sont rendus réutilisables (caméra, réduction, vignette)', /_ownEntry, _capturePhoto, _compress, _thumb \};/.test(sp));
   done('Scan Glass Skin');
 })().catch(e => { console.log('ÉCHEC  exception :', e && e.stack || e); process.exit(1); });
