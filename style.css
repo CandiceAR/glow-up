@@ -10045,6 +10045,38 @@ em { font-style: italic; color: var(--label); }
 .ra-miss-spf { margin: 10px 0 0; font-size: 13px; font-weight: 600; }
 .ra-miss-keep { margin: 10px 0 0; font-size: 13px; color: #7A6358; }
 .ra-miss-ok { margin: 10px 0 0; font-size: 14px; font-weight: 600; color: #3A6B4A; }
+/* « Scan Glass Skin » (js/glassSkin.js) — reprend les blocs du scan existant (.scan-*) ; ici seulement le résultat */
+.gs-form { display: flex; flex-direction: column; gap: 10px; margin: 18px 0; }
+.scan-loading { display: flex; flex-direction: column; align-items: center; gap: 14px; min-height: 40vh; justify-content: center; text-align: center; color: #7A6358; }
+.gs-quota { margin-top: 4px; font-size: 13px; }
+.gs-result { color: #3A2822; }
+.gs-prod { display: flex; gap: 12px; align-items: center; margin: 8px 0 18px; }
+.gs-img { flex: none; width: 64px; height: 64px; object-fit: contain; border-radius: 14px; background: #F3ECE2; display: flex; align-items: center; justify-content: center; font-size: 28px; }
+.gs-prod-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.gs-prod-name { font-size: 16px; font-weight: 700; }
+.gs-prod-via { font-size: 13px; color: #7A6358; }
+.gs-score { margin: 0; font-size: 17px; color: #7A6358; }
+.gs-score strong { display: block; font-size: 64px; line-height: 1; font-weight: 700; letter-spacing: -0.03em; color: #3A2822; font-variant-numeric: tabular-nums; }
+.gs-verdict { margin: 10px 0 16px; font-size: 17px; font-weight: 600; line-height: 1.35; }
+.gs-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+.gs-row { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 14px; background: #F3ECE2; }
+.gs-row--no { background: #FBEADB; }
+.gs-ic { flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 15px; color: #FFFFFF; background: #3A6B4A; }
+.gs-row--no .gs-ic { background: #C9A98A; }
+.gs-txt { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.gs-txt strong { font-size: 15px; }
+.gs-txt em { font-style: normal; font-size: 13px; color: #7A6358; }
+.gs-bonus-h { margin: 16px 0 8px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: #7A6358; }
+.gs-sug { margin: 18px 0 0; padding: 14px; border: 1px solid #EDE3D7; border-radius: 18px; background: #FFFFFF; }
+.gs-sug-h { margin: 0 0 10px; font-size: 13px; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 600; color: #7A6358; }
+.gs-sug-prod { display: flex; gap: 12px; align-items: center; }
+.gs-sug-prod .gs-img { width: 56px; height: 56px; }
+.gs-sug-info { display: flex; flex-direction: column; min-width: 0; line-height: 1.35; }
+.gs-sug-brand { font-size: 13px; text-transform: uppercase; letter-spacing: 0.04em; color: #7A6358; }
+.gs-sug-name { font-size: 14px; font-weight: 600; }
+.gs-sug-meta { font-size: 13px; color: #7A6358; }
+.gs-sug-btn { display: block; width: 100%; margin: 12px 0 0; padding: 12px 16px; border: 0; border-radius: 999px; background: #E8742C; color: #FFFFFF; font: 600 15px 'Inter', system-ui, sans-serif; cursor: pointer; }
+.gs-sug-btn:focus-visible { outline: 2px solid #3A2822; outline-offset: 2px; }
 /* Composition lue toute seule sous chaque produit ajouté (js/routineAnalyzer.js, _compoLine) */
 .ra-item-main { min-width: 0; }
 .ra-compo { display: block; margin-top: 4px; font-size: 13px; color: #7A6358; line-height: 1.4; }

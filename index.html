@@ -25,7 +25,7 @@
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500&family=Fraunces:opsz,wght@9..144,500;9..144,600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css?v=304">
+  <link rel="stylesheet" href="style.css?v=305">
   <!-- PWA -->
   <link rel="manifest" href="manifest.json">
   <meta name="theme-color" content="#C9A98A">
@@ -186,6 +186,14 @@
           <div class="df-home-cta-txt">
             <h3>Scanner un produit</h3>
             <p>Tu désires un produit ? Glow Up te dit s'il est fait pour ta peau.</p>
+          </div>
+          <span class="df-home-cta-arrow">→</span>
+        </div>
+        <div class="df-home-cta df-home-cta--main df-home-cta--scan" onclick="showScreen('glass-skin')" role="button" tabindex="0">
+          <span class="df-home-cta-emoji">🪞</span>
+          <div class="df-home-cta-txt">
+            <h3>Scan Glass Skin</h3>
+            <p>Ton produit a-t-il les actifs de la glass skin ? Réponse en un scan.</p>
           </div>
           <span class="df-home-cta-arrow">→</span>
         </div>
@@ -696,6 +704,14 @@
       </div>
     </div><!-- /screen-scan-product -->
 
+    <div class="screen" id="screen-glass-skin">
+      <div class="screen-inner">
+        <div id="glassSkinContent">
+          <p class="loading-placeholder">Chargement…</p>
+        </div>
+      </div>
+    </div><!-- /screen-glass-skin -->
+
     <div class="screen" id="screen-wishlist">
       <div class="screen-inner">
         <div id="wishlistContent">
@@ -863,12 +879,14 @@
   <script src="lib/dailyAdjust.js?v=2"></script>
   <script src="js/dailySkin.js?v=5"></script>
   <script src="js/cycle.js?v=3"></script>
-  <script src="js/scanProduct.js?v=18"></script>
+  <script src="js/scanProduct.js?v=19"></script>
+  <script src="lib/glassSkin.js?v=1"></script>
+  <script src="js/glassSkin.js?v=1"></script>
   <script src="js/wishlist.js?v=2"></script>
   <script src="js/routineHistory.js?v=1"></script>
   <script src="js/routineScreen.js?v=2"></script>
   <script src="js/affiliateNote.js?v=2"></script>
-  <script src="js/app.js?v=227"></script>
+  <script src="js/app.js?v=228"></script>
   <script src="js/analytics.js?v=2"></script>
 
   <!-- Derniers conseils (blog) sur la page d'accueil -->

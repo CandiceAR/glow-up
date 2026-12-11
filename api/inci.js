@@ -106,6 +106,12 @@ const _quotaBlocked = (res, q) => {
   }
   return false;
 };
+const MSG_GLASS_LIMIT = 'Tu as utilisé tes scans Glass Skin gratuits de ce mois-ci.';
+const _glassBlocked = async (res, uid, cfg, searchId) => {
+  const q = await AI.glassStatus(uid, cfg, searchId);
+  if (q.remaining === 0 && !q.alreadyCounted) { res.status(429).json({ error: 'glass-quota', quota: q, message: MSG_GLASS_LIMIT }); return true; }
+  return false;
+};
 const MSG_UNKNOWN_LIMIT = 'Tu as atteint la limite de recherches de produits inconnus pour aujourd\'hui. Reviens demain, ou cherche un produit de notre catalogue.';
 
 module.exports = async (req, res) => {
@@ -123,6 +129,16 @@ module.exports = async (req, res) => {
     return res.status(200).json({ quota: _pub(await AI.quotaStatus(G.user.uid, G.cfg, searchId)) });
   }
 
+  // ── « Scan Glass Skin » : où en est le compte ce mois-ci (glassQuota) / décompte d'un scan quand le résultat s'affiche (glassCount) ──
+  if (body.mode === 'glassQuota' || body.mode === 'glassCount') {
+    const G = await AI.guard(req, res, 'inci', { auth: true });
+    if (!G) return;
+    if (body.mode === 'glassQuota') return res.status(200).json({ quota: await AI.glassStatus(G.user.uid, G.cfg, searchId) });
+    const c = await AI.consumeGlass(G.user.uid, searchId, G.cfg);
+    if (c.blocked) return res.status(429).json({ error: 'glass-quota', quota: c, message: MSG_GLASS_LIMIT });
+    return res.status(200).json({ quota: c });
+  }
+
   // ── Mode « queue » : produit introuvable, gardé de côté pour l'enrichir plus tard (aucune donnée personnelle) ──
   if (body.mode === 'queue') {
     if (!(await AI.guard(req, res, 'queue', {}))) return;
@@ -137,7 +153,8 @@ module.exports = async (req, res) => {
     const G = await AI.guard(req, res, 'inciPhoto', { ai: true, auth: true });
     if (!G) return;
     // « Analyser ma routine » (from: 'routine') ne consomme pas le quota de dupes, comme le mode « scan » : la photo reste limitée par IP et par le plafond de coût du jour.
-    if (body.from !== 'routine' && _quotaBlocked(res, await AI.quotaStatus(G.user.uid, G.cfg, searchId))) return;
+    if (body.from === 'glass') { if (await _glassBlocked(res, G.user.uid, G.cfg, searchId)) return; }   // Scan Glass Skin : sa propre limite du mois
+    else if (body.from !== 'routine' && _quotaBlocked(res, await AI.quotaStatus(G.user.uid, G.cfg, searchId))) return;
     try {
       const out = await readPhoto(body.photo, apiKey);
       if (out.error) return res.status(out.status).json({ error: out.error });
@@ -164,6 +181,7 @@ module.exports = async (req, res) => {
   // Le mode « scan » (écran « Scanner un produit ») ne consomme pas le quota de dupes : il reste limité par IP,
   // par le plafond de coût du jour et par la limite de produits inconnus.
   if (body.mode !== 'scan' && _quotaBlocked(res, await AI.quotaStatus(uid, G.cfg, searchId))) return;
+  if (body.from === 'glass' && await _glassBlocked(res, uid, G.cfg, searchId)) return;   // Scan Glass Skin : limite du mois
 
   // ne lève jamais d'erreur (pas de composition = confiance « none »)
   // Si les bases ouvertes n'ont rien : recherche web vérifiée (niveau 2), puis actif probable (niveau 3) — sans rien demander à la personne

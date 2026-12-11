@@ -1138,7 +1138,7 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
     } finally { S.saving = false; }
   }
 
-  return { initScreen, scan, confirmType, analyzeProduct, duplicateWithOwned, addWish, byName, onFile, reset, goCreateRoutine, addToRoutine, computeFacts, hasProfile, findDupe, _findCompo, _ownEntry };
+  return { initScreen, scan, confirmType, analyzeProduct, duplicateWithOwned, addWish, byName, onFile, reset, goCreateRoutine, addToRoutine, computeFacts, hasProfile, findDupe, _findCompo, _ownEntry, _capturePhoto, _compress, _thumb };
 })();
 
 if (typeof window !== 'undefined') window.ScanProduct = ScanProduct;
