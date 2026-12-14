@@ -1048,7 +1048,7 @@ const Admin = (() => {
 
   // ─── Onglets ──────────────────────────────────────────────────
   let currentTab = 'products';
-  const TAB_IDS  = ['products', 'analytics', 'catalogue', 'asin', 'coach', 'referrals', 'scanned', 'ageRules', 'contest'];
+  const TAB_IDS  = ['products', 'analytics', 'catalogue', 'asin', 'coach', 'referrals', 'scanned', 'ageRules', 'contest', 'campaigns'];
 
   function showTab(tab) {
     currentTab = tab;
@@ -1066,6 +1066,23 @@ const Admin = (() => {
     if (tab === 'scanned')   loadScanned();
     if (tab === 'ageRules')  loadAgeRules();
     if (tab === 'contest')   loadContest();
+    if (tab === 'campaigns') loadCampaigns();
+  }
+
+  // ─── Inscriptions par campagne (lib/campaignStats.js) : comptes créés depuis un lien ?utm_… (Reels, posts) ──
+  async function loadCampaigns() {
+    const box = document.getElementById('campaignsBox');
+    if (!box) return;
+    box.innerHTML = '<p style="color:var(--muted)">Chargement…</p>';
+    try {
+      const d = await _contest('campaignStats');
+      const day = s => s ? new Date(s).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' }) : '';
+      const rows = (d.rows || []).map(r => `<tr><td><strong>${_cEsc(r.campaign || '—')}</strong></td><td>${_cEsc(r.source || '—')}</td><td>${_cEsc(r.medium || '—')}</td><td style="text-align:right"><strong>${r.count}</strong></td><td>${_cEsc(day(r.last))}</td></tr>`).join('');
+      box.innerHTML = `<p style="margin-bottom:12px"><strong>${d.withCampaign}</strong> compte${d.withCampaign > 1 ? 's' : ''} créé${d.withCampaign > 1 ? 's' : ''} depuis un lien de campagne, sur <strong>${d.total}</strong> comptes au total.</p>` +
+        (rows ? `<table style="width:100%;border-collapse:collapse;font-size:0.88rem"><thead><tr style="text-align:left;color:var(--muted)"><th>Campagne</th><th>Source</th><th>Support</th><th style="text-align:right">Inscriptions</th><th>Dernière</th></tr></thead><tbody>${rows}</tbody></table>`
+          : '<p style="color:var(--muted)">Aucune inscription depuis un lien de campagne pour l’instant. Le lien du Reel doit contenir par exemple <code>?utm_source=instagram&amp;utm_medium=reel&amp;utm_campaign=sephorakids</code>.</p>') +
+        '<p style="color:var(--muted);font-size:0.8rem;margin-top:12px">Comptés à partir du 14 décembre 2026 (les comptes plus anciens n’ont pas cette information). Les visites, elles, se lisent dans Google Analytics.</p>';
+    } catch (e) { box.innerHTML = `<p style="color:var(--error)">${_cEsc(e.message)}</p>`; }
   }
 
   // ─── Jeu concours : participations, export CSV, tirage au sort (appels serveur protégés : lib/contest.js) ──
@@ -1756,7 +1773,7 @@ const Admin = (() => {
     onCategoryChange, autoTagAll,
     toggleActive, toggleFeatured, deleteProduct,
     search, filterCat, filterIngredient, filterConcern, toggleNoPhotoFilter, patchSkincareTags, importNewFromJSON, forceSyncAllFromJSON, showTab, checkMissingPhotos,
-    loadReferrals, loadContest, exportContest, drawContest, purgeContest,
+    loadReferrals, loadContest, loadCampaigns, exportContest, drawContest, purgeContest,
     extractASIN, extractASINFromUrl, checkTag, autoFillAmazonUrl, exportJSON,
     setPeriod, exportStatsCSV, clearStats,
     saveCoachKey, deleteCoachKey, testCoachKey,

@@ -30,6 +30,8 @@ module.exports = async (req, res) => {
   if (!admin) return;
   // mode « whoami » : le panneau d'administration vérifie ici que la personne connectée est bien administratrice
   if (req.body && req.body.mode === 'whoami') return res.status(200).json({ ok: true, email: admin.email });
+  // mode « campaignStats » : inscriptions par campagne (champ users/{uid}.signupSource, posé par js/campaign.js). Aucune donnée personnelle renvoyée : des totaux.
+  if (req.body && req.body.mode === 'campaignStats') return require('../lib/campaignStats.js').handle(req, res);
 
   const token = process.env.GITHUB_TOKEN;
   if (!token) return res.status(503).json({ error: 'GITHUB_TOKEN non configuré' });

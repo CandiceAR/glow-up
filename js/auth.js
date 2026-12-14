@@ -64,6 +64,8 @@ const Auth = (() => {
             plan:        'free'
           };
           console.log('[Auth] Connecté:', user.email);
+          // Nouveau compte : événement « sign_up » + campagne d'arrivée enregistrée sur la fiche (js/campaign.js)
+          try { if (typeof Campaign !== 'undefined') Campaign.onSignIn(user); } catch (e) {}
 
           // Prénom : displayName ou première partie de l'email
           const prenom = user.displayName

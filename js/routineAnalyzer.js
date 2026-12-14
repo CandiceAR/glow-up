@@ -580,6 +580,7 @@ const RoutineAnalyzer = (() => {
       const data = await resp.json().catch(() => null);
       if (!resp.ok || !data || typeof data.score !== 'number') throw new Error('réponse invalide');
       S.result = data;
+      try { if (typeof Campaign !== 'undefined') Campaign.event('analyse_routine_terminee', { moment: S.moment || 'non_precise' }); } catch (e) {}   // Google Analytics (si cookies acceptés)
       _persistAnalysis(data);        // garde l'analyse + les bons produits à réintégrer
       S.view = 'results'; render();
     } catch (err) {

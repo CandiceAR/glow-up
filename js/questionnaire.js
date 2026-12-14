@@ -1848,6 +1848,7 @@ const Questionnaire = (() => {
     // La NOUVELLE routine remplace l'ancienne dès sa génération, pour tous les comptes. Avant, seul le plan « free » l'enregistrait tout de suite : avec l'appli gratuite
     // (tout le monde « Coach »), l'ancienne routine restait enregistrée et revenait à la réouverture de l'appli, comme si « Générer une nouvelle routine » n'avait rien fait.
     if (typeof RoutineSaver !== 'undefined') RoutineSaver.save();
+    try { if (typeof Campaign !== 'undefined') Campaign.event('routine_generee'); } catch (e) {}   // Google Analytics (si cookies acceptés)
     if (typeof Subscription !== 'undefined') Subscription.markRoutineGenerated();
     // Tracking GA4 : routine réellement générée = fin du tunnel (avant l'achat).
     if (window.Track && Track.ga) {
