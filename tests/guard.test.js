@@ -58,11 +58,12 @@ const req = (ip, body) => ({ headers: { 'x-forwarded-for': ip }, body: body || {
   // ── plafond de coût ──
   G._reset(); store.clear();
   const aiRes = mkRes();
+  ok('plafond par défaut : 8 € par jour (décision de Candice)', (await G.config()).dailyCapEur === 8);
   ok('plafond : ouvert au départ', !!(await G.guard(req('7.7.7.7'), aiRes, 'dupeMatch', { ai: true })));
-  for (let i = 0; i < 120; i++) await G.addCost('dupeMatch', 'claude-sonnet-4-6', { input_tokens: 5000, output_tokens: 900 });   // ≈ 3,1 €
+  for (let i = 0; i < 320; i++) await G.addCost('dupeMatch', 'claude-sonnet-4-6', { input_tokens: 5000, output_tokens: 900 });   // ≈ 8,4 € (plafond : 8 €)
   const day = store.get('costs/' + G.parisDay());
-  ok('plafond : le coût du jour est enregistré', day && day.eur > 3 && day.calls === 120, 'jour = ' + (day && day.eur.toFixed(2)) + ' € sur ' + (day && day.calls) + ' appels');
-  ok('plafond : détail par route enregistré', day.byRoute && day.byRoute.dupeMatch && day.byRoute.dupeMatch.calls === 120);
+  ok('plafond : le coût du jour est enregistré', day && day.eur > 8 && day.calls === 320, 'jour = ' + (day && day.eur.toFixed(2)) + ' € sur ' + (day && day.calls) + ' appels');
+  ok('plafond : détail par route enregistré', day.byRoute && day.byRoute.dupeMatch && day.byRoute.dupeMatch.calls === 320);
   G._reset();
   const capRes = mkRes();
   const gc = await G.guard(req('7.7.7.7'), capRes, 'dupeMatch', { ai: true });
@@ -75,7 +76,7 @@ const req = (ip, body) => ({ headers: { 'x-forwarded-for': ip }, body: body || {
   ok('plafond : modifiable dans serverConfig/limits (50 € → rouvert)', !!(await G.guard(req('7.7.7.7'), capRes2, 'dupeMatch', { ai: true })));
 
   // ── wrapper Anthropic : coupe avant l'appel quand le plafond est atteint ──
-  G._reset(); store.clear(); store.set('costs/' + G.parisDay(), { eur: 3.5 });
+  G._reset(); store.clear(); store.set('costs/' + G.parisDay(), { eur: 8.5 });
   let called = false; const realFetch = global.fetch; global.fetch = async () => { called = true; return { ok: true, json: async () => ({ usage: {} }) }; };
   const out = await G.anthropic('inci', 'k', { model: 'claude-haiku-4-5-20251001', max_tokens: 10, messages: [] });
   ok('wrapper : plafond atteint → aucun appel envoyé à l\'IA', out.ok === false && out.capReached === true && called === false);
