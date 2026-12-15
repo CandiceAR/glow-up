@@ -1,0 +1,307 @@
+/* ============================================================
+   habillage-v2.css — Nouvel habillage de 3 écrans (accueil, questionnaire, résultat), décembre 2026.
+   STYLE SEULEMENT : aucune logique. Toutes les nouvelles classes commencent par « gu2- » ;
+   les règles sur des classes existantes sont limitées aux 3 écrans (#screen-home, #screen-questionnaire, #screen-results).
+   Supprimer ce fichier (et sa ligne dans index.html) rend l'ancien style.
+   ============================================================ */
+
+:root {
+  --gu2-bg: #F5EBE3;
+  --gu2-ink: #3A2822;
+  --gu2-soft: #6B5548;
+  --gu2-acc: #C4553F;
+  --gu2-acc-deep: #A8432F;
+  --gu2-serif: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  --gu2-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --gu2-glass-bg: linear-gradient(180deg, rgba(255,255,255,.78), rgba(255,248,242,.55));
+  --gu2-glass-shadow: inset 0 -2px 6px rgba(196,85,63,.06), 0 18px 34px -24px rgba(120,60,40,.5);
+  --gu2-obj-shadow: drop-shadow(0 18px 18px rgba(120,60,35,.28));
+}
+
+/* ── Fond + 2 halos, sur les 3 écrans ── */
+body:has(#screen-home.active),
+body:has(#screen-questionnaire.active),
+body:has(#screen-results.active) { background: var(--gu2-bg); }
+
+#screen-home.active, #screen-questionnaire.active, #screen-results.active {
+  position: relative; background: var(--gu2-bg); color: var(--gu2-ink); font-family: var(--gu2-sans);
+  overflow-x: clip; isolation: isolate;
+}
+#screen-home::before, #screen-questionnaire::before, #screen-results::before,
+#screen-home::after, #screen-questionnaire::after, #screen-results::after {
+  content: ''; position: absolute; z-index: -1; border-radius: 50%; pointer-events: none; filter: blur(70px);
+}
+#screen-home::before, #screen-questionnaire::before, #screen-results::before {
+  width: 320px; height: 320px; top: -60px; right: -90px; background: #F2C9AE; opacity: .75;
+}
+#screen-home::after, #screen-questionnaire::after, #screen-results::after {
+  width: 300px; height: 300px; top: 520px; left: -120px; background: #F4D3BC; opacity: .8;
+}
+
+/* ── En-tête (barre du haut) sur les 3 écrans : G + « Glow Up », bouton compte rond à contour fin ── */
+body:has(#screen-home.active) .navbar,
+body:has(#screen-questionnaire.active) .navbar,
+body:has(#screen-results.active) .navbar {
+  background: rgba(245,235,227,.82); border-bottom: 0; backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+body:has(#screen-home.active) .nav-logo-g,
+body:has(#screen-questionnaire.active) .nav-logo-g,
+body:has(#screen-results.active) .nav-logo-g { display: none; }
+body:has(#screen-home.active) .nav-logo-word,
+body:has(#screen-questionnaire.active) .nav-logo-word,
+body:has(#screen-results.active) .nav-logo-word { display: none; }
+body:has(#screen-home.active) .nav-logo::before,
+body:has(#screen-questionnaire.active) .nav-logo::before,
+body:has(#screen-results.active) .nav-logo::before {
+  content: ''; display: inline-block; width: 26px; height: 32px; margin-right: 8px; vertical-align: middle;
+  background: url('../assets/gu2/gu-logo-g.webp') center / contain no-repeat;
+}
+body:has(#screen-home.active) .nav-logo::after,
+body:has(#screen-questionnaire.active) .nav-logo::after,
+body:has(#screen-results.active) .nav-logo::after {
+  content: 'Glow Up'; font-family: var(--gu2-serif); font-size: 27px; line-height: 1; color: var(--gu2-ink); vertical-align: middle; letter-spacing: -.01em;
+}
+body:has(#screen-home.active) .nav-logo,
+body:has(#screen-questionnaire.active) .nav-logo,
+body:has(#screen-results.active) .nav-logo { display: inline-flex; align-items: center; text-decoration: none; }
+body:has(#screen-home.active) .nav-account-btn,
+body:has(#screen-questionnaire.active) .nav-account-btn,
+body:has(#screen-results.active) .nav-account-btn {
+  width: 44px; height: 44px; border: 1px solid rgba(58,40,34,.22); color: var(--gu2-ink); background: transparent;
+}
+body:has(#screen-home.active) .hamburger span,
+body:has(#screen-questionnaire.active) .hamburger span,
+body:has(#screen-results.active) .hamburger span { background: var(--gu2-ink); }
+
+/* ── Barre du bas existante (mobile) : style seulement, mêmes boutons, mêmes actions ── */
+body:has(#screen-home.active) .mobile-nav,
+body:has(#screen-questionnaire.active) .mobile-nav,
+body:has(#screen-results.active) .mobile-nav {
+  background: rgba(245,235,227,.88); border-top: 1px solid rgba(58,40,34,.10);
+  backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+}
+body:has(#screen-home.active) .mobile-nav-item,
+body:has(#screen-questionnaire.active) .mobile-nav-item,
+body:has(#screen-results.active) .mobile-nav-item { color: var(--gu2-soft); font-family: var(--gu2-sans); font-size: 11px; letter-spacing: 0; }
+body:has(#screen-home.active) .mobile-nav-item.active,
+body:has(#screen-questionnaire.active) .mobile-nav-item.active,
+body:has(#screen-results.active) .mobile-nav-item.active { color: var(--gu2-ink); font-weight: 600; }
+
+/* ── Briques communes ── */
+.gu2-eyebrow {
+  display: block; margin: 0; font: 600 13px/1.3 var(--gu2-sans); letter-spacing: .16em; text-transform: uppercase; color: var(--gu2-soft);
+}
+.gu2-glass {
+  background: var(--gu2-glass-bg); border: 1px solid rgba(255,255,255,.95); border-radius: 22px;
+  box-shadow: var(--gu2-glass-shadow); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+.gu2-pill {
+  display: inline-flex; align-items: center; height: 26px; padding: 0 11px; border-radius: 13px; white-space: nowrap;
+  background: linear-gradient(180deg, rgba(255,255,255,.85), rgba(255,247,240,.55)); border: 1px solid #fff;
+  box-shadow: 0 4px 10px -6px rgba(120,60,40,.35);
+  font: italic 16px/1 var(--gu2-serif); color: var(--gu2-acc-deep);
+}
+/* Bouton principal (une seule action principale par écran) */
+.gu2-btn-main, .btn.gu2-btn-main {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; height: 56px; padding: 0 20px 0 24px;
+  border: 0; border-radius: 14px; cursor: pointer; text-decoration: none; text-transform: none; letter-spacing: 0;
+  background: linear-gradient(180deg, #C9664A 0%, #B4553A 55%, #A84D33 100%); color: #FFFCF8;
+  font: 600 17px/1 var(--gu2-sans);
+  box-shadow: inset 0 1.5px 0 rgba(255,255,255,.45), inset 0 -3px 8px rgba(90,30,15,.25), 0 14px 24px -14px rgba(160,70,45,.75);
+  transition: transform .15s ease, filter .15s ease;
+}
+.gu2-btn-main:hover { filter: brightness(1.04); }
+.gu2-btn-main:active { transform: translateY(1px); }
+.gu2-btn-main:focus-visible { outline: 2px solid var(--gu2-ink); outline-offset: 3px; }
+.gu2-btn-main .gu2-arrow { flex-shrink: 0; }
+.gu2-btn-main[disabled] { cursor: not-allowed; }
+
+/* Objets flottants */
+@keyframes gu2-float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }
+.gu2-obj { position: absolute; height: auto; filter: var(--gu2-obj-shadow); pointer-events: none; user-select: none; animation: gu2-float 9s ease-in-out infinite; }
+
+/* Icônes au trait fin dans une pastille ronde pêche */
+.gu2-ico { display: block; color: var(--gu2-acc-deep); }
+.gu2-ico-dot { display: block; width: 8px; height: 8px; border-radius: 50%; background: var(--gu2-acc); }
+
+/* ============================================================
+   ÉCRAN 1 — ACCUEIL
+   ============================================================ */
+.gu2-hero { position: relative; max-width: 520px; margin: 0 auto; padding: 34px 24px 8px; }
+.gu2-objects { position: absolute; top: -14px; right: 0; width: 150px; height: 290px; z-index: 0; pointer-events: none; }
+.gu2-obj--reti { height: 80px; width: auto; top: 0; left: 34px; rotate: 6deg; animation-duration: 10s; }
+.gu2-obj--vitc { height: 132px; width: auto; top: 70px; right: -26px; rotate: -8deg; animation-duration: 8.5s; animation-delay: -2s; }
+.gu2-obj--cera { height: 70px; width: auto; top: 204px; right: -14px; rotate: 5deg; animation-duration: 9.5s; animation-delay: -4s; }
+.gu2-hero > :not(.gu2-objects) { position: relative; z-index: 1; }
+.gu2-hero > .gu2-eyebrow { margin-top: 56px; }
+.gu2-title {
+  margin: 14px 0 26px; max-width: 86%; font: 400 clamp(40px, 11.2vw, 58px)/1.02 var(--gu2-serif); letter-spacing: -.015em; color: var(--gu2-ink);
+  text-wrap: balance;
+}
+.gu2-title em { font-style: italic; color: var(--gu2-acc); }
+
+.gu2-hero-card { padding: 16px 16px 14px; }
+.gu2-preview { background: rgba(255,253,250,.82); border: 1px solid rgba(255,255,255,.95); border-radius: 18px; padding: 14px 14px 6px; margin-bottom: 16px; }
+.gu2-preview-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; padding: 0 0 10px; border-bottom: 1px solid rgba(58,40,34,.09);
+  font: 600 11.5px/1.2 var(--gu2-sans); letter-spacing: .15em; text-transform: uppercase; color: var(--gu2-ink); }
+.gu2-preview-when { font-weight: 400; letter-spacing: 0; text-transform: none; font-size: 13px; color: var(--gu2-soft); white-space: nowrap; }
+.gu2-preview-row { display: flex; align-items: center; gap: 10px; min-height: 46px; padding: 7px 0; border-bottom: 1px solid rgba(58,40,34,.07); }
+.gu2-preview-row:last-child { border-bottom: 0; }
+.gu2-preview-row img { width: 30px; height: 30px; object-fit: contain; flex-shrink: 0; filter: drop-shadow(0 4px 4px rgba(120,60,35,.25)); }
+.gu2-blur { flex: 1; min-width: 0; filter: blur(3.5px); font: 500 14px/1 var(--gu2-sans); color: var(--gu2-ink); white-space: nowrap; overflow: hidden; user-select: none; }
+.gu2-under { margin: 12px 0 2px; text-align: center; font: 400 12.5px/1.3 var(--gu2-sans); color: var(--gu2-soft); }
+
+.gu2-decrypt {
+  display: flex; align-items: center; justify-content: space-between; gap: 14px; margin-top: 26px; padding: 20px 0;
+  border-top: 1px solid rgba(58,40,34,.12); border-bottom: 1px solid rgba(58,40,34,.12); text-decoration: none; color: var(--gu2-ink);
+}
+.gu2-decrypt-txt { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.gu2-decrypt-name { font: italic 26px/1.1 var(--gu2-serif); color: var(--gu2-acc); }
+.gu2-decrypt-sub { font: 400 15px/1.4 var(--gu2-sans); color: var(--gu2-soft); }
+.gu2-decrypt-read { display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; font: 600 15px/1 var(--gu2-sans); color: var(--gu2-ink); }
+.gu2-decrypt:hover .gu2-decrypt-read { color: var(--gu2-acc-deep); }
+.gu2-decrypt:focus-visible { outline: 2px solid var(--gu2-acc); outline-offset: 4px; border-radius: 6px; }
+
+.gu2-signature { margin: 24px 0 6px; font: italic 23px/1.25 var(--gu2-serif); color: var(--gu2-ink); text-wrap: balance; }
+.gu2-login-hint.hero-login-hint { margin: 10px 0 0; font-size: 13px; color: var(--gu2-soft); }
+.gu2-login-hint.hero-login-hint a { color: var(--gu2-acc-deep); }
+
+/* Les autres actions de l'accueil : cartes verre plus petites, sans orange */
+#screen-home .gu2-minis { max-width: 520px; margin: 0 auto; padding: 18px 24px 12px; display: flex; flex-direction: column; gap: 10px; }
+#screen-home .gu2-minis .df-home-cta {
+  background: var(--gu2-glass-bg); border: 1px solid rgba(255,255,255,.95); border-radius: 18px; box-shadow: var(--gu2-glass-shadow);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); color: var(--gu2-ink); padding: 12px 14px; gap: 12px; margin: 0;
+}
+#screen-home .gu2-minis .df-home-cta-txt h3 { font: 600 15px/1.25 var(--gu2-sans); color: var(--gu2-ink); margin: 0 0 2px; }
+#screen-home .gu2-minis .df-home-cta-txt p { font: 400 13px/1.35 var(--gu2-sans); color: var(--gu2-soft); }
+#screen-home .gu2-minis .df-home-cta-arrow { font-size: 22px; color: var(--gu2-acc-deep); opacity: 1; }
+#screen-home .gu2-minis .df-home-cta:focus-visible { outline: 2px solid var(--gu2-acc); outline-offset: 2px; }
+.gu2-q-ico, #screen-home .gu2-minis .gu2-q-ico {
+  width: 40px; height: 40px; flex-shrink: 0; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #FFF6EF, #F6D9C6); box-shadow: 0 6px 12px -8px rgba(160,70,45,.55), inset 0 1px 0 #fff; font-size: 0;
+}
+/* La suite de l'accueil garde son contenu ; on accorde seulement le fond */
+#screen-home .section, #screen-home .promise { background: transparent; }
+
+/* ============================================================
+   ÉCRAN 2 — QUESTIONNAIRE
+   ============================================================ */
+#screen-questionnaire .questionnaire-container { max-width: 560px; padding: 26px 24px 48px; }
+#screen-questionnaire .q-progress-header { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-bottom: 10px; }
+#screen-questionnaire .q-progress-counter { font: 400 22px/1 var(--gu2-serif); color: var(--gu2-ink); letter-spacing: .02em; }
+#screen-questionnaire .q-progress-photo-badge { margin-right: auto; font-size: 12px; color: var(--gu2-soft); }
+#screen-questionnaire .q-progress-bar { height: 5px; border-radius: 3px; background: rgba(168,67,47,.12); overflow: visible; margin-bottom: 30px; }
+#screen-questionnaire .q-progress-fill { border-radius: 3px; background: linear-gradient(90deg, #E58B62, #C4553F); box-shadow: 0 0 10px rgba(229,139,98,.6); }
+#screen-questionnaire .q-card { background: transparent; border: 0; padding: 0; box-shadow: none; }
+#screen-questionnaire .q-question { font: 400 clamp(34px, 9vw, 44px)/1.06 var(--gu2-serif); color: var(--gu2-ink); letter-spacing: -.01em; margin: 0 0 10px; text-wrap: balance; }
+#screen-questionnaire .q-subtitle { font: 400 15px/1.45 var(--gu2-sans); color: var(--gu2-soft); margin-bottom: 22px; }
+#screen-questionnaire .q-prefs-group-title { font: 600 12.5px/1.3 var(--gu2-sans); letter-spacing: .14em; text-transform: uppercase; color: var(--gu2-soft); }
+#screen-questionnaire .q-prefill-badge { background: rgba(255,255,255,.6); color: var(--gu2-acc-deep); border-color: rgba(196,85,63,.25); }
+
+#screen-questionnaire .q-option-premium {
+  min-height: 72px; padding: 14px 16px; gap: 14px; margin-bottom: 12px; border-radius: 18px;
+  background: var(--gu2-glass-bg); border: 1.3px solid rgba(255,255,255,.95); box-shadow: var(--gu2-glass-shadow);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+#screen-questionnaire .q-option-premium:hover { transform: none; border-color: rgba(196,85,63,.35); background: var(--gu2-glass-bg); }
+#screen-questionnaire .q-option-premium.selected {
+  background: linear-gradient(180deg, #FCE6D8, #F6D0BA); border: 1.3px solid #C4553F; box-shadow: 0 14px 26px -20px rgba(160,70,45,.7);
+}
+#screen-questionnaire .q-option-premium.q-option-disabled { opacity: .55; }
+#screen-questionnaire .q-option-label { font: 600 16.5px/1.25 var(--gu2-sans); color: var(--gu2-ink); }
+#screen-questionnaire .q-option-desc { font: 400 14px/1.35 var(--gu2-sans); color: var(--gu2-soft); margin-top: 3px; }
+/* Point radio terracotta (le ✓ d'origine est masqué) */
+#screen-questionnaire .q-option-check {
+  width: 24px; height: 24px; border: 1.3px solid #C4553F; background: transparent; color: transparent; font-size: 0; position: relative;
+}
+#screen-questionnaire .q-option-premium.selected .q-option-check { background: transparent; border-color: #C4553F; }
+#screen-questionnaire .q-option-premium.selected .q-option-check::after {
+  content: ''; position: absolute; inset: 5px; border-radius: 50%; background: #C4553F;
+}
+
+/* Objets décoratifs au-dessus du bouton, à droite ; masqués s'il manque de place */
+#screen-questionnaire .q-navigation {
+  position: relative; display: flex; flex-direction: column-reverse; align-items: stretch; gap: 14px; margin-top: 150px;
+}
+#screen-questionnaire .q-navigation::before {
+  content: ''; position: absolute; right: 2px; bottom: calc(100% + 12px); width: 190px; height: 118px; pointer-events: none;
+  background: url('../assets/gu2/gu-tube.webp') left 8px bottom / auto 92px no-repeat, url('../assets/gu2/gu-niacinamide.webp') right bottom / auto 118px no-repeat;
+  filter: var(--gu2-obj-shadow); animation: gu2-float 9.5s ease-in-out infinite;
+}
+#screen-questionnaire .q-navigation > div:empty { display: none; }
+#screen-questionnaire .q-next.gu2-btn-main { min-width: 0; }
+#screen-questionnaire .q-back {
+  align-self: center; background: transparent; border: 0; box-shadow: none; padding: 6px 10px; min-width: 0;
+  font: 500 15px/1 var(--gu2-sans); color: var(--gu2-soft); text-decoration: underline; text-underline-offset: 4px; text-transform: none; letter-spacing: 0;
+}
+#screen-questionnaire .q-back:hover { color: var(--gu2-ink); background: transparent; }
+@media (max-width: 359px), (max-height: 640px) {
+  #screen-questionnaire .q-navigation { margin-top: 24px; }
+  #screen-questionnaire .q-navigation::before { display: none; }
+}
+
+/* ============================================================
+   ÉCRAN 3 — RÉSULTAT / ACTIFS
+   ============================================================ */
+#screen-results .rs-page { --rs-bg: transparent; --rs-card: transparent; background: transparent; }
+#screen-results .results-container { padding-top: 34px; }
+#screen-results .rs-kicker { font: 600 13px/1.3 var(--gu2-sans); letter-spacing: .16em; color: var(--gu2-soft); }
+#screen-results .rs-title { font-family: var(--gu2-serif); color: var(--gu2-ink); font-size: clamp(38px, 10.5vw, 54px); line-height: 1.04; letter-spacing: -.01em; text-wrap: balance; }
+#screen-results .rs-h2 { font-family: var(--gu2-serif); font-weight: 400; color: var(--gu2-ink); }
+
+/* Les actifs réunis dans une carte verre, numérotés */
+#screen-results .gu2-actifs { margin: 0 0 22px; }
+#screen-results .gu2-actifs .rs-label { font: 600 12.5px/1.3 var(--gu2-sans); letter-spacing: .16em; color: var(--gu2-soft); margin: 0 0 10px; }
+#screen-results .gu2-actifs-list {
+  list-style: none; margin: 0; padding: 4px 18px; display: block;
+  background: var(--gu2-glass-bg); border: 1px solid rgba(255,255,255,.95); border-radius: 22px; box-shadow: var(--gu2-glass-shadow);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+#screen-results .gu2-actif.rs-chip {
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px; padding: 16px 0; margin: 0;
+  border-radius: 0; background: transparent; color: var(--gu2-ink); font-size: inherit; font-weight: inherit;
+  border-bottom: 1px solid rgba(58,40,34,.09);
+}
+#screen-results .gu2-actif.rs-chip:last-child { border-bottom: 0; }
+#screen-results .gu2-num {
+  width: 34px; height: 34px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(180deg, #FCE6D8, #F2C4A8); box-shadow: 0 6px 12px -8px rgba(160,70,45,.6), inset 0 1px 0 rgba(255,255,255,.8);
+  font: italic 17px/1 var(--gu2-serif); color: var(--gu2-acc-deep);
+}
+#screen-results .gu2-actif-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+#screen-results .gu2-actif-name { font: 400 28px/1.05 var(--gu2-serif); color: var(--gu2-ink); }
+#screen-results .gu2-phare { align-self: flex-start; font: italic 15px/1 var(--gu2-serif); color: var(--gu2-acc-deep); }
+#screen-results .gu2-actif-benefit { font: 400 14.5px/1.45 var(--gu2-sans); color: var(--gu2-soft); }
+#screen-results .gu2-actif-img { width: auto; height: 76px; max-width: 74px; object-fit: contain; filter: var(--gu2-obj-shadow); }
+
+/* Cartes d'étape en verre ; « Voir le produit » en bouton secondaire */
+#screen-results .rs-step {
+  background: var(--gu2-glass-bg); border: 1px solid rgba(255,255,255,.95); box-shadow: var(--gu2-glass-shadow);
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+#screen-results .rs-active { font-family: var(--gu2-serif); font-weight: 400; font-size: 30px; color: var(--gu2-ink); }
+#screen-results .rs-btn {
+  background: transparent; color: var(--gu2-acc-deep); border: 1px solid var(--gu2-acc); border-radius: 14px; font-weight: 600;
+}
+#screen-results .rs-btn:hover { background: rgba(196,85,63,.06); }
+#screen-results .rs-chip--phare.gu2-actif { background: transparent; color: var(--gu2-ink); }
+#screen-results .results-cta { display: flex; flex-direction: column; align-items: stretch; gap: 12px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+/* ── Mouvement réduit : aucune animation ── */
+@media (prefers-reduced-motion: reduce) {
+  .gu2-obj, #screen-questionnaire .q-navigation::before { animation: none; }
+  .gu2-btn-main { transition: none; }
+}
+
+/* ── Ordinateur ── */
+@media (min-width: 900px) {
+  .gu2-hero { max-width: 620px; padding-top: 48px; }
+  .gu2-objects { right: -40px; width: 190px; }
+  .gu2-title { max-width: 80%; }
+  #screen-home .gu2-minis { max-width: 620px; }
+}
+
+/* L'ombre du menu fermé dépassait sur le bord gauche : on ne la montre que menu ouvert */
+body:has(#screen-home.active) .drawer:not(.open),
+body:has(#screen-questionnaire.active) .drawer:not(.open),
+body:has(#screen-results.active) .drawer:not(.open) { box-shadow: none; }

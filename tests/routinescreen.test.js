@@ -121,10 +121,10 @@ const text = h => h.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/&am
   check('même logique de génération : les produits affichés sont ceux que choisit le moteur', runs.every(r => ['matin', 'soir'].every(sec => r.c.RR.resolveSection(sec).filter(x => x.product && x.step.step !== 'spf').every(x => r.steps.some(s => s.section === sec && s.product && s.product.id === x.product.id)))));
 
   console.log('\n── Frise « TES N ACTIFS » ──');
-  const fr = runs.map(r => ({ r, m: r.html.match(/class="rs-frise"[\s\S]*?<\/section>/) })).filter(x => x.m);
+  const fr = runs.map(r => ({ r, m: r.html.match(/class="rs-frise[^"]*"[\s\S]*?<\/section>/) })).filter(x => x.m);
   check('une pastille par actif de la routine, comptée dans le titre (« TES 6 ACTIFS »)', fr.length > 20 && fr.every(({ r, m }) => { const ids = new Set(r.steps.filter(s => s.active && s.active.real).map(s => s.active.id)); const chips = (m[0].match(/class="rs-chip(?:"| )/g) || []).length; return chips === ids.size && new RegExp('TES ' + ids.size + ' ACTIFS|TON ACTIF').test(m[0]); }));
   const vr = runs.filter(r => r.answers.flagshipActive === 'vitaminec');
-  check('l’actif phare choisi : pastille terracotta pleine avec « · ton actif phare » (une seule)', vr.every(r => (r.html.match(/rs-chip--phare/g) || []).length === 1 && /Vitamine C · ton actif phare/.test(r.html)));
+  check('l’actif phare choisi : marqué « ton actif phare » sous son nom (une seule fois)', vr.every(r => (r.html.match(/rs-chip--phare/g) || []).length === 1 && r.html.includes('gu2-actif-name">Vitamine C</span><span class="gu2-phare">ton actif phare')));
   check('sans actif phare : aucune pastille « ton actif phare »', runs.filter(r => !r.answers.flagshipActive).every(r => !/ton actif phare/.test(r.html)));
 
   console.log('\n── Rétinol, budget, sécurité ──');

@@ -62,10 +62,16 @@ const RoutineScreen = (() => {
     (items || []).forEach(it => { if (it && it.real && it.id && !seen.has(it.id)) { seen.add(it.id); chips.push(it); } });
     if (!chips.length) return '';
     chips.sort((a, b) => (b.id === phare) - (a.id === phare));
-    const html = chips.map(c => c.id === phare
-      ? `<span class="rs-chip rs-chip--phare">${esc(c.fr)} · ton actif phare</span>` : `<span class="rs-chip">${esc(c.fr)}</span>`).join('');
-    return `<section class="rs-frise" aria-label="Tes actifs"><p class="rs-label">${chips.length > 1 ? 'TES ' + chips.length + ' ACTIFS' : 'TON ACTIF'}</p><div class="rs-chips">${html}</div></section>`;
+    // Habillage v2 : carte verre, numéro dans une pastille pêche, image de l'actif à droite quand elle existe (visuel seulement)
+    const html = chips.map((c, i) => {
+      const img = GU2_IMG[c.id] ? `<img class="gu2-actif-img" src="assets/gu2/${GU2_IMG[c.id]}.webp" alt="" aria-hidden="true" loading="lazy">` : '';
+      return `<li class="rs-chip gu2-actif${c.id === phare ? ' rs-chip--phare' : ''}"><span class="gu2-num" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>`
+        + `<span class="gu2-actif-txt"><span class="gu2-actif-name">${esc(c.fr)}</span>${c.id === phare ? '<span class="gu2-phare">ton actif phare</span>' : ''}`
+        + `${c.benefit ? `<span class="gu2-actif-benefit">${esc(c.benefit)}</span>` : ''}</span>${img}</li>`;
+    }).join('');
+    return `<section class="rs-frise gu2-actifs" aria-label="Tes actifs"><p class="rs-label">${chips.length > 1 ? 'TES ' + chips.length + ' ACTIFS' : 'TON ACTIF'}</p><ol class="rs-chips gu2-actifs-list">${html}</ol></section>`;
   }
+  const GU2_IMG = { ceramide: 'gu-ceramides', retinoid: 'gu-retinol', spf: 'gu-spf', vitc: 'gu-vitamine-c', niacinamide: 'gu-niacinamide', ha: 'gu-tube' };
 
   // ── Budget en deux niveaux ──
   function budget(essential, full) {

@@ -630,7 +630,7 @@ const Questionnaire = (() => {
     const prevIdx  = _prevActive(currentIndex);
     const nextIdx  = _nextActive(currentIndex);
     const isLast   = nextIdx === -1;
-    const ctaLabel = isLast ? 'Voir mes résultats ✦' : 'Continuer →';
+    const ctaLabel = isLast ? 'Voir mes résultats' : 'Continuer';
 
     container.innerHTML = `
       <div class="q-progress-header">
@@ -655,7 +655,7 @@ const Questionnaire = (() => {
           ? '<button class="btn btn-outline q-back" onclick="Questionnaire.prev()">← Retour</button>'
           : '<div></div>'}
         ${(q.type !== 'photo-step' || AppState.face?.skinAnalysis)
-          ? `<button class="btn btn-dark q-next" id="qNextBtn" onclick="Questionnaire.next()">${ctaLabel}</button>`
+          ? `<button class="btn btn-dark q-next gu2-btn-main" id="qNextBtn" onclick="Questionnaire.next()"><span>${ctaLabel}</span><svg class="gu2-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg></button>`
           : ''}
       </div>`;
 
@@ -709,7 +709,7 @@ const Questionnaire = (() => {
         return `<div class="q-option-premium${checked ? ' selected' : ''}"
                      data-value="${opt.value}"
                      onclick="Questionnaire.selectOption('${group.key}','${opt.value}','multiple',${group.max || 99})">
-          <span class="q-option-emoji">${opt.emoji || ''}</span>
+          <span class="q-option-emoji gu2-q-ico">${typeof Gu2Icons !== 'undefined' ? Gu2Icons.option(opt.value) : (opt.emoji || '')}</span>
           <div class="q-option-body">
             <div class="q-option-label">${opt.label}</div>
             ${opt.desc ? `<div class="q-option-desc">${opt.desc}</div>` : ''}
@@ -910,7 +910,7 @@ const Questionnaire = (() => {
       return `<div class="q-option-premium${checked ? ' selected' : ''}"
                    data-value="${opt.value}"
                    onclick="Questionnaire.selectOption('${q.key}','${opt.value}','${q.type}',${q.max || 1})">
-        <span class="q-option-emoji">${opt.emoji || ''}</span>
+        <span class="q-option-emoji gu2-q-ico">${typeof Gu2Icons !== 'undefined' ? Gu2Icons.option(opt.value) : (opt.emoji || '')}</span>
         <div class="q-option-body">
           <div class="q-option-label">${opt.label}</div>
           ${opt.desc ? `<div class="q-option-desc">${opt.desc}</div>` : ''}
@@ -2085,7 +2085,7 @@ const Questionnaire = (() => {
       <div class="q-option-premium${selArr.includes(opt.value) ? ' selected' : ''}"
            data-value="${opt.value}"
            onclick="${onclick}">
-        <span class="q-option-emoji">${opt.emoji || ''}</span>
+        <span class="q-option-emoji gu2-q-ico">${typeof Gu2Icons !== 'undefined' ? Gu2Icons.option(opt.value) : (opt.emoji || '')}</span>
         <div class="q-option-body">
           <div class="q-option-label">${opt.label}</div>
           ${opt.desc ? `<div class="q-option-desc">${opt.desc}</div>` : ''}

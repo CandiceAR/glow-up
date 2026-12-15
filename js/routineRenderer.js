@@ -1994,8 +1994,8 @@ const RoutineRenderer = (() => {
         </div>
         ${gridHtml}
         <div class="results-cta">
-          <button class="btn btn-outline" onclick="showScreen('products')">
-            Voir tous les produits →
+          <button class="btn btn-outline gu2-btn-main" onclick="showScreen('products')">
+            <span>Voir tous les produits</span><svg class="gu2-arrow" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13.5 6.5L19 12l-5.5 5.5"/></svg>
           </button>
           ${(window.GLOW_FEATURES && window.GLOW_FEATURES.tryOn) ? `<button class="btn btn-outline" onclick="showScreen('tryon')" style="margin-top:12px">
             Essayer virtuellement ✦
