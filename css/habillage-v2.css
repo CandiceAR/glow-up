@@ -312,3 +312,6 @@ body:has(#screen-results.active) .drawer:not(.open) { box-shadow: none; }
 /* Résultat : icône au trait fin devant « Associations & précautions » */
 .gu2-acc-ico { display: inline-flex; vertical-align: -4px; margin-right: 4px; }
 .gu2-acc-ico .gu2-ico { width: 19px; height: 19px; }
+
+/* Accueil uniquement : le bouton flottant « SCAN » est masqué (les scans sont dans les cartes de l'accueil). Il reste sur les autres pages. */
+body:has(#screen-home.active) #fabWrap { display: none; }
