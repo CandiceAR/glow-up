@@ -258,7 +258,7 @@ body:has(#screen-results.active) .mobile-nav-item.active { color: var(--gu2-ink)
   backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
 }
 #screen-results .gu2-actif.rs-chip {
-  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 14px; padding: 16px 0; margin: 0;
+  display: grid; grid-template-columns: 34px 1fr auto; align-items: center; gap: 12px; padding: 10px 0; margin: 0;
   border-radius: 0; background: transparent; color: var(--gu2-ink); font-size: inherit; font-weight: inherit;
   border-bottom: 1px solid rgba(58,40,34,.09);
 }
@@ -268,11 +268,11 @@ body:has(#screen-results.active) .mobile-nav-item.active { color: var(--gu2-ink)
   background: linear-gradient(180deg, #FCE6D8, #F2C4A8); box-shadow: 0 6px 12px -8px rgba(160,70,45,.6), inset 0 1px 0 rgba(255,255,255,.8);
   font: italic 17px/1 var(--gu2-serif); color: var(--gu2-acc-deep);
 }
-#screen-results .gu2-actif-txt { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
-#screen-results .gu2-actif-name { font: 400 28px/1.05 var(--gu2-serif); color: var(--gu2-ink); }
-#screen-results .gu2-phare { align-self: flex-start; font: italic 15px/1 var(--gu2-serif); color: var(--gu2-acc-deep); }
-#screen-results .gu2-actif-benefit { font: 400 14.5px/1.45 var(--gu2-sans); color: var(--gu2-soft); }
-#screen-results .gu2-actif-img { width: auto; height: 76px; max-width: 74px; object-fit: contain; filter: var(--gu2-obj-shadow); }
+#screen-results .gu2-actif-txt { display: flex; flex-direction: column; gap: 1px; min-width: 0; }
+#screen-results .gu2-actif-name { font: 400 21px/1.1 var(--gu2-serif); color: var(--gu2-ink); }
+#screen-results .gu2-phare { align-self: flex-start; font: italic 14px/1 var(--gu2-serif); color: var(--gu2-acc-deep); }
+#screen-results .gu2-actif-benefit { font: 400 13px/1.4 var(--gu2-sans); color: var(--gu2-soft); }
+#screen-results .gu2-actif-img { width: auto; height: 52px; max-width: 54px; object-fit: contain; filter: var(--gu2-obj-shadow); }
 
 /* Cartes d'étape en verre ; « Voir le produit » en bouton secondaire */
 #screen-results .rs-step {
