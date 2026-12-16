@@ -31,7 +31,7 @@ const Questionnaire = (() => {
         { value: 'pores',         emoji: '🔬', label: 'Pores & texture',        desc: 'Pores visibles, grain irrégulier' },
         { value: 'acne',          emoji: '😓', label: 'Imperfections',          desc: 'Boutons, points noirs, comédons' },
         { value: 'cernes',        emoji: '😴', label: 'Cernes & poches',        desc: 'Regard fatigué, cercles sombres' },
-        { value: 'anti_age',      emoji: '🛡️', label: 'Prévention anti-âge',    desc: 'Préserver ta peau après 30 ans' }
+        { value: 'anti_age',      emoji: '🛡️', label: 'Prévention anti-âge',    desc: 'Préserver ta peau après 35 ans' }
       ]
     },
 

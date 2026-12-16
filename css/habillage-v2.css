@@ -128,12 +128,12 @@ body:has(#screen-results.active) .mobile-nav-item.active { color: var(--gu2-ink)
    ÉCRAN 1 — ACCUEIL
    ============================================================ */
 .gu2-hero { position: relative; max-width: 520px; margin: 0 auto; padding: 34px 24px 8px; }
-.gu2-objects { position: absolute; top: -14px; right: 0; width: 150px; height: 290px; z-index: 0; pointer-events: none; }
-.gu2-obj--reti { height: 80px; width: auto; top: 0; left: 34px; rotate: 6deg; animation-duration: 10s; }
-.gu2-obj--vitc { height: 132px; width: auto; top: 70px; right: -26px; rotate: -8deg; animation-duration: 8.5s; animation-delay: -2s; }
-.gu2-obj--cera { height: 70px; width: auto; top: 204px; right: -14px; rotate: 5deg; animation-duration: 9.5s; animation-delay: -4s; }
+.gu2-objects { position: absolute; top: 0; right: 0; width: 150px; height: 300px; z-index: 0; pointer-events: none; }
+.gu2-obj--reti { height: 80px; width: auto; top: 26px; left: 34px; rotate: 6deg; animation-duration: 10s; }
+.gu2-obj--vitc { height: 132px; width: auto; top: 92px; right: -26px; rotate: -8deg; animation-duration: 8.5s; animation-delay: -2s; }
+.gu2-obj--cera { height: 70px; width: auto; top: 224px; right: -14px; rotate: 5deg; animation-duration: 9.5s; animation-delay: -4s; }
 .gu2-hero > :not(.gu2-objects) { position: relative; z-index: 1; }
-.gu2-hero > .gu2-eyebrow { margin-top: 56px; }
+.gu2-hero > .gu2-eyebrow { margin-top: 72px; }
 .gu2-title {
   margin: 14px 0 26px; max-width: 86%; font: 400 clamp(40px, 11.2vw, 58px)/1.02 var(--gu2-serif); letter-spacing: -.015em; color: var(--gu2-ink);
   text-wrap: balance;
@@ -163,7 +163,7 @@ body:has(#screen-results.active) .mobile-nav-item.active { color: var(--gu2-ink)
 .gu2-decrypt:focus-visible { outline: 2px solid var(--gu2-acc); outline-offset: 4px; border-radius: 6px; }
 
 .gu2-signature { margin: 24px 0 6px; font: italic 23px/1.25 var(--gu2-serif); color: var(--gu2-ink); text-wrap: balance; }
-.gu2-login-hint.hero-login-hint { margin: 10px 0 0; font-size: 13px; color: var(--gu2-soft); }
+.gu2-login-hint.hero-login-hint { margin: 8px 0 2px; text-align: center; font-size: 13px; line-height: 1.4; color: var(--gu2-soft); }
 .gu2-login-hint.hero-login-hint a { color: var(--gu2-acc-deep); }
 
 /* Les autres actions de l'accueil : cartes verre plus petites, sans orange */
@@ -305,3 +305,10 @@ body:has(#screen-results.active) .mobile-nav-item.active { color: var(--gu2-ink)
 body:has(#screen-home.active) .drawer:not(.open),
 body:has(#screen-questionnaire.active) .drawer:not(.open),
 body:has(#screen-results.active) .drawer:not(.open) { box-shadow: none; }
+
+/* Accueil : espace en bas de page pour que le bouton flottant « SCAN » et la barre du bas ne recouvrent jamais la fin du contenu */
+#screen-home.active { padding-bottom: 104px; }
+
+/* Résultat : icône au trait fin devant « Associations & précautions » */
+.gu2-acc-ico { display: inline-flex; vertical-align: -4px; margin-right: 4px; }
+.gu2-acc-ico .gu2-ico { width: 19px; height: 19px; }

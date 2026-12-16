@@ -1493,7 +1493,7 @@ const RoutineRenderer = (() => {
       ${g.warn.length ? `<div class="assoc-group assoc-group--warn"><div class="assoc-group-title">⚠️ Précautions</div>${g.warn.map(t => `<p class="assoc-line">${t}</p>`).join('')}</div>` : ''}
       ${g.good.length ? `<div class="assoc-group assoc-group--good"><div class="assoc-group-title">✅ Bonnes associations</div>${g.good.map(t => `<p class="assoc-line">${t}</p>`).join('')}</div>` : ''}`;
     if (isSub) {
-      return _accordion('🛡️', 'Associations & précautions',
+      return _accordion((typeof Gu2Icons !== 'undefined' ? '<span class="gu2-acc-ico" aria-hidden="true">' + Gu2Icons.named('shield') + '</span>' : '🛡️'), 'Associations & précautions',
         'Comment utiliser tes actifs sans irriter ta peau', body, { warn: true });
     }
     return `<section class="assoc-block assoc-block--locked" onclick="Subscription.openLock('associations')" role="button" tabindex="0">
