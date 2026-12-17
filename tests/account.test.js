@@ -11,7 +11,11 @@ const store = new Map();
 const DEL = { __del: true };
 const FV = { delete: () => DEL, increment: n => ({ __inc: n }) };
 const ref = (c, id) => ({ _k: c + '/' + id, get: async () => ({ exists: store.has(c + '/' + id), data: () => store.get(c + '/' + id) }),
-  delete: async () => { store.delete(c + '/' + id); } });
+  delete: async () => { store.delete(c + '/' + id); },
+  // sous-dossier (ex. users/alice/private) : lister ses documents
+  collection: sub => ({ get: async () => { const pre = c + '/' + id + '/' + sub + '/';
+    const docs = [...store.keys()].filter(k => k.startsWith(pre) && !k.slice(pre.length).includes('/')).map(k => ({ id: k.slice(pre.length), ref: { delete: async () => { store.delete(k); } }, data: () => store.get(k) }));
+    return { empty: !docs.length, size: docs.length, docs }; } }) });
 const db = {
   collection: c => ({
     doc: id => ref(c, id),
@@ -29,7 +33,9 @@ const db = {
 fb._set({ db, FieldValue: FV, auth: { verifyIdToken: async t => { if (t !== 'tok-alice') throw new Error('x'); return { uid: 'alice', email: 'alice@exemple.test' }; } } });
 
 store.set('users/alice', { profile: { answers: {} }, skinJourney: { entries: [{ thumb: 'data:...' }] } });
+store.set('users/alice/private/skinAnalysis', { data: { globalScore: 57 } });
 store.set('users/bob', { profile: {} });
+store.set('users/bob/private/skinAnalysis', { data: { globalScore: 61 } });
 store.set('usage/alice', { month: '2026-10', dupes: 3 });
 store.set('scannedProducts/s1', { brand: 'A', name: 'x', uid: 'alice' });
 store.set('scannedProducts/s2', { brand: 'B', name: 'y', email: 'alice@exemple.test' });          // ancien scan, avec e-mail
@@ -45,6 +51,8 @@ store.set('userProducts/u1', { brand: 'D', name: 'w', uid: 'alice' });
   r = await handle({ idToken: 'tok-alice' });
   check('suppression acceptée (200)', r.status === 200 && r.json.ok === true);
   check('le profil, la routine et le suivi (users/alice) sont SUPPRIMÉS', !store.has('users/alice'));
+  check('l\'analyse photo rangée à part (users/alice/private/skinAnalysis) est SUPPRIMÉE aussi', !store.has('users/alice/private/skinAnalysis'));
+  check('l\'analyse photo d\'une autre personne reste intacte', store.has('users/bob/private/skinAnalysis'));
   check('les compteurs d\'usage (usage/alice) sont supprimés', !store.has('usage/alice'));
   check('le profil d\'une autre personne reste intact', store.has('users/bob'));
   check('un scan de la personne est détaché (uid vidé)', store.get('scannedProducts/s1').uid === null && store.get('scannedProducts/s1').brand === 'A');

@@ -60,9 +60,18 @@ const RoutineSaver = (() => {
     return r;
   }
 
+  // 4 nouveaux essais au plus (5 s, 20 s, 1 min, 5 min), jamais en boucle. Ensuite : la copie reste sur le téléphone,
+  // marquée « à envoyer », et l'envoi est retenté au retour du réseau, à la prochaine connexion ou à la prochaine ouverture.
   function _scheduleRetry(uid) {
     if (_retryTimer) return;
-    const ms = RETRY_MS[Math.min(_retryN, RETRY_MS.length - 1)];
+    if (_retryN >= RETRY_MS.length) {
+      if (_retryN === RETRY_MS.length) {
+        _retryN++;
+        _toast('On n’a pas encore pu enregistrer ta routine sur ton compte. Elle reste sur ce téléphone : on réessaiera à ta prochaine ouverture de l’appli.', 'warning', 7000);
+      }
+      return;
+    }
+    const ms = RETRY_MS[_retryN];
     _retryN++;
     _retryTimer = setTimeout(() => { _retryTimer = null; retryPending(); }, ms);
   }

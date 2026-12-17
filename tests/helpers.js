@@ -28,7 +28,11 @@ function makeFake() {
     _k: c + '/' + id,
     get: async () => snap(c + '/' + id),
     set: async (d, o) => { const k = c + '/' + id; store.set(k, o && o.merge ? apply(store.get(k) || {}, d) : apply({}, d)); },
-    delete: async () => { store.delete(c + '/' + id); }
+    delete: async () => { store.delete(c + '/' + id); },
+    // sous-dossier (ex. users/{uid}/private) : lister ses documents
+    collection: sub => ({ get: async () => { const pre = c + '/' + id + '/' + sub + '/';
+      const docs = [...store.keys()].filter(k => k.startsWith(pre) && !k.slice(pre.length).includes('/')).map(k => ({ id: k.slice(pre.length), ref: { delete: async () => { store.delete(k); } }, data: () => JSON.parse(JSON.stringify(store.get(k))) }));
+      return { empty: !docs.length, size: docs.length, docs }; } })
   });
   const db = {
     collection: c => ({ doc: id => ref(c, id),

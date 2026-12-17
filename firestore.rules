@@ -36,18 +36,19 @@ service cloud.firestore {
     }
 
     // AJOUT — Produits ajoutés à la main et produits d'une analyse de routine (pour enrichir le catalogue).
-    // Chacune ne peut créer QUE des produits à son nom, et ne voit que les siens. Personne ne modifie ni ne supprime depuis l'appli.
+    // Chacune ne peut créer QUE des produits à son nom, et ne voit que les siens. Les utilisatrices ne modifient ni ne suppriment
+    // (aucune fonction de l'appli ne le fait) ; seul le panneau admin marque un produit « ajouté » / « écarté ».
     match /userProducts/{docId} {
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
       allow read:   if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
-      allow update, delete: if false;
+      allow update, delete: if isAdmin();
     }
 
     // AJOUT — Produits scannés (« Trouver son dupe »), mêmes règles.
     match /scannedProducts/{docId} {
       allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
       allow read:   if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
-      allow update, delete: if false;
+      allow update, delete: if isAdmin();
     }
 
     match /products/{productId} {

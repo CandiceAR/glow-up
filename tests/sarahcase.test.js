@@ -152,8 +152,9 @@ const docKo = c => Math.round(JSON.stringify(c.docs['users/' + UID] || {}).lengt
   check('une autre personne connectée ne peut pas lire son analyse photo (fausse base : même principe que les règles)', other === 'permission-denied');
   const rules = readNow('firestore.rules');
   check('règles Firestore : l’analyse photo privée n’est lisible et modifiable que par sa propriétaire', /match \/private\/\{docId\}\s*\{\s*allow read, write: if signedIn\(\) && request\.auth\.uid == userId;/.test(rules));
-  check('règles Firestore : produits scannés et ajoutés à la main enregistrables, chacune seulement à son nom et ne voyant que les siens',
-    ['userProducts', 'scannedProducts'].every(c => new RegExp('match /' + c + '/\\{docId\\} \\{\\s*allow create: if signedIn\\(\\) && request\\.resource\\.data\\.uid == request\\.auth\\.uid;\\s*allow read:\\s*if signedIn\\(\\) && \\(resource\\.data\\.uid == request\\.auth\\.uid \\|\\| isAdmin\\(\\)\\);\\s*allow update, delete: if false;').test(rules)));
+  check('règles Firestore : produits scannés et ajoutés à la main enregistrables, chacune seulement à son nom et ne voyant que les siens ; seul l’admin les marque « ajouté / écarté »',
+    ['userProducts', 'scannedProducts'].every(c => new RegExp('match /' + c + '/\\{docId\\} \\{\\s*allow create: if signedIn\\(\\) && request\\.resource\\.data\\.uid == request\\.auth\\.uid;\\s*allow read:\\s*if signedIn\\(\\) && \\(resource\\.data\\.uid == request\\.auth\\.uid \\|\\| isAdmin\\(\\)\\);\\s*allow update, delete: if isAdmin\\(\\);').test(rules)));
+  check('le panneau admin (seul à modifier ces produits) écrit bien avec le compte admin', /db\.collection\(d\.coll\)\.doc\(d\.id\)\.set\(\{ status \}, \{ merge: true \}\)/.test(readNow('js/adminPanel.js')) && /isAdmin\(\) \{ return signedIn\(\) && request\.auth\.token\.email == '[^']+'; \}/.test(rules));
   check('règles Firestore : les règles déjà en ligne sont reprises sans changement (fiche du compte, produits, parrainage…)', /allow read: if request\.auth != null\s*&& request\.auth\.uid == userId;/.test(rules) && /match \/rewards\/\{rewardId\}/.test(rules) && /match \/referrals\/\{refId\}/.test(rules));
   check('nouvelle analyse photo : les pixels ne sont plus gardés dès le calcul', /Object\.values\(zoneResults\)\.forEach\(z => \{ delete z\.pixels; \}\);\s*\n\s*return \{ zones: zoneResults/.test(readNow('js/skinAnalysis.js')));
 
@@ -167,6 +168,23 @@ const docKo = c => Math.round(JSON.stringify(c.docs['users/' + UID] || {}).lengt
   check('le réseau revient → nouvel essai automatique réussi, la routine est sur le compte', !!cloudRoutine(c2) && cloudRoutine(c2).ruleApplied === 'R7');
   check('… et « Ta routine est enregistrée sur ton compte ✓ » s’affiche', ph.toasts.some(t => /enregistrée sur ton compte/.test(t.m)));
   check('… plus rien en attente', !ph.store['glow_cloud_pending_' + UID]);
+
+  const c6 = makeCloud(), ph6 = makePhone(c6, 'panne longue'); seed(c6, ph6); ph6.boot(readNow);
+  c6.failWrites = true; await ph6.login(UID);
+  for (let i = 0; i < 12; i++) await ph6.runTimers(1e9);
+  const tries = c6.writes;
+  for (let i = 0; i < 12; i++) await ph6.runTimers(1e9);
+  check('panne qui dure : les nouveaux essais s’arrêtent après quelques échecs (' + tries + ' envois en tout), jamais en boucle', tries <= 12 && c6.writes === tries && ph6.timers.length === 0);
+  check('… message clair : la routine reste sur le téléphone, nouvel essai à la prochaine ouverture', ph6.toasts.some(t => /prochaine ouverture/.test(t.m)));
+  check('… elle reste marquée « à envoyer » pour la prochaine ouverture', !!ph6.store['glow_cloud_pending_' + UID] && JSON.parse(ph6.store['glow_routine_' + UID]).routine.ruleApplied === 'R7');
+  check('… l’analyse photo n’est retirée de la fiche que si son nouvel enregistrement est confirmé', !c6.docs['users/' + UID + '/private/skinAnalysis']);
+  const c7 = makeCloud(), ph7 = makePhone(c7, 'analyse refusée'); seed(c7, ph7);
+  c7.docs['users/' + UID].profile = { completed: true, savedAt: '2026-11-01T00:00:00.000Z', skinAnalysis: { globalScore: 40, zones: {} } };
+  ph7.boot(readNow);
+  const origCollection = ph7.ctx.firebase.firestore().collection;
+  ph7.ctx.firebase.firestore().collection = c => { const col = origCollection(c); const od = col.doc; col.doc = id => { const d = od(id); const oc = d.collection; d.collection = sub => { const s = oc(sub); return { doc: x => { const dd = s.doc(x); dd.set = async () => { throw Object.assign(new Error('refusé'), { code: 'permission-denied' }); }; return dd; } }; }; return d; }; return col; };
+  await ph7.login(UID);
+  check('analyse photo refusée (ex. règles pas encore publiées) : l’ancienne analyse reste dans la fiche, la routine part quand même', !!(c7.docs['users/' + UID].profile.skinAnalysis) && !!cloudRoutine(c7));
 
   console.log('\n── Compte mal chargé : la copie du téléphone n’est JAMAIS effacée ──');
   const c3 = makeCloud(), ph3 = makePhone(c3, 'lecture ratée'); seed(c3, ph3); ph3.boot(readNow);
