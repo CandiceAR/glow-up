@@ -85,7 +85,7 @@ const Auth = (() => {
               firebase.firestore().collection('users').doc(user.uid).set(
                 { email: user.email || '', displayName: user.displayName || '' },
                 { merge: true }
-              );
+              ).catch(e => console.warn('[Auth] fiche compte (e-mail) non mise à jour :', e && e.message));
             } catch {}
           }
 
@@ -100,26 +100,7 @@ const Auth = (() => {
           // Ma liste d'envies : retrouvée sur le compte (celle d'invitée la rejoint)
           try { if (typeof Wishlist !== 'undefined' && Wishlist.syncFromCloud) Wishlist.syncFromCloud(user.uid).then(() => { try { if (AppState.screen === 'wishlist') Wishlist.render(); } catch (e) {} }); } catch (e) {}
           if (typeof FirestoreProfile !== 'undefined' && typeof RoutineSaver !== 'undefined') {
-            FirestoreProfile.load(user.uid).then(cloudProfile => {
-              if (cloudProfile) {
-                localStorage.setItem(`glow_profile_${user.uid}`, JSON.stringify(cloudProfile));
-              }
-              const profileRestored = RoutineSaver.restoreProfile();
-              if (profileRestored) {
-                RoutineSaver.showResumeBanner();
-              } else {
-                // Nouveau compte → associer le parrain si présent
-                _associateReferral(user.uid);
-                // Lancer le questionnaire automatiquement
-                setTimeout(() => {
-                  if (AppState.screen === 'home' || AppState.screen === 'intention') {
-                    setTimeout(() => {
-                      if (typeof showScreen === 'function') showScreen('questionnaire');
-                    }, 2000);
-                  }
-                }, 800);
-              }
-            });
+            _loadCloudProfile(user, 0);
           }
         } else {
           AppState.user = { uid: null, email: null, displayName: null, photoURL: null, isGuest: true };
@@ -132,6 +113,51 @@ const Auth = (() => {
     } catch (err) {
       console.error('[Auth] Erreur init Firebase:', err);
     }
+  }
+
+  // ─── Après la connexion : retrouver le profil du compte, sans jamais perdre la copie du téléphone ───
+  // • Lecture ratée (réseau, serveur) : on garde la copie du téléphone, message clair, nouvel essai. JAMAIS de questionnaire automatique.
+  // • Compte sans routine mais routine sur ce téléphone : la copie du téléphone est gardée ET envoyée sur le compte.
+  // • Compte vraiment neuf (lecture réussie, rien nulle part) : questionnaire, comme avant.
+  const _hasRoutine = p => !!(p && ((p.skincare && p.skincare.routine && p.skincare.routine.ruleApplied) || (p.routine && p.routine.ruleApplied) || (p.makeup && p.makeup.makeupQuiz)));
+  function _loadCloudProfile(user, attempt) {
+    const loader = FirestoreProfile.loadStatus ? FirestoreProfile.loadStatus(user.uid)
+      : FirestoreProfile.load(user.uid).then(p => ({ ok: true, profile: p }));
+    return loader.then(st => {
+      if (!AppState.user || AppState.user.uid !== user.uid) return;        // déconnectée entre-temps
+      if (!st || !st.ok) {
+        RoutineSaver.restoreProfile();                                        // la copie du téléphone reste affichée
+        if (attempt === 0) showToast('On n’arrive pas à charger ton compte pour l’instant. Rien n’est perdu : on réessaie…', 'warning', 6000);
+        if (attempt < 4) setTimeout(() => _loadCloudProfile(user, attempt + 1), [5000, 15000, 45000, 120000][attempt]);
+        return;
+      }
+      const cloudProfile = st.profile;
+      const localHas = RoutineSaver.hasSavedRoutine('skincare') || RoutineSaver.hasSavedRoutine('makeup');
+      const cloudHas = _hasRoutine(cloudProfile);
+      const profKey = `glow_profile_${user.uid}`;
+      if (cloudProfile && (cloudHas || !localHas)) {
+        try { const prev = localStorage.getItem(profKey); if (prev) localStorage.setItem(`glow_profile_prev_${user.uid}`, prev); } catch (e) {}
+        localStorage.setItem(profKey, JSON.stringify(cloudProfile));
+      }
+      // Routine sur ce téléphone mais pas sur le compte (cas des fiches trop lourdes) : on l'envoie sur le compte
+      if (!cloudHas && localHas) RoutineSaver.uploadLocal(user.uid);
+      else if (RoutineSaver.retryPending) RoutineSaver.retryPending();
+      if (attempt > 0) showToast('Ton compte est chargé ✓', 'success', 2500);
+      const profileRestored = RoutineSaver.restoreProfile();
+      if (profileRestored) {
+        RoutineSaver.showResumeBanner();
+      } else if (attempt === 0) {
+        // Compte VRAIMENT neuf (lecture réussie, rien sur le compte ni sur le téléphone) → parrain + questionnaire automatique
+        _associateReferral(user.uid);
+        setTimeout(() => {
+          if (AppState.screen === 'home' || AppState.screen === 'intention') {
+            setTimeout(() => {
+              if (typeof showScreen === 'function') showScreen('questionnaire');
+            }, 2000);
+          }
+        }, 800);
+      }
+    });
   }
 
   async function signInWithGoogle() {

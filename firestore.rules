@@ -1,0 +1,80 @@
+rules_version = '2';
+// Règles de sécurité Firestore de Glow Up.
+// Copie des règles en ligne (version du 7/06/2026) + ajouts du 17/12/2026 (branche fix-perte-routines), marqués « AJOUT ».
+// À publier seulement avec l'accord de Candice (console Firebase → Firestore → Règles).
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() { return signedIn() && request.auth.token.email == 'candice_arav@hotmail.com'; }
+
+    match /users/{userId} {
+      allow read: if request.auth != null
+                  && request.auth.uid == userId;
+
+      allow create: if request.auth != null
+                    && request.auth.uid == userId
+                    && (
+                      !('subscription' in request.resource.data)
+                      || !('plan' in request.resource.data.subscription)
+                      || request.resource.data.subscription.plan == 'free'
+                    );
+
+      allow update: if request.auth != null
+                    && request.auth.uid == userId
+                    && (
+                      !('subscription' in request.resource.data)
+                      || !('plan' in request.resource.data.subscription)
+                      || request.resource.data.subscription.plan
+                         == resource.data.subscription.plan
+                    );
+
+      // AJOUT — Analyse photo rangée à part (users/{uid}/private/skinAnalysis) : seule sa propriétaire peut la lire et l'écrire.
+      match /private/{docId} {
+        allow read, write: if signedIn() && request.auth.uid == userId;
+      }
+    }
+
+    // AJOUT — Produits ajoutés à la main et produits d'une analyse de routine (pour enrichir le catalogue).
+    // Chacune ne peut créer QUE des produits à son nom, et ne voit que les siens. Personne ne modifie ni ne supprime depuis l'appli.
+    match /userProducts/{docId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read:   if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if false;
+    }
+
+    // AJOUT — Produits scannés (« Trouver son dupe »), mêmes règles.
+    match /scannedProducts/{docId} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid;
+      allow read:   if signedIn() && (resource.data.uid == request.auth.uid || isAdmin());
+      allow update, delete: if false;
+    }
+
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if request.auth != null
+                   && request.auth.token.email == 'candice_arav@hotmail.com';
+    }
+
+    match /config/{docId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    match /referrals/{refId} {
+      allow read: if request.auth != null
+                  && (request.auth.uid == resource.data.referrerUid
+                      || request.auth.uid == resource.data.refereeUid);
+      allow create: if request.auth != null
+                    && request.auth.uid == request.resource.data.refereeUid;
+      allow update: if false;
+    }
+
+    match /rewards/{rewardId} {
+      allow read, update: if request.auth != null
+                          && request.auth.token.email == 'candice_arav@hotmail.com';
+      allow create: if false;
+    }
+
+  }
+}

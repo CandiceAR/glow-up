@@ -22,6 +22,72 @@ const RoutineSaver = (() => {
     return uid ? `glow_profile_${uid}` : KEY_PROFILE_GUEST;
   }
 
+  // ─── Envoi sur le compte : jamais d'échec silencieux ─────────
+  // Si Firestore refuse ou si le réseau coupe : la copie du téléphone est gardée, un message clair s'affiche,
+  // et l'appli réessaie toute seule (dans quelques secondes, au retour du réseau, et à la prochaine ouverture).
+  const KEY_PENDING = uid => `glow_cloud_pending_${uid}`;
+  const RETRY_MS = [5000, 20000, 60000, 300000];
+  let _retryTimer = null, _retryN = 0, _warned = false;
+  const _light = sa => (typeof FirestoreProfile !== 'undefined' && FirestoreProfile.light) ? FirestoreProfile.light(sa) : (sa || null);
+  const _toast = (m, t, d) => { try { if (typeof showToast === 'function') showToast(m, t, d); } catch (e) {} };
+
+  // Ce qui part sur le compte : la copie la plus complète du téléphone (profil + routine ; la plus récente l'emporte champ par champ)
+  function _cloudPayload() {
+    const r = load() || {}, p = loadProfile() || {};
+    const newer = String(p.savedAt || '') > String(r.savedAt || '');
+    const out = newer ? Object.assign({}, r, p) : Object.assign({}, p, r);
+    if (out.skinAnalysis) out.skinAnalysis = _light(out.skinAnalysis);
+    return out;
+  }
+
+  async function _push(uid, data) {
+    if (!uid || typeof FirestoreProfile === 'undefined') return { ok: true, signedIn: false };
+    let r;
+    try { r = await FirestoreProfile.save(uid, data); } catch (e) { r = { ok: false, signedIn: true, error: (e && e.message) || 'erreur' }; }
+    if (r && r.ok === false) {
+      try { localStorage.setItem(KEY_PENDING(uid), new Date().toISOString()); } catch (e) {}
+      if (!_warned) {
+        _warned = true;
+        _toast('Ta routine est bien gardée sur ce téléphone, mais pas encore sur ton compte. On réessaie tout seuls…', 'warning', 6000);
+      }
+      _scheduleRetry(uid);
+    } else if (r && r.ok) {
+      const wasPending = (() => { try { return !!localStorage.getItem(KEY_PENDING(uid)); } catch (e) { return false; } })();
+      try { localStorage.removeItem(KEY_PENDING(uid)); } catch (e) {}
+      clearTimeout(_retryTimer); _retryTimer = null; _retryN = 0;
+      if (wasPending || _warned) { _warned = false; _toast('Ta routine est enregistrée sur ton compte ✓', 'success', 3500); }
+    }
+    return r;
+  }
+
+  function _scheduleRetry(uid) {
+    if (_retryTimer) return;
+    const ms = RETRY_MS[Math.min(_retryN, RETRY_MS.length - 1)];
+    _retryN++;
+    _retryTimer = setTimeout(() => { _retryTimer = null; retryPending(); }, ms);
+  }
+
+  /** Renvoie sur le compte ce qui n'a pas pu y arriver (appelé : après un échec, au retour du réseau, à la connexion). */
+  function retryPending() {
+    const uid = AppState?.user?.uid;
+    if (!uid) return Promise.resolve({ ok: true, signedIn: false });
+    let pending = null; try { pending = localStorage.getItem(KEY_PENDING(uid)); } catch (e) {}
+    if (!pending) return Promise.resolve({ ok: true, nothing: true });
+    return _push(uid, _cloudPayload());
+  }
+
+  /** Routine présente sur ce téléphone mais absente du compte : on l'envoie sur le compte (rien n'est effacé du téléphone). */
+  function uploadLocal(uid) {
+    if (!uid) return Promise.resolve({ ok: true, signedIn: false });
+    const d = load();
+    if (!(d && (d.skincare?.routine?.ruleApplied || d.routine?.ruleApplied || d.makeup?.makeupQuiz))) return Promise.resolve({ ok: true, nothing: true });
+    console.log('[RoutineSaver] Routine trouvée sur ce téléphone mais pas sur le compte → envoi sur le compte');
+    try { localStorage.setItem(KEY_PENDING(uid), new Date().toISOString()); } catch (e) {}
+    return _push(uid, _cloudPayload());
+  }
+
+  if (typeof window !== 'undefined' && window.addEventListener) window.addEventListener('online', () => { try { retryPending(); } catch (e) {} });
+
   // ─── Sauvegarder la routine courante (skincare OU makeup) ────
   // Fusionne avec l'existant : conserve les deux types séparément
   function save() {
@@ -33,7 +99,7 @@ const RoutineSaver = (() => {
     const data = {
       ...existing,
       answers:       AppState.questionnaire.answers || existing.answers || {},
-      skinAnalysis:  AppState.face?.skinAnalysis    || existing.skinAnalysis || null,
+      skinAnalysis:  _light(AppState.face?.skinAnalysis || existing.skinAnalysis || null),
       routineChoice: choice,
       completed:     true,
       savedAt:       new Date().toISOString(),
@@ -55,8 +121,9 @@ const RoutineSaver = (() => {
       console.error('[RoutineSaver] Erreur sauvegarde locale:', e);
     }
     const uid = AppState?.user?.uid;
-    // Retourne la promesse { ok, signedIn, error } : l'écran qui a besoin d'une confirmation peut l'attendre
-    if (uid && typeof FirestoreProfile !== 'undefined') return FirestoreProfile.save(uid, data);
+    // Retourne la promesse { ok, signedIn, error } : l'écran qui a besoin d'une confirmation peut l'attendre.
+    // En cas d'échec : message clair + nouvel essai automatique (_push).
+    if (uid && typeof FirestoreProfile !== 'undefined') return _push(uid, data);
     return { ok: true, signedIn: false };
   }
 
@@ -150,7 +217,7 @@ const RoutineSaver = (() => {
     const data = {
       answers:     AppState.questionnaire.answers || {},
       completed:   true,
-      skinAnalysis: AppState.face?.skinAnalysis || null,
+      skinAnalysis: _light(AppState.face?.skinAnalysis || null),
       savedAt:     new Date().toISOString()
     };
     try { if (typeof RoutineEdit !== 'undefined') data.routineEdits = RoutineEdit.exportAll(); } catch (e) {}
@@ -163,7 +230,7 @@ const RoutineSaver = (() => {
     // Sync Firestore si connecté (cross-device)
     const uid = AppState?.user?.uid;
     if (uid && typeof FirestoreProfile !== 'undefined') {
-      FirestoreProfile.save(uid, data); // async non-bloquant
+      return _push(uid, data); // async non-bloquant ; échec → message + nouvel essai
     }
   }
 
@@ -286,7 +353,7 @@ const RoutineSaver = (() => {
     document.getElementById('resumeBanner')?.remove();
   }
 
-  return { save, load, restore, clear, migrateGuestToUser,
+  return { save, load, restore, clear, migrateGuestToUser, retryPending, uploadLocal,
            saveProfile, loadProfile, hasCompletedProfile, restoreProfile,
            showResumeBanner, resumeNow, dismissBanner,
            hasSavedRoutine, resumeSaved };

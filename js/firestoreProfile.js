@@ -14,13 +14,38 @@ const FirestoreProfile = (() => {
     console.log('[FirestoreProfile] Firestore initialisé ✓');
   }
 
+  // ─── Analyse photo : allégée et rangée À PART ─────────────────
+  // Avant, l'analyse photo (avec les pixels de peau de chaque zone, jusqu'à 830 Ko) était rangée DANS la fiche du compte :
+  // la fiche dépassait la limite de Firestore (1 Mo) et la routine n'était jamais enregistrée sur le compte.
+  // Maintenant : pixels retirés, et l'analyse est rangée dans users/{uid}/private/skinAnalysis (seule la propriétaire peut la lire : règles Firestore).
+  function light(sa) {
+    if (!sa || typeof sa !== 'object') return sa || null;
+    const c = JSON.parse(JSON.stringify(sa));
+    if (c.zones && typeof c.zones === 'object') Object.values(c.zones).forEach(z => { if (z && typeof z === 'object') delete z.pixels; });
+    return c;
+  }
+  const _privateRef = uid => db.collection('users').doc(uid).collection('private').doc('skinAnalysis');
+  const _err = e => (e && (e.code || e.message)) || 'erreur';
+
   // ─── Sauvegarder le profil sur Firestore ─────────────────────
-  // Retourne { ok, signedIn, error } : l'appelant peut prévenir l'utilisatrice si l'écriture échoue (jamais d'échec silencieux).
+  // Retourne { ok, signedIn, error } : l'appelant prévient l'utilisatrice et réessaie si l'écriture échoue (jamais d'échec silencieux).
+  // La routine part en premier (c'est le plus important), l'analyse photo ensuite, à part.
   async function save(uid, profileData) {
     if (!db || !uid) return { ok: true, signedIn: false };      // pas connectée : sauvegarde locale seulement
+    // Firestore refuse les valeurs « undefined » : on nettoie (même résultat que la copie locale)
+    const clean = JSON.parse(JSON.stringify(profileData || {}));
+    const sa = light(clean.skinAnalysis);
+    delete clean.skinAnalysis;
+    if (clean.answers) delete clean.answers.photoData;
+    if (clean.skincare && clean.skincare.answers) delete clean.skincare.answers.photoData;
+    let privOk = true, error = null;
+    if (sa) {
+      try { await _privateRef(uid).set({ data: sa, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
+      catch (e) { privOk = false; error = _err(e); console.error('[FirestoreProfile] Analyse photo NON enregistrée :', e && e.message); }
+    }
     try {
-      // Firestore refuse les valeurs « undefined » : on nettoie (même résultat que la copie locale)
-      const clean = JSON.parse(JSON.stringify(profileData));
+      // Une fois l'analyse rangée à part, l'ancienne copie lourde est retirée de la fiche (sinon la fiche reste trop lourde)
+      if (sa && privOk) clean.skinAnalysis = firebase.firestore.FieldValue.delete();
       const size = JSON.stringify(clean).length;
       if (size > 900000) console.error('[FirestoreProfile] profil très volumineux (' + Math.round(size / 1024) + ' Ko) : la limite Firestore est de 1 Mo');
       await db.collection('users').doc(uid).set({
@@ -28,11 +53,29 @@ const FirestoreProfile = (() => {
         updatedAt: firebase.firestore.FieldValue.serverTimestamp()
       }, { merge: true });
       console.log('[FirestoreProfile] Profil sauvegardé sur Firestore ✓');
-      return { ok: true, signedIn: true };
     } catch (e) {
       console.error('[FirestoreProfile] Écriture Firestore ÉCHOUÉE :', e && e.message, e && e.code);
-      return { ok: false, signedIn: true, error: (e && (e.code || e.message)) || 'erreur' };
+      return { ok: false, signedIn: true, error: _err(e) };
     }
+    return privOk ? { ok: true, signedIn: true } : { ok: false, signedIn: true, error, routineSaved: true };
+  }
+
+  // ─── Charger le profil, en distinguant « lecture ratée » et « rien sur le compte » ───
+  // { ok:true, profile } (profile = null si le compte n'a pas encore de profil) ; { ok:false, error } si la lecture a échoué.
+  async function loadStatus(uid) {
+    if (!db || !uid) return { ok: false, error: 'non-connectee' };
+    let doc;
+    try { doc = await db.collection('users').doc(uid).get(); }
+    catch (e) { console.warn('[FirestoreProfile] Erreur load:', e && e.message); return { ok: false, error: _err(e) }; }
+    const profile = (doc.exists && doc.data().profile) ? doc.data().profile : null;
+    if (profile) {
+      // L'analyse photo rangée à part est remise avec le profil (une ancienne analyse restée dans la fiche est allégée)
+      try { const p = await _privateRef(uid).get(); if (p.exists && p.data().data) profile.skinAnalysis = p.data().data; }
+      catch (e) { console.warn('[FirestoreProfile] analyse photo non relue :', e && e.message); }
+      if (profile.skinAnalysis) profile.skinAnalysis = light(profile.skinAnalysis);
+      console.log('[FirestoreProfile] Profil chargé depuis Firestore ✓');
+    }
+    return { ok: true, profile };
   }
 
   // ─── Suivi du cycle (données de santé) : champ SÉPARÉ users/{uid}.cycle, jamais dans « profile » ──
@@ -89,19 +132,10 @@ const FirestoreProfile = (() => {
   }
 
   // ─── Charger le profil depuis Firestore ──────────────────────
+  // (ancienne forme, gardée pour compatibilité : null si rien OU si la lecture a échoué — préférer loadStatus)
   async function load(uid) {
-    if (!db || !uid) return null;
-    try {
-      const doc = await db.collection('users').doc(uid).get();
-      if (doc.exists && doc.data().profile) {
-        console.log('[FirestoreProfile] Profil chargé depuis Firestore ✓');
-        return doc.data().profile;
-      }
-      return null;
-    } catch (e) {
-      console.warn('[FirestoreProfile] Erreur load:', e.message);
-      return null;
-    }
+    const st = await loadStatus(uid);
+    return st.ok ? st.profile : null;
   }
 
   // ─── Skin Journey (suivi d'évolution) ────────────────────────
@@ -128,6 +162,6 @@ const FirestoreProfile = (() => {
     }
   }
 
-  return { init, save, load, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle, saveWish, deleteWish, loadWish, saveRoutineHistory, loadRoutineHistory };
+  return { init, save, load, loadStatus, light, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle, saveWish, deleteWish, loadWish, saveRoutineHistory, loadRoutineHistory };
 
 })();

@@ -579,6 +579,9 @@ const SkinAnalysis = (() => {
       : 0.5;
     const eyeContrast = detectEyeContrast(sourceCanvas, landmarks, w, h, skinLumNorm);
 
+    // Les pixels de peau (morceaux de la photo, jusqu'à 336 Ko par zone) ne servent qu'au calcul ci-dessus : on ne les garde pas.
+    // Ils rendaient la fiche du compte trop lourde (> 1 Mo) et Firestore refusait alors d'enregistrer la routine.
+    Object.values(zoneResults).forEach(z => { delete z.pixels; });
     return { zones: zoneResults, undertone, skinType, globalScore, faceShape, cernes, carnation, eyeContrast, analyzedAt: new Date().toISOString() };
   }
 
