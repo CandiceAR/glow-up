@@ -273,7 +273,7 @@ const ProductCatalog = (() => {
             <span class="product-brand">${product.brand}</span>
             <span class="product-category-tag">${categoryLabel}</span>
           </div>
-          <h3 class="product-name">${product.name}</h3>
+          <h3 class="product-name">${ProductName.withoutBrand(product.brand, product.name)}</h3>
           <div class="product-card-row">
             ${colorDot}
             <div class="product-rating">${ratingStars} <span>${product.rating || '—'}</span></div>
@@ -309,7 +309,7 @@ const ProductCatalog = (() => {
           <img src="${paired.imageUrl}" alt="${paired.name}" onerror="this.onerror=null;this.style.opacity='0'">
           <div class="modal-paired-info">
             <span class="product-brand">${paired.brand}</span>
-            <p class="modal-paired-name">${paired.name}</p>
+            <p class="modal-paired-name">${ProductName.withoutBrand(paired.brand, paired.name)}</p>
             <span class="modal-paired-price">${paired.price.toFixed(2).replace('.', ',')} €</span>
           </div>
           <a class="btn btn-amazon btn-amazon-sm" href="${paired.amazonUrl || paired.shopUrl || '#'}" target="_blank" rel="noopener nofollow sponsored">Acheter</a>
@@ -326,7 +326,7 @@ const ProductCatalog = (() => {
         </div>
         <div class="modal-product-info">
           <span class="product-brand">${p.brand}</span>
-          <h2>${p.name}</h2>
+          <h2>${ProductName.withoutBrand(p.brand, p.name)}</h2>
           ${colorInfo}
           <div class="product-rating">${ratingStars} <span>(${p.rating || '—'}/5)</span></div>
           <p class="product-desc">${p.description || ''}</p>
@@ -438,7 +438,7 @@ const ProductCatalog = (() => {
       ${d.imageUrl ? `<img class="dupe-img" src="${d.imageUrl}" alt="${d.name}" onerror="this.style.display='none'">` : ''}
       <div class="dupe-info">
         <span class="dupe-brand">${d.brand || ''}</span>
-        <span class="dupe-name">${d.name || ''}</span>
+        <span class="dupe-name">${ProductName.withoutBrand(d.brand, d.name)}</span>
         <span class="dupe-reason">${reason}</span>
       </div>
       <div class="dupe-price"><s>${product.price.toFixed(2).replace('.', ',')} €</s><strong>${d.price.toFixed(2).replace('.', ',')} €</strong></div>`;

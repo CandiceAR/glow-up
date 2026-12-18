@@ -851,7 +851,7 @@ const Questionnaire = (() => {
     box.innerHTML = res.map(p => `
       <div class="cr-result" onclick="Questionnaire.crAdd('${p.id}')">
         <span class="cr-result-brand">${p.brand || ''}</span>
-        <span class="cr-result-name">${p.name || ''}</span>
+        <span class="cr-result-name">${ProductName.withoutBrand(p.brand, p.name)}</span>
         <span class="cr-result-add">+ Ajouter</span>
       </div>`).join('');
   }

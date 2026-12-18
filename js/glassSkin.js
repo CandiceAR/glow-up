@@ -100,7 +100,7 @@ const GlassSkinScan = (() => {
     const sugHtml = sug ? `<div class="gs-sug">
         <p class="gs-sug-h">Pour compléter : ${esc(sug.brings.join(' + '))}</p>
         <div class="gs-sug-prod">${prodImg(sug.product)}
-          <span class="gs-sug-info"><span class="gs-sug-brand">${esc(sug.product.brand || '')}</span><span class="gs-sug-name">${esc(sug.product.name || '')}</span>
+          <span class="gs-sug-info"><span class="gs-sug-brand">${esc(sug.product.brand || '')}</span><span class="gs-sug-name">${esc(ProductName.withoutBrand(sug.product.brand, sug.product.name))}</span>
           <span class="gs-sug-meta">${sug.result.score}/${sug.result.total} actifs glass skin${sug.product.price != null ? ' · ' + Number(sug.product.price).toFixed(2).replace('.', ',') + ' €' : ''}</span></span></div>
         ${(typeof ProductCatalog !== 'undefined' && ProductCatalog.openProductModal) ? `<button type="button" class="gs-sug-btn" onclick="ProductCatalog.openProductModal('${esc(sug.product.id)}')">Voir le produit</button>` : ''}
       </div>` : '';

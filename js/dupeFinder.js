@@ -178,7 +178,7 @@ const DupeFinder = (() => {
     const p = S.identified || {};
     const bits = [
       p.brand ? `<span class="df-id-brand">${p.brand}</span>` : '',
-      p.name ? `<h2 class="df-id-name">${p.name}</h2>` : '',
+      p.name ? `<h2 class="df-id-name">${ProductName.withoutBrand(p.brand, p.name)}</h2>` : '',
       `<div class="df-id-meta">
         <span class="df-chip">${CAT_LABEL[p.category] || 'Produit'}</span>
         ${p.shade ? `<span class="df-chip">Teinte : ${p.shade}</span>` : ''}
@@ -333,7 +333,7 @@ const DupeFinder = (() => {
           <span class="df-row-img">${o.img}</span>
           <span class="df-row-main">
             <span class="df-row-brand">${o.brand || ''}</span>
-            <span class="df-row-name">${o.name || ''}</span>
+            <span class="df-row-name">${ProductName.withoutBrand(o.brand, o.name)}</span>
             ${o.meta ? `<span class="df-row-meta2">${o.meta}</span>` : ''}
           </span>
           <span class="df-row-price">${o.price}</span>

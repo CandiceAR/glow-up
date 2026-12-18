@@ -49,7 +49,7 @@ async function startApp(uid, budget, seed) {
 async function scanAndAct(c, prod, click) {
   const spec = Object.assign({ keyActives: [], confidence: 'high' }, prod);
   c.fetch = async () => ({ ok: true, status: 200, json: async () => spec });
-  c.document.getElementById = id => (id === 'scanConfName' ? { value: (spec.brand ? spec.brand + ' ' : '') + spec.name } : id === 'scanConfType' ? { value: spec.category } : c.holder);
+  c.document.getElementById = id => (id === 'scanConfName' ? { value: require(path.join(ROOT, 'lib', 'productName.js')).display(spec.brand, spec.name) } : id === 'scanConfType' ? { value: spec.category } : c.holder);
   await c.SP.scan('data:image/jpeg;base64,AAAA'); await c.SP.confirmType();
   const html = c.holder.innerHTML;
   const state = { offer: /Remplacer « /.test(html), add: /Ajouter à ma routine/.test(html) };
@@ -127,6 +127,9 @@ const NO = /rien d'équivalent/;
   await scanAndAct(c, { brand: dyn.brand, name: dyn.name, category: 'moisturizer' });
   r = await scanWithAI(c, { brand: dyn.brand, name: dyn.name, category: 'moisturizer' });
   check('écran : « déjà dans ta routine », sans « rien d’équivalent »', /déjà dans ta routine/.test(r.text) && !NO.test(r.text));
+  const head = (r.html.match(/<span class="scan-prod-brand">([^<]*)<\/span>\s*<span class="scan-prod-name">([^<]*)<\/span>/) || []).slice(1);
+  console.log('   en-tête de l’écran : marque « ' + head[0] + ' » / nom « ' + head[1] + ' »');
+  check('en-tête : « Beauty of Joseon » en petit au-dessus, « Dynasty Cream » en dessous (pas de répétition)', head[0] === 'Beauty of Joseon' && head[1] === 'Dynasty Cream');
 
   done('Scan : une seule décision doublon oui/non');
 })().catch(e => { console.error(e); process.exit(1); });

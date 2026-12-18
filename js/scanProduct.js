@@ -254,7 +254,7 @@ const ScanProduct = (() => {
           ${S.photo ? `<img src="${S.photo}" alt="Photo de ton produit" style="width:64px;height:64px;object-fit:cover;border-radius:12px;flex:none;border:1px solid rgba(0,0,0,.1);">` : ''}
           <div class="scan-prod-id">
             <span class="scan-prod-brand">${_esc(p.brand || '')}</span>
-            <span class="scan-prod-name">${_esc(p.name || 'Produit')}</span>
+            <span class="scan-prod-name">${_esc(ProductName.withoutBrand(p.brand, p.name) || 'Produit')}</span>
           </div>
         </div>
 

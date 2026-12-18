@@ -456,7 +456,7 @@ const MakeupRoutine = (() => {
           </div>
           <div class="premium-card-content">
             <span class="premium-card-brand">${brand}</span>
-            <h3 class="premium-card-name">${name}</h3>
+            <h3 class="premium-card-name">${ProductName.withoutBrand(brand, name)}</h3>
             <p class="premium-card-desc">${description || ''}</p>
             ${rating ? `<div class="premium-card-rating">★ ${rating}</div>` : ''}
             <div class="premium-card-price-row">
@@ -551,7 +551,7 @@ const MakeupRoutine = (() => {
   }
   function _mkAltCard(p, reason) {
     const compareUrl = `https://www.google.com/search?q=${encodeURIComponent(ProductName.display(p.brand, p.name))}&tbm=shop`;
-    const nm = (p.name || '').length > 40 ? (p.name.slice(0, 39) + '…') : (p.name || '');
+    const nm0 = ProductName.withoutBrand(p.brand, p.name), nm = nm0.length > 40 ? (nm0.slice(0, 39) + '…') : nm0;   // marque déjà écrite au-dessus
     const canCompare = (typeof ProductCatalog !== 'undefined') ? ProductCatalog.isComparable(p) : true;
     return `
       <div class="alt-card">

@@ -36,4 +36,29 @@ FILES.forEach(f => {
 });
 check('index.html charge lib/productName.js avant les autres scripts', /<script src="lib\/productName\.js\?v=\d+"><\/script>\s*<script src="js\/lookGenerator/.test(read('index.html')));
 
+console.log('\n── Marque écrite en petit AU-DESSUS du nom : le nom ne la répète pas ──');
+check('« BEAUTY OF JOSEON » au-dessus → « Dynasty Cream » en dessous', PN.withoutBrand('Beauty of Joseon', 'Beauty of Joseon Dynasty Cream') === 'Dynasty Cream');
+check('nom sans la marque : inchangé (« The Cream »)', PN.withoutBrand('Augustinus Bader', 'The Cream') === 'The Cream');
+check('majuscules / accents / ponctuation : « Avène » + « Avene Cicalfate+ » → « Cicalfate+ » ; « Dr.Jart+ » → « Cicapair… »', PN.withoutBrand('Avène', 'Avene Cicalfate+') === 'Cicalfate+' && PN.withoutBrand('Dr.Jart+', 'Dr.Jart+ Cicapair Tiger Grass') === 'Cicapair Tiger Grass' && PN.withoutBrand('La Roche-Posay', 'La Roche-Posay Effaclar Duo+') === 'Effaclar Duo+');
+check('« COSRX - Advanced Snail 96 » → « Advanced Snail 96 » (tiret retiré)', PN.withoutBrand('COSRX', 'COSRX - Advanced Snail 96') === 'Advanced Snail 96');
+check('nom = la marque seule (« CeraVe ») : gardé, jamais vide', PN.withoutBrand('CeraVe', 'CeraVe') === 'CeraVe');
+check('mêmes lettres sans être la marque (« Nuxe » / « Nuxellence ») : inchangé', PN.withoutBrand('Nuxe', 'Nuxellence Éclat') === 'Nuxellence Éclat');
+const empties = CAT.filter(p => p.name && !PN.withoutBrand(p.brand, p.name).trim());
+check('aucun des ' + CAT.length + ' produits n’a un nom vide sous sa marque', empties.length === 0);
+const stillDup = CAT.filter(p => p.brand && p.name && PN.fold(PN.withoutBrand(p.brand, p.name)).startsWith(PN.fold(p.brand) + ' '));
+check('aucun nom sous la marque ne recommence par la marque', stillDup.length === 0, stillDup.slice(0, 3).map(p => p.name).join(' ; '));
+// Chaque écran « marque au-dessus » : le nom juste après passe par withoutBrand
+const PAIRS = [['currentRoutine', 'cr-kept-name'], ['dupeFinder', 'df-row-name'], ['glassSkin', 'gs-sug-name'], ['makeupRoutine', 'premium-card-name'], ['productCatalog', 'product-name'],
+  ['productCatalog', 'modal-paired-name'], ['productCatalog', 'dupe-name'], ['questionnaire', 'cr-result-name'], ['routineAnalyzer', 'ra-result-name'], ['routineAnalyzer', 'ra-miss-name'],
+  ['routineEdit', 're-prod-name">${_esc(P'], ['routineRenderer', 'step-product-name'], ['routineRenderer', 'premium-card-name'], ['routineScreen', 'rs-pname'], ['scanProduct', 'scan-prod-name'],
+  ['skinAnalysis', 'prob-prod-name'], ['skinAnalysis', 'budget-item-name'], ['skinAnalysis', 'mkr-reco-name'], ['wishlist', 'wl-name']];
+PAIRS.forEach(([f, cls]) => {
+  const src = read('js/' + f + '.js');
+  const lines = src.split('\n').filter(l => l.includes(cls.startsWith('re-prod') ? cls.replace('${_esc(P', '') : 'class="' + cls + '"'));
+  const ok = lines.length && lines.every(l => /withoutBrand|\$\{nm\}|esc\(name\)|Ton produit actuel|\$\{_pName|\$\{text\}/.test(l));
+  check(f + '.js (' + cls.split('"')[0] + ') : nom sous la marque sans répétition', ok, lines.map(l => l.trim().slice(0, 80)).join(' | '));
+});
+check('cartes « alternatives » : le nom raccourci est calculé après avoir retiré la marque', /nm0 = ProductName\.withoutBrand/.test(read('js/routineRenderer.js')) && /nm0 = ProductName\.withoutBrand/.test(read('js/makeupRoutine.js')));
+check('routineScreen.js : name calculé par la fonction commune', /const name = ProductName\.withoutBrand\(brand, p\.name\)/.test(read('js/routineScreen.js')));
+
 done('Nom de produit affiché (marque jamais répétée, jamais perdue)');

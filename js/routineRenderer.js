@@ -589,7 +589,7 @@ const RoutineRenderer = (() => {
         ${product.imageUrl ? `<img class="step-product-img" src="${product.imageUrl}" alt="${product.name}" onerror="this.onerror=null;this.style.display='none'">` : ''}
         <div class="step-product-info">
           <div class="step-product-brand">${product.brand}</div>
-          <div class="step-product-name">${product.name}</div>
+          <div class="step-product-name">${ProductName.withoutBrand(product.brand, product.name)}</div>
           <div class="step-product-meta">
             <span class="step-product-stars">${stars}</span>
             <span class="step-product-price">${product.price ? product.price.toFixed(2).replace('.', ',') + ' €' : ''}</span>
@@ -1325,7 +1325,7 @@ const RoutineRenderer = (() => {
             ${product.userChoice ? '<span class="user-choice-tag">✦ Ton choix</span>' : ''}
             ${(step && step.flagship && step.flagship === (AppState.questionnaire?.answers?.flagshipActive) && typeof Flagship !== 'undefined' && Flagship.has(product, step.flagship)) ? '<span class="flagship-badge">Ton actif phare ✨</span>' : ''}
             <span class="premium-card-brand">${brand || ''}</span>
-            <h3 class="premium-card-name">${name || ''}</h3>
+            <h3 class="premium-card-name">${ProductName.withoutBrand(brand, name)}</h3>
             ${sentence ? `<p class="premium-card-desc">💡 ${sentence}</p>` : ''}
             <div class="premium-card-meta">
               ${rating ? `<span class="pc-rating">★ ${String(rating).replace('.', ',')}</span>` : ''}
@@ -1691,7 +1691,7 @@ const RoutineRenderer = (() => {
 
   function _altCard(p, reason) {
     const compareUrl = `https://www.google.com/search?q=${encodeURIComponent(ProductName.display(p.brand, p.name))}&tbm=shop`;
-    const nm = (p.name || '').length > 40 ? (p.name.slice(0, 39) + '…') : (p.name || '');
+    const nm0 = ProductName.withoutBrand(p.brand, p.name), nm = nm0.length > 40 ? (nm0.slice(0, 39) + '…') : nm0;   // marque déjà écrite au-dessus
     const canCompare = (typeof ProductCatalog !== 'undefined') ? ProductCatalog.isComparable(p) : true;
     return `
       <div class="alt-card">

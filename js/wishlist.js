@@ -119,7 +119,7 @@ const Wishlist = (() => {
       <div class="wl-img">${img}</div>
       <div class="wl-main">
         <span class="wl-brand">${esc(it.brand)}</span>
-        <span class="wl-name">${esc(it.name)}</span>
+        <span class="wl-name">${esc(ProductName.withoutBrand(it.brand, it.name))}</span>
         <span class="wl-chip wl-chip--${esc(it.verdict)}">${v[0]} ${v[1]}</span>
         <span class="wl-date">Ajouté le ${esc(_date(it.addedAt))}</span>
         ${_dupLine(it)}

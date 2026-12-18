@@ -230,7 +230,7 @@ const RoutineAnalyzer = (() => {
     box.innerHTML = res.map(p => `
       <div class="ra-result" onclick="RoutineAnalyzer.addFromCatalog('${p.id}')">
         <span class="ra-result-brand">${p.brand || ''}</span>
-        <span class="ra-result-name">${p.name || ''}</span>
+        <span class="ra-result-name">${ProductName.withoutBrand(p.brand, p.name)}</span>
         <span class="ra-result-add">+ Ajouter</span>
       </div>`).join('');
   }
@@ -815,7 +815,7 @@ const RoutineAnalyzer = (() => {
         ${p.imageUrl ? `<img src="${p.imageUrl}" class="ra-opt-prod-img" alt="" loading="lazy" onerror="this.style.display='none'">` : '<div class="ra-opt-prod-img ra-opt-prod-noimg">🧴</div>'}
         <div class="ra-opt-prod-info">
           <span class="ra-opt-prod-brand">${p.brand || ''}</span>
-          <span class="ra-opt-prod-name">${p.name || ''}</span>
+          <span class="ra-opt-prod-name">${ProductName.withoutBrand(p.brand, p.name)}</span>
           ${p.price != null ? `<span class="ra-opt-prod-price">${p.price.toFixed(2).replace('.', ',')} €</span>` : ''}
         </div>
         ${buy ? `<a class="ra-opt-buy" href="${url}" target="_blank" rel="noopener nofollow${isAff ? ' sponsored' : ''}" ${isAff ? `onclick="if(typeof trackAmazonClick==='function')trackAmazonClick('${p.id}')"` : ''}>Voir →</a>` : ''}
@@ -899,7 +899,7 @@ const RoutineAnalyzer = (() => {
             ${a.imageUrl ? `<img src="${_esc(a.imageUrl)}" class="ra-miss-img" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : ''}
             <div class="ra-miss-info">
               <span class="ra-miss-brand">${_esc(a.brand || '')}</span>
-              <span class="ra-miss-name">${_esc(a.name || '')}</span>
+              <span class="ra-miss-name">${_esc(ProductName.withoutBrand(a.brand, a.name))}</span>
               <span class="ra-miss-meta">${[a.price != null ? Number(a.price).toFixed(2).replace('.', ',') + ' €' : '', a.volumeMl ? a.volumeMl + ' ml' : ''].filter(Boolean).join(' · ')}</span>
             </div>
           </div>

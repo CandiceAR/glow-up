@@ -190,7 +190,7 @@ const RoutineEdit = (() => {
       const who = r.kept
         ? `<span class="re-prod-name">Ton produit actuel</span><span class="re-prod-sub">${_esc(ProductName.display(r.kept.brand, r.kept.name))}</span>`
         : p
-          ? `<span class="re-prod-brand">${_esc(p.brand)}</span><span class="re-prod-name">${_esc(p.name)}</span>`
+          ? `<span class="re-prod-brand">${_esc(p.brand)}</span><span class="re-prod-name">${_esc(ProductName.withoutBrand(p.brand, p.name))}</span>`
           : '<span class="re-prod-name re-muted">Aucun produit pour cette étape</span>';
       return `
         <div class="re-row${r.overridden ? ' re-row--mine' : ''}">
@@ -268,7 +268,7 @@ const RoutineEdit = (() => {
     return `
       <button type="button" class="re-cand${mine ? ' is-current' : ''}" data-id="${_esc(p.id)}" onclick="RoutineEdit.choose(this.dataset.id)">
         <span class="re-thumb">${_thumb(p)}</span>
-        <span class="re-cand-txt"><span class="re-prod-brand">${_esc(p.brand)}</span><span class="re-prod-name">${_esc(p.name)}</span>${cat}</span>
+        <span class="re-cand-txt"><span class="re-prod-brand">${_esc(p.brand)}</span><span class="re-prod-name">${_esc(ProductName.withoutBrand(p.brand, p.name))}</span>${cat}</span>
         ${price}${mine ? '<span class="re-check" aria-label="Produit actuel">✓</span>' : ''}
       </button>`;
   }

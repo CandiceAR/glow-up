@@ -86,8 +86,7 @@ const RoutineScreen = (() => {
   // ── Fiche d'une étape ──
   function productBlock(p) {
     const brand = String(p.brand || '').trim();
-    let name = String(p.name || '');
-    if (brand && name.toLowerCase().indexOf(brand.toLowerCase()) === 0) name = name.slice(brand.length).replace(/^[\s\-–:]+/, '') || name;   // la marque n'est pas répétée dans le nom
+    const name = ProductName.withoutBrand(brand, p.name);   // la marque, écrite au-dessus, n'est pas répétée dans le nom
     const img = p.imageUrl ? `<img src="${esc(p.imageUrl)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'">` : '';
     const meta = p.rating ? '★ ' + String(p.rating).replace('.', ',') : '';
     const price = p.price != null ? `<span class="rs-pprice">${eur(p.price)}</span>` : '';

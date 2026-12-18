@@ -238,7 +238,7 @@ const CurrentRoutine = (() => {
           ${img ? `<img src="${img}" alt="${entry.name}" class="cr-kept-img" loading="lazy" onerror="this.style.display='none'">` : '<div class="cr-kept-icon">🫙</div>'}
           <div class="cr-kept-info">
             <span class="cr-kept-brand">${entry.brand || ''}${entry.loved ? ' <span class="cr-heart">❤️</span>' : ''}</span>
-            <h3 class="cr-kept-name">${entry.name || ''}</h3>
+            <h3 class="cr-kept-name">${ProductName.withoutBrand(entry.brand, entry.name)}</h3>
             <p class="cr-kept-reason">${ev.reason}</p>
             <p class="cr-kept-note">Tu l'utilises déjà — inutile de racheter.</p>
           </div>

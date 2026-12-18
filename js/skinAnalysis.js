@@ -2028,7 +2028,7 @@ const SkinAnalysis = (() => {
             </div>
             <div class="prob-prod-info">
               <span class="prob-prod-brand">${p.brand}</span>
-              <p class="prob-prod-name">${p.name}</p>
+              <p class="prob-prod-name">${ProductName.withoutBrand(p.brand, p.name)}</p>
               ${p.price ? `<span class="prob-prod-price">${p.price.toFixed(2).replace('.', ',')} €</span>` : ''}
             </div>
             <a class="btn btn-amazon prob-prod-buy"
@@ -2078,7 +2078,7 @@ const SkinAnalysis = (() => {
         </div>
         <div class="budget-item-info">
           <span class="budget-item-brand">${p.brand}</span>
-          <p class="budget-item-name">${p.name}</p>
+          <p class="budget-item-name">${ProductName.withoutBrand(p.brand, p.name)}</p>
           ${p.shadeName ? `<span class="budget-item-shade">${p.shadeName}</span>` : ''}
         </div>
         <div class="budget-item-right">
@@ -3470,7 +3470,7 @@ const SkinAnalysis = (() => {
           </div>
           <div class="mkr-reco-body">
             <span class="mkr-reco-brand">${p.brand}</span>
-            <p class="mkr-reco-name">${p.name}</p>
+            <p class="mkr-reco-name">${ProductName.withoutBrand(p.brand, p.name)}</p>
             ${p.shadeName ? `<span class="mkr-reco-shade">${p.shadeName}</span>` : ''}
             <span class="mkr-reco-price">${p.price ? p.price.toFixed(2).replace('.', ',') + ' €' : ''}</span>
             ${reason ? `<p class="mkr-reco-reason">${reason}</p>` : ''}

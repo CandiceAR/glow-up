@@ -70,7 +70,7 @@ const ctx = { console, window: {}, setTimeout, clearTimeout, RoutineVerdict: RV,
   localStorage: { _s: {}, getItem(k) { return this._s[k] || null; }, setItem(k, v) { this._s[k] = String(v); } },
   ProductCatalog: { openProductModal() {} }, Subscription: { getPlan: () => 'glowplus' }, showToast() {} };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'routineAnalyzer.js'), 'utf8') + '\nglobalThis.__RA = RoutineAnalyzer;', ctx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'lib', 'productName.js'), 'utf8'), ctx); vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'routineAnalyzer.js'), 'utf8') + '\nglobalThis.__RA = RoutineAnalyzer;', ctx);
 const GEL = byId('m321') || CAT.find(p => p.category === 'cleanser');
 ctx.AppState = { user: { uid: null }, face: {}, questionnaire: { answers: DESHY }, products: { catalog: CAT } };
 ctx.localStorage.setItem('glow_routine_analysis', JSON.stringify({ score: 70, moment: 'matin',
@@ -80,7 +80,7 @@ ctx.__RA.reconsult();
 const h = holder.innerHTML;
 const strip = s => s.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
 check('la carte de l\'Eucerin affiche le message, puis l\'actif expliqué', /Ton produit est bien, mais il lui manque des céramides\. Ils retiennent l’eau dans ta peau\./.test(strip(h)));
-check('… puis l\'alternative CeraVe : 14,00 € · 52 ml, ses points forts, UN bouton « Voir le produit »', /CeraVe Crème Hydratante Visage/.test(h) && /14,00 € · 52 ml/.test(h) && /✓ 3 céramides essentiels/.test(h) && (h.match(/ra-miss-btn/g) || []).length === 1);
+check('… puis l\'alternative CeraVe : 14,00 € · 52 ml, ses points forts, UN bouton « Voir le produit »', /ra-miss-brand">CeraVe<\/span>/.test(h) && /ra-miss-name">Crème Hydratante Visage/.test(h) && /14,00 € · 52 ml/.test(h) && /✓ 3 céramides essentiels/.test(h) && (h.match(/ra-miss-btn/g) || []).length === 1);
 check('… et le rappel « Garde ton étape SPF : ton Eucerin t\'apportait le SPF 30. »', /Garde ton étape SPF : ton Eucerin t’apportait le SPF 30\./.test(h));
 check('le produit d\'origine reste dans la routine (« Tu la gardes »)', /Tu la gardes/.test(h) && /Ton produit reste dans ta routine/.test(h));
 check('produit « Déconseillé » : pas de « Ton produit est bien » (on ne se contredit pas)', (() => {
@@ -112,7 +112,7 @@ check('produit « Déconseillé » : pas de « Ton produit est bien » (on ne se
       return json({});
     } };
   vm.createContext(c2);
-  vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'routineAnalyzer.js'), 'utf8') + '\nglobalThis.__RA = RoutineAnalyzer;', c2);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'lib', 'productName.js'), 'utf8'), c2); vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'routineAnalyzer.js'), 'utf8') + '\nglobalThis.__RA = RoutineAnalyzer;', c2);
   c2.AppState = { user: { uid: 'u1' }, face: {}, questionnaire: { answers: {} }, products: { catalog: CAT } };
   const RA = c2.__RA, wait = ms => new Promise(r => setTimeout(r, ms));
   RA.initScreen(); RA.start('matin');
