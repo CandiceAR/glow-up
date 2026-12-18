@@ -66,7 +66,8 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
   let html = await scan(c, { brand: cr.brand, name: cr.name, category: 'moisturizer' });
   let pg = strip(html);
   check('verdict simple en 3 mentions (ici « Fait pour toi » ou « Pas idéal », jamais l’ancien jargon)', /(Fait pour toi|Pas idéal|Pas adapté)/.test(pg) && !/Oui, ce produit peut te convenir/.test(pg), pg.slice(0, 160));
-  check('sans équivalent dans la routine : « Tu n’as rien d’équivalent dans ta routine. »', /Tu n'as rien d'équivalent dans ta routine\./.test(pg));
+  // 18/12/2026 : une crème alors que Glow Up propose déjà une crème = même rôle → bloc 🔁 + « Remplacer » (avant : « rien d'équivalent » ET « Remplacer », contradictoires)
+  check('ligne doublon cohérente avec le bouton : 🔁 + « Remplacer », ou « rien d’équivalent » sans « Remplacer » — jamais les deux', /Remplacer « /.test(pg) ? (/Tu as déjà « /.test(pg) && !/rien d'équivalent/.test(pg)) : /Tu n'as rien d'équivalent dans ta routine\./.test(pg), pg.slice(0, 260));
   check('les 3 actions en bas : « Ajouter à ma routine » (ou « Remplacer »), « Ajouter à ma liste d’envies », « Voir un dupe »', /(Ajouter à ma routine|Remplacer «)/.test(pg) && /Ajouter à ma liste d'envies/.test(pg) && /Voir un dupe/.test(pg));
   check('le détail (actifs clés, comment l’utiliser…) est conservé, replié sous « Voir le détail »', /<details class="scan-more">/.test(html) && /Voir le détail/.test(pg) && /Comment l'utiliser/.test(pg));
   check('1 à 2 phrases d’explication maximum au-dessus du détail', (html.split('<details')[0].match(/class="scan-why"/g) || []).length <= 1);

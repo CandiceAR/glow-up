@@ -229,10 +229,17 @@ const ScanProduct = (() => {
     // En petit budget, le soir n'est pas affiché : pas d'ajout d'étape qui resterait invisible.
     const canAdd = hasRoutine && v !== 'red' && (f.replaceOffer || !f.lowBudget || f.slotState === 'empty');
     const offer = v !== 'red' && f.replaceOffer && f.replaceKey;
-    const reasons = (r.reasons || []).map(x => `<li>${x}</li>`).join('');
-    // 1 à 2 phrases d'explication (sans les phrases de doublon : elles ont leur ligne)
-    const why = (r.reasons || []).map(_strip).filter(x => x && !/doublon|même rôle/i.test(x)).slice(0, 2);
-    const dup = f.ownedDup;
+    const reasons = (r.reasons || []).filter(x => !((f.duplicate || f.ownedDup) && /aucun conflit|aucun doublon|rien d.équivalent|pas de doublon/i.test(_strip(x)))).map(x => `<li>${x}</li>`).join('');
+    // Doublon : UNE seule décision (computeFacts) → soit le bloc 🔁, soit « rien d'équivalent », jamais les deux
+    const dup = f.duplicate || f.ownedDup || null;
+    // 1 à 2 phrases d'explication (sans les phrases de doublon : elles ont leur ligne ; et, s'il y a un doublon,
+    // sans « aucun conflit / rien d'équivalent avec ta routine » qui le contredirait)
+    const NO_DUP = /aucun conflit|aucun doublon|rien d.équivalent|pas de doublon/i;
+    const why = (r.reasons || []).map(_strip).filter(x => x && !/doublon|même rôle/i.test(x) && !(dup && NO_DUP.test(x))).slice(0, 2);
+    // Alerte de l'IA : masquée quand elle ne fait que répéter le doublon (le bloc 🔁 le dit déjà) ; gardée si elle porte une alerte sécurité / un conflit
+    const noteTxt = _strip(r.note);
+    const note = (r.note && dup && /doublon|même rôle|remplacer/i.test(noteTxt) && !f.safety && !(f.conflicts || []).length) ? ''
+      : (r.note && dup && NO_DUP.test(noteTxt) ? '' : r.note);
     const dupHtml = dup
       ? (dup.same
         ? `<div class="scan-dup scan-dup--yes">🔁 <span>Ce produit est <strong>déjà dans ta routine</strong>.</span></div>`
@@ -259,7 +266,7 @@ const ScanProduct = (() => {
 
         ${dupHtml}
 
-        ${r.note ? `<div class="scan-note">⚠️ ${r.note}</div>` : ''}
+        ${note ? `<div class="scan-note">⚠️ ${note}</div>` : ''}
         ${f.fragranceNote && f.fragranceNote !== r.note && f.fragranceLevel !== 'info' ? `<div class="scan-note scan-note--soft">🌸 ${_esc(f.fragranceNote)}</div>` : ''}
 
         <details class="scan-more">
@@ -1010,6 +1017,17 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
     else if (addresses.length)                                                    verdict = 'green';
     else                                                                          verdict = 'orange';
 
+    // Doublon : UNE seule décision (oui/non) pour tout l'écran (bloc 🔁 / ✨, bouton, texte de l'IA).
+    // D'abord un produit qu'elle possède (même produit, même rôle, même actif) ; sinon le produit de l'étape visée
+    // dans sa routine, y compris une proposition de Glow Up (avant le 18/12/2026, celle-ci était ignorée par le bloc ✨ → contradiction).
+    const owned1 = duplicateWithOwned({ brand: prod.brand, name: prod.name, category: prod.category, actifs: compo.actifs });
+    let duplicate = owned1 ? Object.assign({ mine: true }, owned1) : null;
+    if (!duplicate && slot && slot.state !== 'empty' && slot.label) {
+      duplicate = { label: slot.label, kind: slot.kind, mine: slot.state === 'mine' };
+      if (slot.kind === 'actifs' && slot.shared) duplicate.active = slot.shared;
+    }
+    if (duplicate && !duplicateOf) duplicateOf = '« ' + duplicate.label + (duplicate.mine ? ' » que tu utilises déjà' : ' », proposé dans ta routine');
+
     // Après 35 ans : le produit contient-il l'un des 6 actifs phares ?
     const ageNow = (typeof AgeGuard !== 'undefined' && AgeGuard.age) ? AgeGuard.age(a) : null;
     let flagship = null;
@@ -1025,7 +1043,7 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
              // pas de proposition « remplacer » tant que le verdict n'est pas établi
              replaceOffer: !!(place.replaceKey && verdict !== 'red' && (slotState === 'mine' || slotState === 'suggestion')), slotState,
              lowBudget: _lowBudgetNow(),
-             ownedDup: duplicateWithOwned({ brand: prod.brand, name: prod.name, category: prod.category, actifs: compo.actifs }) };
+             duplicate, ownedDup: duplicate };
   }
 
   const _STEP_ORDER = ['cleanser', 'toner', 'exfoliant', 'serum', 'treatment', 'eye', 'moisturizer', 'oil', 'spf'];
