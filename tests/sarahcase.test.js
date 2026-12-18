@@ -50,6 +50,7 @@ function makePhone(cloud, name) {
       cloud.docs[p] = next;
     },
     async get() {
+      if (cloud.gate) await cloud.gate;                      // lecture lente (réseau) : le test choisit quand elle répond
       if (cloud.failReads) throw Object.assign(new Error('réseau coupé'), { code: 'unavailable' });
       const owner = p.split('/')[1];
       if (!me || me !== owner) throw Object.assign(new Error('refusé'), { code: 'permission-denied' });
@@ -59,7 +60,10 @@ function makePhone(cloud, name) {
   });
   const db = { collection: c => ({ doc: id => docApi(c + '/' + id), where: () => ({ limit: () => ({ get: async () => ({ empty: true, docs: [] }) }) }), add: async () => {} }) };
   const firestoreFn = () => db; firestoreFn.FieldValue = { serverTimestamp: () => TS, delete: () => DEL };
-  const fakeAuth = { setPersistence: () => ({ catch() {} }), onAuthStateChanged: cb => { authCb = cb; }, signOut: async () => { me = null; authCb(null); } };
+  const fakeAuth = { currentUser: null, setPersistence: () => ({ catch() {} }), onAuthStateChanged: cb => { authCb = cb; },
+    signOut: async () => { me = null; fakeAuth.currentUser = null; authCb(null); },
+    // connexion par e-mail : la promesse répond d'abord, Firebase prévient l'appli juste après (comme en vrai, ordre non garanti)
+    signInWithEmailAndPassword: async email => { const uid = email.split('@')[0]; me = uid; fakeAuth.currentUser = { uid, email, displayName: 'Test' }; setImmediate(() => authCb(fakeAuth.currentUser)); return {}; } };
   const firebase = { apps: [1], initializeApp() {}, firestore: firestoreFn, auth: Object.assign(() => fakeAuth, { Auth: { Persistence: { LOCAL: 'local' } } }) };
   const ctx = {
     console: { log() {}, warn() {}, error() {} }, localStorage, sessionStorage, firebase, JSON, Date, Math, Promise, Object, Array, String,
@@ -77,7 +81,13 @@ function makePhone(cloud, name) {
         vm.runInContext(read(f) + `\n;globalThis.${g} = ${g};`, ctx, { filename: f });
       ctx.Auth.init();
     },
-    async login(uid) { me = uid; authCb({ uid, email: uid + '@test.invalid', displayName: 'Test' }); await settle(); },
+    async login(uid) { me = uid; fakeAuth.currentUser = { uid, email: uid + '@test.invalid', displayName: 'Test' }; authCb(fakeAuth.currentUser); await settle(); },
+    // « Ma routine » sur un appareil où on n'est pas connectée : connexion demandée, puis la suite (comme _proceedToSkincare dans app.js)
+    async loginFromMyRoutine(uid) {
+      const C = this.ctx;
+      C.Auth.openRequiredAuthModal(() => { if (C.RoutineSaver.hasSavedRoutine('skincare')) this.screens.push('reprendre-ou-nouvelle'); else C.showScreen('questionnaire'); });
+      await C.Auth.signInWithEmail(uid + '@test.invalid', 'motdepasse');
+    },
     async runTimers(maxMs) { const due = timers.splice(0).filter(t => t.ms <= maxMs); for (const t of due) t.fn(); await settle(); },
     readAsOther(uid, p) { const was = me; me = uid; return docApi(p).get().finally(() => { me = was; }); }
   };
@@ -205,6 +215,73 @@ const docKo = c => Math.round(JSON.stringify(c.docs['users/' + UID] || {}).lengt
   const c5 = makeCloud(), ph5 = makePhone(c5, 'compte neuf'); ph5.boot(readNow);
   await ph5.login('nouvelle_test'); await ph5.runTimers(1e9); await ph5.runTimers(1e9);
   check('compte VRAIMENT neuf (rien nulle part) → le questionnaire se lance, comme avant', ph5.screens.includes('questionnaire'));
+
+  // ─── Ajouts du 18/12/2026 : défauts trouvés pendant l'essai réel (téléphone + ordinateur) ───
+  const T1 = '2026-12-18T08:08:38.000Z', T2 = '2026-12-18T08:14:10.000Z', T3 = '2026-12-18T09:00:00.000Z';
+  const mkProfile = (rule, gen, savedAt) => { const routine = { ruleApplied: rule, ruleName: 'Routine ' + rule, generatedAt: gen, morning: [{ step: 'cleanser' }], evening: [{ step: 'serum' }] };
+    const answers = { skinType: 'mixte' }; return { answers, completed: true, routineChoice: 'skincare', savedAt, routine, skincare: { routine, answers }, routineEdits: {} }; };
+  const withCloud = (c, p) => { c.docs['users/' + UID] = { email: 'sarah@test.invalid', profile: clone(p) }; };
+
+  console.log('\n── Appareil neuf : connexion depuis « Ma routine » pendant que le compte se charge ──');
+  if (readMain('js/auth.js')) {
+    const c0 = makeCloud(), d0 = makePhone(c0, 'ordinateur (avant)'); withCloud(c0, mkProfile('R5', T1, T1)); d0.boot(readMain);
+    let open0; c0.gate = new Promise(r => { open0 = r; });
+    await d0.loginFromMyRoutine(UID); await settle();
+    check('AVANT (version en ligne) : le questionnaire se lance alors que la routine est sur le compte — c’est le défaut vu à l’essai', d0.screens.includes('questionnaire'));
+    open0(); await settle();
+  }
+  const c8 = makeCloud(), pc = makePhone(c8, 'ordinateur'); withCloud(c8, mkProfile('R5', T1, T1)); pc.boot(readNow);
+  let open8; c8.gate = new Promise(r => { open8 = r; });
+  await pc.loginFromMyRoutine(UID); await settle();
+  check('pendant le chargement du compte : PAS de questionnaire', !pc.screens.includes('questionnaire'));
+  open8(); c8.gate = null; await settle(); await pc.runTimers(1e9);
+  check('compte chargé : l’appli trouve la routine du compte (« reprendre ou nouvelle »), toujours pas de questionnaire', pc.screens.includes('reprendre-ou-nouvelle') && !pc.screens.includes('questionnaire'));
+  check('… la routine du compte est affichée sur l’ordinateur', pc.ctx.AppState.routine.ruleApplied === 'R5' && pc.ctx.AppState.routine.generatedAt === T1);
+  check('… et rangée sur l’ordinateur (« Ma routine » la retrouve)', JSON.parse(pc.store['glow_routine_' + UID]).routine.ruleApplied === 'R5');
+  check('… la routine du compte n’a pas bougé', cloudRoutine(c8).ruleApplied === 'R5' && cloudRoutine(c8).generatedAt === T1);
+
+  const c9 = makeCloud(), pc9 = makePhone(c9, 'ordinateur hors ligne'); withCloud(c9, mkProfile('R5', T1, T1)); pc9.boot(readNow);
+  c9.failReads = true; await pc9.loginFromMyRoutine(UID); await settle(); await pc9.runTimers(10000);
+  check('connexion depuis « Ma routine » mais compte illisible (réseau) : pas de questionnaire, message « on réessaie »', !pc9.screens.includes('questionnaire') && pc9.toasts.some(t => /charger ton compte/.test(t.m)));
+
+  const c10 = makeCloud(), nw = makePhone(c10, 'nouvelle inscrite'); nw.boot(readNow);
+  await nw.loginFromMyRoutine('nouvelle_test'); await settle();
+  check('compte vraiment neuf connecté depuis « Ma routine » : le questionnaire se lance, comme avant', nw.screens.includes('questionnaire'));
+
+  console.log('\n── Une copie plus ANCIENNE n’écrase jamais une routine plus récente du compte ──');
+  const c11 = makeCloud(); withCloud(c11, mkProfile('R9', T2, T2));
+  const old = makePhone(c11, 'ancien téléphone');
+  old.store['glow_routine_' + UID] = JSON.stringify(mkProfile('R5', T1, T1)); old.store['glow_profile_' + UID] = JSON.stringify(mkProfile('R5', T1, T1));
+  old.store['glow_cloud_pending_' + UID] = T1;                                        // un ancien envoi resté « en attente »
+  old.boot(readNow); await old.login(UID); await old.runTimers(1e9);
+  check('ancien téléphone (envoi en attente) à la connexion : la routine plus récente du compte n’est PAS écrasée', cloudRoutine(c11).ruleApplied === 'R9' && cloudRoutine(c11).generatedAt === T2);
+  check('… l’ancien téléphone affiche la routine la plus récente', old.ctx.AppState.routine.ruleApplied === 'R9');
+  check('… son ancienne copie est mise de côté, pas effacée', JSON.parse(old.store['glow_routine_prev_' + UID]).routine.ruleApplied === 'R5');
+  check('… plus rien en attente', !old.store['glow_cloud_pending_' + UID]);
+
+  const c12 = makeCloud(); withCloud(c12, mkProfile('R5', T1, T1));
+  const tab = makePhone(c12, 'onglet resté ouvert'); tab.boot(readNow); await tab.login(UID);
+  withCloud(c12, mkProfile('R9', T2, T2));                                            // pendant ce temps, une autre routine est faite ailleurs
+  await tab.ctx.RoutineSaver.save(); await settle();                                  // l'onglet resté ouvert ré-enregistre ce qu'il affiche
+  check('onglet resté ouvert qui ré-enregistre une routine plus ancienne : le compte garde la plus récente', cloudRoutine(c12).ruleApplied === 'R9');
+  check('… l’onglet reprend la routine la plus récente du compte et le dit', tab.ctx.AppState.routine.ruleApplied === 'R9' && tab.toasts.some(t => /plus récente/.test(t.m)));
+
+  const c14 = makeCloud(); withCloud(c14, mkProfile('R5', T1, T1));
+  const tab2 = makePhone(c14, 'onglet resté ouvert (profil)'); tab2.boot(readNow); await tab2.login(UID);
+  const newer = mkProfile('R9', T2, T2); newer.answers = { skinType: 'seche' }; withCloud(c14, newer);
+  tab2.ctx.AppState.questionnaire.completed = true; tab2.ctx.AppState.questionnaire.answers = { skinType: 'mixte' };
+  await tab2.ctx.RoutineSaver.saveProfile(); await settle();
+  check('onglet resté ouvert qui ré-enregistre son profil (anciennes réponses) : les réponses récentes du compte sont gardées', c14.docs['users/' + UID].profile.answers.skinType === 'seche' && cloudRoutine(c14).ruleApplied === 'R9');
+
+  tab.ctx.AppState.routine = { ruleApplied: 'R11', ruleName: 'Routine R11', generatedAt: T3, morning: [], evening: [] };
+  await tab.ctx.RoutineSaver.save(); await settle();
+  check('une NOUVELLE routine faite exprès (plus récente) est bien enregistrée sur le compte', cloudRoutine(c12).ruleApplied === 'R11' && cloudRoutine(c12).generatedAt === T3);
+
+  const c13 = makeCloud(); withCloud(c13, mkProfile('R9', T2, T2));
+  const off = makePhone(c13, 'routine faite hors ligne');
+  off.store['glow_routine_' + UID] = JSON.stringify(mkProfile('R11', T3, T3)); off.store['glow_cloud_pending_' + UID] = T3;
+  off.boot(readNow); await off.login(UID); await off.runTimers(1e9);
+  check('routine plus récente faite sur cet appareil sans réseau : elle part sur le compte à la connexion', cloudRoutine(c13).ruleApplied === 'R11' && off.ctx.AppState.routine.ruleApplied === 'R11');
 
   done('Cas réel : routine restée dans le navigateur (partie 1)');
 })();

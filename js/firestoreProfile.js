@@ -26,11 +26,13 @@ const FirestoreProfile = (() => {
   }
   const _privateRef = uid => db.collection('users').doc(uid).collection('private').doc('skinAnalysis');
   const _err = e => (e && (e.code || e.message)) || 'erreur';
+  // Date de création de la routine (posée quand le questionnaire la génère ; gardée quand on la modifie)
+  const generatedAt = p => String((p && ((p.skincare && p.skincare.routine && p.skincare.routine.generatedAt) || (p.routine && p.routine.generatedAt))) || '');
 
   // ─── Sauvegarder le profil sur Firestore ─────────────────────
   // Retourne { ok, signedIn, error } : l'appelant prévient l'utilisatrice et réessaie si l'écriture échoue (jamais d'échec silencieux).
   // La routine part en premier (c'est le plus important), l'analyse photo ensuite, à part.
-  async function save(uid, profileData) {
+  async function save(uid, profileData, opts) {
     if (!db || !uid) return { ok: true, signedIn: false };      // pas connectée : sauvegarde locale seulement
     // Firestore refuse les valeurs « undefined » : on nettoie (même résultat que la copie locale)
     const clean = JSON.parse(JSON.stringify(profileData || {}));
@@ -38,6 +40,19 @@ const FirestoreProfile = (() => {
     delete clean.skinAnalysis;
     if (clean.answers) delete clean.answers.photoData;
     if (clean.skincare && clean.skincare.answers) delete clean.skincare.answers.photoData;
+    // Une routine PLUS ANCIENNE ne remplace jamais une routine plus récente du compte
+    // (ex. ancien téléphone, onglet resté ouvert, envoi en attente qui repart après coup) : rien n'est écrit.
+    const inGen = generatedAt(clean) || String((opts && opts.baseGen) || '');   // profil seul : routine affichée sur l'appareil
+    if (inGen) {
+      let cur;
+      try { cur = await db.collection('users').doc(uid).get(); }
+      catch (e) { console.error('[FirestoreProfile] Lecture avant écriture ÉCHOUÉE :', e && e.message); return { ok: false, signedIn: true, error: _err(e) }; }
+      const cloudGen = generatedAt(cur.exists && cur.data().profile);
+      if (cloudGen && inGen < cloudGen) {
+        console.warn('[FirestoreProfile] Routine plus ancienne que celle du compte : non envoyée (' + inGen + ' < ' + cloudGen + ')');
+        return { ok: true, signedIn: true, stale: true };
+      }
+    }
     let privOk = true, error = null;
     if (sa) {
       try { await _privateRef(uid).set({ data: sa, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
@@ -162,6 +177,6 @@ const FirestoreProfile = (() => {
     }
   }
 
-  return { init, save, load, loadStatus, light, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle, saveWish, deleteWish, loadWish, saveRoutineHistory, loadRoutineHistory };
+  return { init, save, load, loadStatus, light, generatedAt, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle, saveWish, deleteWish, loadWish, saveRoutineHistory, loadRoutineHistory };
 
 })();

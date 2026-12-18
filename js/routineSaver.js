@@ -40,10 +40,17 @@ const RoutineSaver = (() => {
     return out;
   }
 
-  async function _push(uid, data) {
+  async function _push(uid, data, opts) {
     if (!uid || typeof FirestoreProfile === 'undefined') return { ok: true, signedIn: false };
     let r;
-    try { r = await FirestoreProfile.save(uid, data); } catch (e) { r = { ok: false, signedIn: true, error: (e && e.message) || 'erreur' }; }
+    try { r = await FirestoreProfile.save(uid, data, opts); } catch (e) { r = { ok: false, signedIn: true, error: (e && e.message) || 'erreur' }; }
+    if (r && r.stale) {
+      // Le compte a une routine plus récente (faite sur un autre appareil) : on ne l'écrase pas, on la reprend ici.
+      try { localStorage.removeItem(KEY_PENDING(uid)); } catch (e) {}
+      clearTimeout(_retryTimer); _retryTimer = null; _retryN = 0; _warned = false;
+      _refreshFromCloud(uid);
+      return r;
+    }
     if (r && r.ok === false) {
       try { localStorage.setItem(KEY_PENDING(uid), new Date().toISOString()); } catch (e) {}
       if (!_warned) {
@@ -58,6 +65,30 @@ const RoutineSaver = (() => {
       if (wasPending || _warned) { _warned = false; _toast('Ta routine est enregistrée sur ton compte ✓', 'success', 3500); }
     }
     return r;
+  }
+
+  /** La copie du compte devient celle de cet appareil. L'ancienne copie locale est mise de côté (glow_…_prev_{uid}), jamais effacée. */
+  function adoptCloud(uid, profile) {
+    if (!uid || !profile) return;
+    let s; try { s = JSON.stringify(profile); } catch (e) { return; }
+    [`glow_profile_${uid}`, `glow_routine_${uid}`].forEach(k => {
+      try {
+        const prev = localStorage.getItem(k);
+        if (prev && prev !== s) localStorage.setItem(k.replace(`_${uid}`, `_prev_${uid}`), prev);
+        localStorage.setItem(k, s);
+      } catch (e) { console.warn('[RoutineSaver] copie locale non mise à jour :', e && e.message); }
+    });
+  }
+
+  function _refreshFromCloud(uid) {
+    if (!FirestoreProfile.loadStatus) return;
+    FirestoreProfile.loadStatus(uid).then(st => {
+      if (!st || !st.ok || !st.profile || AppState?.user?.uid !== uid) return;
+      adoptCloud(uid, st.profile);
+      restoreProfile();
+      try { if (AppState.screen === 'results' && typeof RoutineRenderer !== 'undefined') RoutineRenderer.renderResults(); } catch (e) {}
+      _toast('Ta routine la plus récente a été reprise depuis ton compte ✓', 'info', 3500);
+    }).catch(() => {});
   }
 
   // 4 nouveaux essais au plus (5 s, 20 s, 1 min, 5 min), jamais en boucle. Ensuite : la copie reste sur le téléphone,
@@ -239,7 +270,8 @@ const RoutineSaver = (() => {
     // Sync Firestore si connecté (cross-device)
     const uid = AppState?.user?.uid;
     if (uid && typeof FirestoreProfile !== 'undefined') {
-      return _push(uid, data); // async non-bloquant ; échec → message + nouvel essai
+      // baseGen : routine affichée ici → si le compte en a une plus récente, ces réponses (plus anciennes) ne l'accompagnent pas
+      return _push(uid, data, { baseGen: AppState.routine?.generatedAt || '' }); // async non-bloquant ; échec → message + nouvel essai
     }
   }
 
@@ -362,7 +394,7 @@ const RoutineSaver = (() => {
     document.getElementById('resumeBanner')?.remove();
   }
 
-  return { save, load, restore, clear, migrateGuestToUser, retryPending, uploadLocal,
+  return { save, load, restore, clear, migrateGuestToUser, retryPending, uploadLocal, adoptCloud,
            saveProfile, loadProfile, hasCompletedProfile, restoreProfile,
            showResumeBanner, resumeNow, dismissBanner,
            hasSavedRoutine, resumeSaved };

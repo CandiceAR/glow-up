@@ -19,12 +19,32 @@ const Auth = (() => {
   let auth = null;
   let _authFlowCallback = null; // callback à déclencher après auth ou "continuer sans compte"
 
+  // ─── « Chargement du compte en cours » ───
+  // Après une connexion, rien ne choisit « afficher la routine » ou « lancer le questionnaire » AVANT d'avoir lu le compte.
+  // Sinon, sur un appareil neuf, l'appli ne voyait pas encore la routine du compte et relançait le questionnaire
+  // (la nouvelle routine remplaçait alors celle du compte).
+  const _ready = {};   // uid → { p, done, settled, ok }
+  function _readyFor(uid) {
+    if (!_ready[uid]) { let done; const p = new Promise(r => { done = r; }); _ready[uid] = { p, done, settled: false, ok: false }; }
+    return _ready[uid];
+  }
+  function _settleReady(uid, ok) {
+    const r = _readyFor(uid);
+    if (r.settled) return;
+    r.settled = true; r.ok = !!ok; r.done(r.ok);
+  }
+
   function _runAuthFlowCallback() {
-    if (typeof _authFlowCallback === 'function') {
-      const cb = _authFlowCallback;
-      _authFlowCallback = null;
-      cb();
-    }
+    if (typeof _authFlowCallback !== 'function') return;
+    const cb = _authFlowCallback;
+    _authFlowCallback = null;
+    const u = auth && auth.currentUser;
+    if (!u) { cb(); return; }                                   // « continuer sans compte » : rien à attendre
+    const r = _readyFor(u.uid);
+    if (r.settled) { if (r.ok) cb(); return; }
+    const msg = setTimeout(() => showToast('Chargement de ton compte…', 'info', 2500), 700);
+    // Lecture ratée : on ne lance rien (le message « on réessaie » est déjà affiché, la routine du compte n'est pas écrasée)
+    r.p.then(ok => { clearTimeout(msg); if (ok) cb(); });
   }
 
   function init() {
@@ -100,9 +120,16 @@ const Auth = (() => {
           // Ma liste d'envies : retrouvée sur le compte (celle d'invitée la rejoint)
           try { if (typeof Wishlist !== 'undefined' && Wishlist.syncFromCloud) Wishlist.syncFromCloud(user.uid).then(() => { try { if (AppState.screen === 'wishlist') Wishlist.render(); } catch (e) {} }); } catch (e) {}
           if (typeof FirestoreProfile !== 'undefined' && typeof RoutineSaver !== 'undefined') {
+            if (_ready[user.uid] && _ready[user.uid].settled) delete _ready[user.uid];   // nouvelle connexion : on relit le compte
+            const entry = _readyFor(user.uid);
+            // Si la lecture ne répond pas au bout de 20 s : on n'enchaîne sur rien (jamais de questionnaire à l'aveugle)
+            setTimeout(() => { if (_ready[user.uid] === entry) _settleReady(user.uid, false); }, 20000);
             _loadCloudProfile(user, 0);
+          } else {
+            _settleReady(user.uid, true);
           }
         } else {
+          Object.keys(_ready).forEach(k => { if (_ready[k].settled) delete _ready[k]; });
           AppState.user = { uid: null, email: null, displayName: null, photoURL: null, isGuest: true };
           console.log('[Auth] Mode guest');
           // Tenter de restaurer un profil guest
@@ -127,6 +154,7 @@ const Auth = (() => {
       if (!AppState.user || AppState.user.uid !== user.uid) return;        // déconnectée entre-temps
       if (!st || !st.ok) {
         RoutineSaver.restoreProfile();                                        // la copie du téléphone reste affichée
+        if (attempt === 0) _settleReady(user.uid, false);                     // rien ne s'enchaîne (pas de questionnaire)
         if (attempt === 0) showToast('On n’arrive pas à charger ton compte pour l’instant. Rien n’est perdu : on réessaie…', 'warning', 6000);
         if (attempt < 4) setTimeout(() => _loadCloudProfile(user, attempt + 1), [5000, 15000, 45000, 120000][attempt]);
         return;
@@ -135,15 +163,29 @@ const Auth = (() => {
       const localHas = RoutineSaver.hasSavedRoutine('skincare') || RoutineSaver.hasSavedRoutine('makeup');
       const cloudHas = _hasRoutine(cloudProfile);
       const profKey = `glow_profile_${user.uid}`;
-      if (cloudProfile && (cloudHas || !localHas)) {
+      // La routine de CET appareil est-elle plus récente que celle du compte ? (ex. faite ici sans réseau)
+      const gen = FirestoreProfile.generatedAt || (() => '');
+      const loc = RoutineSaver.load() || {};
+      let pending = false; try { pending = !!localStorage.getItem(`glow_cloud_pending_${user.uid}`); } catch (e) {}
+      const localNewer = cloudHas && localHas && (gen(loc) > gen(cloudProfile)
+        // même routine, mais des changements faits ici n'ont pas encore pu partir sur le compte (ex. produits modifiés sans réseau)
+        || (pending && gen(loc) === gen(cloudProfile) && String(loc.savedAt || '') > String(cloudProfile.savedAt || '')));
+      if (cloudHas && !localNewer && RoutineSaver.adoptCloud) {
+        // Le compte a la routine la plus récente : elle devient celle de cet appareil (profil ET routine),
+        // pour que « Ma routine » la trouve tout de suite. L'ancienne copie locale est mise de côté, pas effacée.
+        RoutineSaver.adoptCloud(user.uid, cloudProfile);
+      } else if (cloudProfile && !localHas) {
         try { const prev = localStorage.getItem(profKey); if (prev) localStorage.setItem(`glow_profile_prev_${user.uid}`, prev); } catch (e) {}
         localStorage.setItem(profKey, JSON.stringify(cloudProfile));
       }
-      // Routine sur ce téléphone mais pas sur le compte (cas des fiches trop lourdes) : on l'envoie sur le compte
-      if (!cloudHas && localHas) RoutineSaver.uploadLocal(user.uid);
+      // Routine sur cet appareil mais pas sur le compte (cas des fiches trop lourdes), ou plus récente : on l'envoie sur le compte
+      if (localHas && (!cloudHas || localNewer)) RoutineSaver.uploadLocal(user.uid);
       else if (RoutineSaver.retryPending) RoutineSaver.retryPending();
       if (attempt > 0) showToast('Ton compte est chargé ✓', 'success', 2500);
-      const profileRestored = RoutineSaver.restoreProfile();
+      let profileRestored = RoutineSaver.restoreProfile();
+      // Routine de cet appareil plus récente (ou profil absent) : c'est elle qui s'affiche
+      if (localNewer || !profileRestored) profileRestored = RoutineSaver.restore() || profileRestored;
+      _settleReady(user.uid, true);                                          // compte lu : la suite peut s'enchaîner
       if (profileRestored) {
         RoutineSaver.showResumeBanner();
       } else if (attempt === 0) {
