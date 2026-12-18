@@ -18,7 +18,7 @@ const ctx = { console: { log() {}, warn() {}, error() {}, info() {} }, AppState:
   location: { search: '', href: '', origin: '', hostname: 'localhost' }, navigator: { userAgent: 'test' }, RequestedActives: RA, RoutineVerdict: RV,
   Subscription: { canAccess: () => true, getPlan: () => 'glowplus', canGenerateRoutine: () => true } };
 ctx.window = ctx; vm.createContext(ctx);
-['js/rulesEngine.js', 'js/skinConcern.js', 'js/skinpedia.js', 'js/currentRoutine.js', 'js/routineRenderer.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }));
+['lib/productName.js', 'js/rulesEngine.js', 'js/skinConcern.js', 'js/skinpedia.js', 'js/currentRoutine.js', 'js/routineRenderer.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }));
 vm.runInContext('globalThis.RE = RulesEngine; globalThis.RR = RoutineRenderer;', ctx);
 const strip = s => s.replace(/<[^>]+>/g, '\n').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/[ \t]+/g, ' ').replace(/\n\s*\n+/g, '\n');
 const num = s => parseFloat(String(s).replace(',', '.'));

@@ -250,7 +250,7 @@ const Profil = (() => {
       <div class="pf-prod-list">${prods.map(p => {
         const src = img(p);
         return `<div class="pf-prod">${src ? `<img src="${src}" alt="" loading="lazy" onerror="this.style.display='none'">` : '<div class="pf-prod-ph">🧴</div>'}
-          <span class="pf-prod-name">${p.brand ? p.brand + ' ' : ''}${p.name}</span></div>`;
+          <span class="pf-prod-name">${ProductName.display(p.brand, p.name)}</span></div>`;
       }).join('')}</div></section>`;
   }
 

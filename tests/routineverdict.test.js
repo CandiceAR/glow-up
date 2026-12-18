@@ -29,7 +29,7 @@ check('« Garde ton Effaclar Mat+ » parle bien de ce produit, pas d\'« Effacla
 console.log('\n── Dans l\'appli : « Ta routine actuelle » et la nouvelle routine (vrai code) ──');
 const ctx = { AppState: null, window: {}, localStorage: { getItem: () => null }, RoutineVerdict: RV, console };
 vm.createContext(ctx);
-vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'currentRoutine.js'), 'utf8') + '\nglobalThis.__CR = CurrentRoutine;', ctx);
+vm.runInContext(fs.readFileSync(path.join(ROOT, 'lib', 'productName.js'), 'utf8'), ctx); vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'currentRoutine.js'), 'utf8') + '\nglobalThis.__CR = CurrentRoutine;', ctx);
 const CR = ctx.__CR;
 const setState = (ra, list) => { ctx.AppState = { routineAnalysis: ra, face: {}, products: { catalog: [] }, questionnaire: { answers: { skinType: 'seche', currentRoutine: list } } }; };
 

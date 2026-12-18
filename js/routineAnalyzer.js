@@ -358,7 +358,7 @@ const RoutineAnalyzer = (() => {
         const cat = (typeof CurrentRoutine !== 'undefined') ? CurrentRoutine.inferCategory(data.name, data.category) : (data.category || 'other');
         const _e = { _key: _mkKey(), id: null, brand: data.brand || '', name: data.name || '', category: cat, fromCatalog: false, photo: thumb };
         S.products.push(_e); _resolveCompo(_e);
-        showToast(`✓ ${(data.brand ? data.brand + ' ' : '') + data.name} ajouté`, 'success', 2600);
+        showToast(`✓ ${ProductName.display(data.brand, data.name)} ajouté`, 'success', 2600);
         _refreshList();
       } catch (err) {
         if (msg) msg.innerHTML = '';

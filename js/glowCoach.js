@@ -281,11 +281,11 @@ const GlowCoach = (() => {
     // ── Analyse de routine (« Analyser ma routine ») ──
     let ra = AppState.routineAnalysis;
     if (!ra) { try { ra = JSON.parse(localStorage.getItem('glow_routine_analysis') || 'null'); } catch {} }
-    const raProducts = (ra?.products || []).map(p => `${p.brand ? p.brand + ' ' : ''}${p.name}`.trim()).filter(Boolean);
-    const raKept     = (ra?.keepProducts || []).map(p => `${p.brand ? p.brand + ' ' : ''}${p.name}`.trim()).filter(Boolean);
+    const raProducts = (ra?.products || []).map(p => ProductName.display(p.brand, p.name)).filter(Boolean);
+    const raKept     = (ra?.keepProducts || []).map(p => ProductName.display(p.brand, p.name)).filter(Boolean);
 
     // ── Produits déclarés dans l'étape « Ma routine actuelle » ──
-    const declared = (answers.currentRoutine || []).map(p => `${p.brand ? p.brand + ' ' : ''}${p.name}`.trim()).filter(Boolean);
+    const declared = (answers.currentRoutine || []).map(p => ProductName.display(p.brand, p.name)).filter(Boolean);
 
     // ── Routine(s) sauvegardée(s) ──
     const saved = (typeof RoutineSaver !== 'undefined' && RoutineSaver.load) ? RoutineSaver.load() : null;
@@ -310,7 +310,7 @@ const GlowCoach = (() => {
       morning:     fmt(routine.matin),
       evening:     fmt(routine.soir),
       ruleName:    routine.ruleName || 'Non générée',
-      products:    products.slice(0, 8).map(p => `${p.brand} ${p.name}`).join(', ') || 'Aucun',
+      products:    products.slice(0, 8).map(p => ProductName.display(p.brand, p.name)).join(', ') || 'Aucun',
       photoScores,
       faceDetails: faceDetails || 'Aucun détail',
       raScore:     ra?.score != null ? `${ra.score}/100` : 'Pas d\'analyse',

@@ -82,7 +82,7 @@ const GlassSkinScan = (() => {
   }
   function vInci() {
     const p = S.product || {};
-    return `<div class="scan-wrap">${head('Je n’ai pas trouvé la composition de <strong>' + esc(((p.brand ? p.brand + ' ' : '') + (p.name || 'ce produit')).trim()) + '</strong>. Retourne-le et prends en photo sa liste d’ingrédients.')}
+    return `<div class="scan-wrap">${head('Je n’ai pas trouvé la composition de <strong>' + esc(ProductName.display(p.brand, p.name || 'ce produit')) + '</strong>. Retourne-le et prends en photo sa liste d’ingrédients.')}
       <div class="scan-actions">${photoBtn('📷 Photographier la liste d’ingrédients', 'inci')}</div>
       <p class="scan-tip">Astuce : cadre de près la ligne qui commence par « Ingredients » ou « Aqua », bien nette.</p>
       <button type="button" class="scan-byname" onclick="GlassSkinScan.reset()">Scanner un autre produit</button></div>`;

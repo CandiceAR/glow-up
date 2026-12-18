@@ -122,7 +122,7 @@ const RoutineScreen = (() => {
       ${act.benefit ? `<p class="rs-benefit">${esc(act.benefit)}</p>` : ''}
       <p class="rs-foryou">${esc(s ? s.forYou(act.id, answers(), st) : '')}</p>
       ${others}${retinolPill}
-      ${o.replaced ? `<p class="rs-note">À la place de ton <strong>${esc((o.replaced.brand ? o.replaced.brand + ' ' : '') + o.replaced.name)}</strong></p>` : ''}
+      ${o.replaced ? `<p class="rs-note">À la place de ton <strong>${esc(ProductName.display(o.replaced.brand, o.replaced.name))}</strong></p>` : ''}
       <div class="rs-buy">${prod}${btn}${o.product && !o.kept ? dupeLine(o.dupe) : ''}</div>
       ${o.applyHtml ? `<details class="rs-fold"><summary>Comment l’appliquer</summary><div class="rs-foldbody">${o.applyHtml}</div></details>` : ''}
       ${o.altsHtml ? `<details class="rs-fold"><summary>Autres produits avec le même actif</summary><div class="rs-foldbody rs-alts">${o.altsHtml}</div></details>` : ''}

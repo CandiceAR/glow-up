@@ -446,7 +446,7 @@ const MakeupRoutine = (() => {
     const safeUrl = amazonUrl || shopUrl || '#';
     const isAffiliate = !!amazonUrl;
     const canCompare = (typeof ProductCatalog !== 'undefined') ? ProductCatalog.isComparable(product) : true;
-    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent((brand || '') + ' ' + (name || ''))}&tbm=shop`;
+    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent(ProductName.display(brand, name))}&tbm=shop`;
     return `
       <article class="premium-card" data-product-id="${id}">
         <a href="${safeUrl}" target="_blank" rel="noopener nofollow${isAffiliate ? ' sponsored' : ''}" class="premium-card-link">
@@ -550,7 +550,7 @@ const MakeupRoutine = (() => {
     return pool.slice(0, 3).map(p => ({ product: p, reason: _mkAltReason(p, product) }));
   }
   function _mkAltCard(p, reason) {
-    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent((p.brand || '') + ' ' + (p.name || ''))}&tbm=shop`;
+    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent(ProductName.display(p.brand, p.name))}&tbm=shop`;
     const nm = (p.name || '').length > 40 ? (p.name.slice(0, 39) + '…') : (p.name || '');
     const canCompare = (typeof ProductCatalog !== 'undefined') ? ProductCatalog.isComparable(p) : true;
     return `

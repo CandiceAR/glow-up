@@ -106,7 +106,7 @@ const RoutineHistory = (() => {
   const _fr = iso => { try { return new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long', year: 'numeric' }); } catch (e) { return ''; } };
   function _stepsHtml(arr) {
     return (arr || []).map(s => {
-      const prod = ((s.brand ? s.brand + ' ' : '') + (s.name || '')).trim();
+      const prod = ProductName.display(s.brand, s.name);
       return `<li class="rh-step"><span class="rh-img">${s.imageUrl ? `<img src="${esc(s.imageUrl)}" alt="" loading="lazy" onerror="this.style.display='none'">` : '🧴'}</span>
       <span class="rh-txt"><span class="rh-lab">${esc(s.label)}</span>${prod ? `<strong>${esc(prod)}</strong>` : ''}${s.mine ? '<em class="rh-mine">ajouté par moi</em>' : ''}</span></li>`;
     }).join('');

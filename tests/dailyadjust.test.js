@@ -47,7 +47,7 @@ const ctx = { console: { log() {}, warn() {}, error() {}, info() {} }, AppState:
   location: { search: '', href: '', origin: '', hostname: 'localhost' }, navigator: { userAgent: 'test' }, RequestedActives: RA, RoutineVerdict: RV,
   Subscription: { canAccess: () => true, getPlan: () => 'glowplus', canGenerateRoutine: () => true }, showToast() {} };
 ctx.window = ctx; vm.createContext(ctx);
-['lib/dailyAdjust.js', 'js/rulesEngine.js', 'js/skinConcern.js', 'js/skinpedia.js', 'js/currentRoutine.js', 'js/routineRenderer.js', 'js/dailySkin.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }));
+['lib/productName.js', 'lib/dailyAdjust.js', 'js/rulesEngine.js', 'js/skinConcern.js', 'js/skinpedia.js', 'js/currentRoutine.js', 'js/routineRenderer.js', 'js/dailySkin.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }));
 vm.runInContext('globalThis.DS = DailySkin; globalThis.RE = RulesEngine; globalThis.RR = RoutineRenderer;', ctx);
 const ANS = { skinType: 'normale', ageGroup: '30-40', complexes: ['rides'], concerns: ['rides'], objectives: 'anti-age', budget: 'medium', oiliness: 'normale', sensitivity: 'normale', labels: [], currentRoutine: [] };
 const setState = (extra) => { ctx.AppState = { questionnaire: { answers: Object.assign({}, ANS, extra || {}), completed: false }, routine: null, face: {}, products: { catalog: CAT.map(p => Object.assign({}, p)), recommended: [] }, routineChoice: 'skincare' }; };

@@ -64,7 +64,7 @@ const RoutineRenderer = (() => {
     let buyUrl = p.buyUrl;
     if (!buyUrl) {
       // Pas de lien direct → recherche Amazon affiliée (honnête, monétisée)
-      buyUrl = `https://www.amazon.fr/s?k=${encodeURIComponent(p.brand + ' ' + p.name)}&tag=glowupapp21-21`;
+      buyUrl = `https://www.amazon.fr/s?k=${encodeURIComponent(ProductName.display(p.brand, p.name))}&tag=glowupapp21-21`;
     }
     return {
       id: p.id, name: p.name, brand: p.brand,
@@ -100,7 +100,7 @@ const RoutineRenderer = (() => {
           ${reco.bodyReason ? `<span class="spf-body-reason">${reco.bodyReason}</span>` : ''}
         </div>
         <a class="spf-body-cta"
-           href="https://www.google.com/search?q=${encodeURIComponent(body.brand + ' ' + body.name)}&tbm=shop"
+           href="https://www.google.com/search?q=${encodeURIComponent(ProductName.display(body.brand, body.name))}&tbm=shop"
            target="_blank" rel="noopener">Voir →</a>
       </div>` : '';
 
@@ -603,7 +603,7 @@ const RoutineRenderer = (() => {
           🛒 Ajouter au panier
         </a>
         <a class="btn-compare-price"
-           href="https://www.google.com/search?q=${encodeURIComponent((product.brand || '') + ' ' + (product.name || ''))}&tbm=shop"
+           href="https://www.google.com/search?q=${encodeURIComponent(ProductName.display(product.brand, product.name))}&tbm=shop"
            target="_blank"
            rel="noopener"
            onclick="event.stopPropagation()">
@@ -1260,7 +1260,7 @@ const RoutineRenderer = (() => {
               ${CurrentRoutine.renderKeptCard(kept)}
               ${_renderApplyMeta(step, stepIndex, isMatin)}
             ` : `
-              ${replaced ? `<div class="cr-replace-note">🔄 À la place de ton <strong>${(replaced.brand ? replaced.brand + ' ' : '') + replaced.name}</strong> — ${CurrentRoutine.evaluate(replaced).reason}</div>` : ''}
+              ${replaced ? `<div class="cr-replace-note">🔄 À la place de ton <strong>${ProductName.display(replaced.brand, replaced.name)}</strong> — ${CurrentRoutine.evaluate(replaced).reason}</div>` : ''}
               ${product ? `<div class="cg-step-card">${_renderPremiumProductCard(product, step)}</div>` : ''}
               ${(product && !product.custom) ? _renderDupeCompact(product) : ''}
               ${product ? _renderApplyMeta(step, stepIndex, isMatin) : ''}
@@ -1299,7 +1299,7 @@ const RoutineRenderer = (() => {
     const url = amazonUrl || shopUrl || '#';
     const isAffiliate = !!amazonUrl;
     const canCompare = (typeof ProductCatalog !== 'undefined') ? ProductCatalog.isComparable(product) : true;
-    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent((brand || '') + ' ' + (name || ''))}&tbm=shop`;
+    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent(ProductName.display(brand, name))}&tbm=shop`;
     // Carte compacte (page Routine). La phrase affichée EST la justification
     // personnalisée « pourquoi ce produit » (fusion → plus de bloc séparé).
     // Repli sur la description si le step n'est pas fourni.
@@ -1427,7 +1427,7 @@ const RoutineRenderer = (() => {
       const hit = rows.find(r => { const p = prodOf(r); return p && _productHasActive(p, a.id); });
       if (hit) {
         const p = prodOf(hit);
-        return `<li class="rq-row rq-ok"><span class="rq-mark">✓</span><div><strong>${esc(cap(a.fr))}</strong> · dans ${esc((p.brand ? p.brand + ' ' : '') + p.name)}</div></li>`;
+        return `<li class="rq-row rq-ok"><span class="rq-mark">✓</span><div><strong>${esc(cap(a.fr))}</strong> · dans ${esc(ProductName.display(p.brand, p.name))}</div></li>`;
       }
       return `<li class="rq-row rq-ko"><span class="rq-mark">✗</span><div><strong>${esc(cap(a.fr))}</strong> · pas inclus : aucun produit de notre sélection qui en contient, adapté à ton profil, n'a pu être placé dans ta routine.</div></li>`;
     }).join('');
@@ -1690,7 +1690,7 @@ const RoutineRenderer = (() => {
   }
 
   function _altCard(p, reason) {
-    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent((p.brand || '') + ' ' + (p.name || ''))}&tbm=shop`;
+    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent(ProductName.display(p.brand, p.name))}&tbm=shop`;
     const nm = (p.name || '').length > 40 ? (p.name.slice(0, 39) + '…') : (p.name || '');
     const canCompare = (typeof ProductCatalog !== 'undefined') ? ProductCatalog.isComparable(p) : true;
     return `

@@ -188,7 +188,7 @@ const RoutineEdit = (() => {
         </div>`;
       }
       const who = r.kept
-        ? `<span class="re-prod-name">Ton produit actuel</span><span class="re-prod-sub">${_esc((r.kept.brand ? r.kept.brand + ' ' : '') + (r.kept.name || ''))}</span>`
+        ? `<span class="re-prod-name">Ton produit actuel</span><span class="re-prod-sub">${_esc(ProductName.display(r.kept.brand, r.kept.name))}</span>`
         : p
           ? `<span class="re-prod-brand">${_esc(p.brand)}</span><span class="re-prod-name">${_esc(p.name)}</span>`
           : '<span class="re-prod-name re-muted">Aucun produit pour cette étape</span>';

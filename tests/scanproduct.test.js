@@ -21,7 +21,7 @@ function makeCtx(answers, fetchImpl) {
   };
   ctx.window = ctx;      // comme dans le navigateur : window = l'espace global
   vm.createContext(ctx);
-  ['lib/sameProduct.js', 'lib/actifs.js', 'js/ageGuard.js', 'js/skinConcern.js', 'js/scanProduct.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }));
+  ['lib/productName.js', 'lib/sameProduct.js', 'lib/actifs.js', 'js/ageGuard.js', 'js/skinConcern.js', 'js/scanProduct.js'].forEach(f => vm.runInContext(read(f), ctx, { filename: f }));
   vm.runInContext('globalThis.SP = ScanProduct; globalThis.AG = (typeof AgeGuard!=="undefined")?AgeGuard:null;', ctx);
   return ctx;
 }

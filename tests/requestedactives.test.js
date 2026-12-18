@@ -25,7 +25,7 @@ const ctx = { console: { log() {}, warn() {}, error() {}, info() {} }, window: {
   Subscription: { canAccess: () => true, getPlan: () => 'glowplus', canGenerateRoutine: () => true } };   // tout est gratuit : la routine du soir s'affiche en entier
 vm.createContext(ctx);
 const load = f => vm.runInContext(fs.readFileSync(path.join(ROOT, f), 'utf8'), ctx, { filename: f });
-load('js/rulesEngine.js'); load('js/skinConcern.js'); load('js/skinpedia.js'); load('js/routineRenderer.js');
+load('lib/productName.js'); load('js/rulesEngine.js'); load('js/skinConcern.js'); load('js/skinpedia.js'); load('js/routineRenderer.js');
 vm.runInContext('globalThis.RE = RulesEngine; globalThis.RR = RoutineRenderer;', ctx);
 
 (async () => {
@@ -115,7 +115,7 @@ vm.runInContext('globalThis.RE = RulesEngine; globalThis.RR = RoutineRenderer;',
       holder.innerHTML = ''; ctx.RR.renderResults();
       const html = strip(holder.innerHTML), recap = (html.match(/class="rq-card"[\s\S]*?<\/section>/) || [''])[0], body = html.replace(recap, '');
       rows.filter(r => r.product).forEach(r => { produits++; if (!body.includes(r.product.name)) { absents++; exemple = exemple || r.product.name; } });
-      [...recap.matchAll(/rq-ok[\s\S]*?dans ([^<]+)</g)].forEach(m => { coches++; if (!rows.some(r => r.product && m[1].trim() === ((r.product.brand ? r.product.brand + ' ' : '') + r.product.name))) cochesAbsentes++; });
+      [...recap.matchAll(/rq-ok[\s\S]*?dans ([^<]+)</g)].forEach(m => { coches++; if (!rows.some(r => r.product && m[1].trim() === require(path.join(ROOT, 'lib', 'productName.js')).display(r.product.brand, r.product.name))) cochesAbsentes++; });
     }
     check(nom + ' : les ' + produits + ' produits choisis sont bien affichés dans les étapes (' + absents + ' absents)', absents === 0, exemple);
     check(nom + ' : chaque produit coché dans « Ce que tu as demandé » est un produit de la routine (' + coches + ' cochés, ' + cochesAbsentes + ' hors routine)', cochesAbsentes === 0 && coches > 0);

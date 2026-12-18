@@ -320,7 +320,7 @@ const DupeFinder = (() => {
   }
   // « 173 € » (sans « ,00 » quand le prix est rond) pour la ligne de comparaison de prix
   function _eurShort(n) { n = Number(n); return (Number.isInteger(n) ? String(n) : n.toFixed(2).replace('.', ',')) + ' €'; }
-  function _compareUrl(p) { return `https://www.google.com/search?q=${encodeURIComponent((p.brand || '') + ' ' + (p.name || ''))}&tbm=shop`; }
+  function _compareUrl(p) { return `https://www.google.com/search?q=${encodeURIComponent(ProductName.display(p.brand, p.name))}&tbm=shop`; }
 
   // ─── Lignes compactes repliables : photo + nom + prix, détail au clic ──
   // Un seul menu ouvert à la fois (ouvrir un menu referme les autres).
@@ -505,7 +505,7 @@ const DupeFinder = (() => {
         ${S.photo ? `<img src="${S.photo}" class="df-orig-img" alt="produit">` : ''}
         <div>
           <span class="df-orig-label">Ton produit</span>
-          <h2 class="df-orig-name">${(id.brand ? id.brand + ' ' : '') + (id.name || '')}</h2>
+          <h2 class="df-orig-name">${ProductName.display(id.brand, id.name)}</h2>
           ${_headerPrice(id)}
           ${_inciBadge(id)}
         </div>
@@ -603,7 +603,7 @@ const DupeFinder = (() => {
     }
 
     // Titre de section : sépare « Ton produit » des propositions (seulement s'il y a des dupes du catalogue)
-    const _t = String((id.brand ? id.brand + ' ' : '') + (id.name || '')).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+    const _t = String(ProductName.display(id.brand, id.name)).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
     // « à partir de » : seulement parmi les dupes prouvés moins chers (jamais parmi les options non comparables)
     const _prices = realDupes.map(r => _shownPrice(r)).filter(x => x != null && x > 0);   // les mêmes prix que sur les fiches
     const _from = _prices.length ? Math.min.apply(null, _prices) : 0;
@@ -706,7 +706,7 @@ const DupeFinder = (() => {
     return `
       <div class="df-confirm">
         <h2>On a trouvé une fiche proche</h2>
-        <div class="df-id-card"><span class="df-id-brand">Ton produit</span><h2 class="df-id-name">${_esc((id.brand ? id.brand + ' ' : '') + (id.name || ''))}</h2></div>
+        <div class="df-id-card"><span class="df-id-brand">Ton produit</span><h2 class="df-id-name">${_esc(ProductName.display(id.brand, id.name))}</h2></div>
         <div class="df-id-card"><span class="df-id-brand">Fiche trouvée</span><h2 class="df-id-name">${_esc(id.inciTitle)}</h2></div>
         <p class="df-confirm-q">C'est bien le même produit&nbsp;?</p>
         <p class="df-compo-note">Certaines versions (baby, nuit, mini…) n'ont pas la même composition. Si ce n'est pas exactement le tien, mieux vaut ne pas l'utiliser.</p>
@@ -821,7 +821,7 @@ const DupeFinder = (() => {
       <div class="df-priceask">
         <span class="df-hero-emoji">💶</span>
         <h2>Combien as-tu payé ce produit&nbsp;?</h2>
-        <p class="df-ask-name">${_esc((id.brand ? id.brand + ' ' : '') + (id.name || ''))}</p>
+        <p class="df-ask-name">${_esc(ProductName.display(id.brand, id.name))}</p>
         <p>C'est ce prix qui permet de <strong>prouver</strong> qu'un autre produit coûte moins cher. Sans lui, nous ne pouvons pas te proposer de vrais dupes.</p>
         <div class="df-priceform-row">
           ${needPrice ? '<input id="dfRefPrice" type="number" inputmode="decimal" step="0.01" min="0" class="df-input" placeholder="Prix (€)">' : ''}

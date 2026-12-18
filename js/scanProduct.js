@@ -196,7 +196,7 @@ const ScanProduct = (() => {
         </div>
         <div class="scan-block">
           <label class="scan-block-h" for="scanConfName">${S.manual ? 'Nom du produit' : 'Produit lu sur la photo'}</label>
-          <input id="scanConfName" type="text" maxlength="120" placeholder="Ex : CeraVe Crème Hydratante" value="${_esc((p.brand ? p.brand + ' ' : '') + (p.name || ''))}" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;">
+          <input id="scanConfName" type="text" maxlength="120" placeholder="Ex : CeraVe Crème Hydratante" value="${_esc(ProductName.display(p.brand, p.name))}" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;">
           <label class="scan-block-h" for="scanConfType" style="display:block;margin-top:14px;">Quel type de produit est-ce ?</label>
           <select id="scanConfType" style="width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;font-size:16px;box-sizing:border-box;">
             ${sure ? '' : '<option value="" selected disabled>— Choisis le type —</option>'}${opts}
@@ -514,7 +514,7 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
     if (!cat) { if (typeof showToast === 'function') showToast('Choisis d’abord le type de produit.', 'info', 3000); return; }
     const prod = S.product;
     const typed = nameEl ? nameEl.value.trim() : '';
-    const orig = ((prod.brand ? prod.brand + ' ' : '') + (prod.name || '')).trim();
+    const orig = ProductName.display(prod.brand, prod.name);
     if (!typed && !orig) { if (typeof showToast === 'function') showToast('Écris d’abord le nom du produit.', 'info', 3000); return; }
     if (typed && typed !== orig) { prod.brand = ''; prod.name = typed.slice(0, 120); }   // nom corrigé par elle : on le prend tel quel
     prod.category = cat;                                                                  // le type choisi par elle fait foi
@@ -798,10 +798,10 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
           if (!(t === cat || (SER.includes(t) && SER.includes(cat)))) return;
           let state = 'suggestion', txt = '', label = '';
           if (row.removed) state = 'empty';
-          else if (row.kept) { state = 'mine'; txt = (row.kept.name || '') + ' ' + (row.kept.brand || ''); label = ((row.kept.brand ? row.kept.brand + ' ' : '') + (row.kept.name || '')).trim(); }
+          else if (row.kept) { state = 'mine'; txt = (row.kept.name || '') + ' ' + (row.kept.brand || ''); label = ProductName.display(row.kept.brand, row.kept.name); }
           else if (row.product) {
             txt = (row.product.name || '') + ' ' + (row.product.brand || '') + ' ' + ((row.product.ingredientTags || []).join(' '));
-            label = ((row.product.brand ? row.product.brand + ' ' : '') + (row.product.name || '')).trim();
+            label = ProductName.display(row.product.brand, row.product.name);
             if (row.overridden) state = 'mine';
           }
           const have = txt ? _actives(txt) : {};
@@ -828,7 +828,7 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
   function _ownedProducts() {
     const out = [], seen = new Set(), cat = (AppState.products && AppState.products.catalog) || [];
     const push = (brand, name, category, p) => {
-      const label = ((brand && !String(name || '').toLowerCase().startsWith(String(brand).toLowerCase())) ? brand + ' ' : '') + (name || '');
+      const label = ProductName.display(brand, name);
       if (!label.trim() || seen.has(label.toLowerCase())) return;
       seen.add(label.toLowerCase()); out.push({ label: label.trim(), brand: brand || '', name: name || '', category: category || (p && p.category) || 'other', product: p || null });
     };
@@ -1125,8 +1125,9 @@ ${f.level === 'estimated' || f.level === 'probable' ? `<p class="scan-estimate">
         // Pas d'étape à remplacer : on ajoute une étape, et on y rattache le produit (sinon la routine n'afficherait pas le produit scanné)
         const r = AppState.routine || (AppState.routine = { matin: [], soir: [] });
         if (!Array.isArray(r[sec])) r[sec] = [];
-        const label = ((p.brand ? p.brand + ' ' : '') + (p.name || 'Produit scanné')).trim();
-        let stepObj = r[sec].find(x => x.scanned && (x.label || '').toLowerCase() === label.toLowerCase());
+        const label = ProductName.display(p.brand, p.name || 'Produit scanné');
+        const oldLabel = ((p.brand ? p.brand + ' ' : '') + (p.name || 'Produit scanné')).trim().toLowerCase();   // libellé d'avant le 18/12/2026 (marque parfois répétée)
+        let stepObj = r[sec].find(x => x.scanned && [label.toLowerCase(), oldLabel].includes((x.label || '').toLowerCase()));
         if (!stepObj) {
           const insertAt = Math.max(0, Math.min(r[sec].length, (f.pos || r[sec].length + 1) - 1));
           stepObj = { order: insertAt + 1, step: _normStep(p.category || 'serum'), label, note: f.moment || 'Ajouté via le scan produit', scanned: true,

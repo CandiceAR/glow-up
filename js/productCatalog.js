@@ -415,13 +415,13 @@ const ProductCatalog = (() => {
       // Règle du prix au millilitre : un produit pas moins cher au ml que la référence n'est jamais un « dupe »
       return `<div class="dupe-block dupe-block--is">
         <div class="dupe-head"><span class="dupe-badge">≈ Alternative proche</span></div>
-        <p class="dupe-is-text">Alternative proche de <strong>${r.hero.brand} ${r.hero.name}</strong> : même actif principal (${r.mainLabel}), mais pas moins chère au millilitre — ce n'est donc pas présenté comme un dupe.</p>
+        <p class="dupe-is-text">Alternative proche de <strong>${ProductName.display(r.hero.brand, r.hero.name)}</strong> : même actif principal (${r.mainLabel}), mais pas moins chère au millilitre — ce n'est donc pas présenté comme un dupe.</p>
       </div>`;
     }
     if (r.status === 'isDupe') {
       return `<div class="dupe-block dupe-block--is">
         <div class="dupe-head"><span class="dupe-badge">💸 C'est un dupe culte</span></div>
-        <p class="dupe-is-text">C'est un dupe de <strong>${r.hero.brand} ${r.hero.name}</strong> : même actif principal (${r.mainLabel}).</p>
+        <p class="dupe-is-text">C'est un dupe de <strong>${ProductName.display(r.hero.brand, r.hero.name)}</strong> : même actif principal (${r.mainLabel}).</p>
       </div>`;
     }
     if (r.status === 'cheapest') {
@@ -479,7 +479,7 @@ const ProductCatalog = (() => {
     const isAmazon = !!product.amazonUrl;
     const isSearch = isAmazon && isAmazonSearch(product.amazonUrl);
     const canCompare = isComparable(product);
-    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent((product.brand || '') + ' ' + (product.name || ''))}&tbm=shop`;
+    const compareUrl = `https://www.google.com/search?q=${encodeURIComponent(ProductName.display(product.brand, product.name))}&tbm=shop`;
     return `
       <div class="premium-card-ctas">
         <a class="pc-cta pc-cta--buy"

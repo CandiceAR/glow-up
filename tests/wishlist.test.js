@@ -33,7 +33,7 @@ function makeApp(uid, ls) {
     Image: class { set src(v) { this.width = 200; this.height = 100; setTimeout(() => this.onload && this.onload(), 0); } },
     DupeFinder: { startFromScan(p) { ctx.dupeFor = p; } } };
   ctx.window = ctx; vm.createContext(ctx);
-  ['lib/sameProduct.js', 'lib/actifs.js', 'js/ageGuard.js', 'js/rulesEngine.js', 'js/skinConcern.js', 'js/skinpedia.js', 'js/currentRoutine.js', 'js/routineEdit.js', 'js/routineSaver.js', 'js/firestoreProfile.js', 'js/routineRenderer.js', 'js/scanProduct.js', 'js/wishlist.js', 'js/profil.js']
+  ['lib/productName.js', 'lib/sameProduct.js', 'lib/actifs.js', 'js/ageGuard.js', 'js/rulesEngine.js', 'js/skinConcern.js', 'js/skinpedia.js', 'js/currentRoutine.js', 'js/routineEdit.js', 'js/routineSaver.js', 'js/firestoreProfile.js', 'js/routineRenderer.js', 'js/scanProduct.js', 'js/wishlist.js', 'js/profil.js']
     .forEach(f => vm.runInContext(read(f), ctx, { filename: f }));
   vm.runInContext('globalThis.RE=RulesEngine;globalThis.RR=RoutineRenderer;globalThis.SP=ScanProduct;globalThis.RS=RoutineSaver;globalThis.FP=FirestoreProfile;globalThis.WL=Wishlist;globalThis.PF=Profil;', ctx);
   ctx.FP.init(db);

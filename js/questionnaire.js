@@ -810,7 +810,7 @@ const Questionnaire = (() => {
           const _cat = CurrentRoutine.inferCategory(data.name, data.category);
           CurrentRoutine.addManual(data.brand || '', data.name || '', _cat, thumb);
         }
-        showToast(`✓ ${(data.brand ? data.brand + ' ' : '') + data.name} ajouté`, 'success', 2500);
+        showToast(`✓ ${ProductName.display(data.brand, data.name)} ajouté`, 'success', 2500);
         _refreshCrList();
       } catch (err) {
         if (msg) msg.innerHTML = '';
@@ -830,7 +830,7 @@ const Questionnaire = (() => {
       <div class="cr-item${e.loved ? ' loved' : ''}">
         <div class="cr-item-main">
           <span class="cr-item-cat">${CurrentRoutine.catLabel(e.category)}</span>
-          <span class="cr-item-name">${e.brand ? e.brand + ' ' : ''}${e.name}</span>
+          <span class="cr-item-name">${ProductName.display(e.brand, e.name)}</span>
         </div>
         <button type="button" class="cr-love-btn${e.loved ? ' on' : ''}" title="J'adore, à garder"
                 onclick="Questionnaire.crToggleLove('${e._key}')">${e.loved ? '❤️' : '🤍'}</button>

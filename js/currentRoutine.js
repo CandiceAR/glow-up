@@ -257,7 +257,7 @@ const CurrentRoutine = (() => {
         <div class="cr-recap-row ${keep ? 'cr-keep' : 'cr-replace'}">
           <span class="cr-recap-verdict">${keep ? '✓' : '→'}</span>
           <div class="cr-recap-txt">
-            <strong>${(e.brand ? e.brand + ' ' : '') + e.name}</strong>
+            <strong>${ProductName.display(e.brand, e.name)}</strong>
             <span>${ev.reason}</span>
           </div>
           ${e.loved ? '<span class="cr-recap-heart">❤️</span>' : ''}

@@ -121,7 +121,7 @@ const AI = require(path.join(ROOT, 'lib', 'aiGuard.js'));
   c.window = c; c.Capacitor = { isNativePlatform: () => native };
   Object.defineProperty(c, 'AppState', { get: () => ({ user: logged ? { uid: 'u1' } : { uid: null }, questionnaire: { answers: {} }, products: { catalog: CAT } }) });
   vm.createContext(c);
-  vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'glassSkin.js'), 'utf8') + '\nglobalThis.__GS = GlassSkinScan;', c);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'lib', 'productName.js'), 'utf8'), c); vm.runInContext(fs.readFileSync(path.join(ROOT, 'js', 'glassSkin.js'), 'utf8') + '\nglobalThis.__GS = GlassSkinScan;', c);
   const UI = c.__GS, wait = ms => new Promise(r => setTimeout(r, ms)), txt = () => box.innerHTML.replace(/<[^>]+>/g, ' ').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
 
   logged = false; UI.initScreen();
