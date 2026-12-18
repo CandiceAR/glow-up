@@ -47,6 +47,48 @@ const FirestoreProfile = (() => {
   // Date de création de la routine (posée quand le questionnaire la génère ; gardée quand on la modifie)
   const generatedAt = p => String((p && ((p.skincare && p.skincare.routine && p.skincare.routine.generatedAt) || (p.routine && p.routine.generatedAt))) || '');
 
+  // ─── Chaque routine a SON PROPRE document : users/{uid}/routines/{id} (id tiré de sa date de création) ───
+  // Une nouvelle routine ne remplace jamais une ancienne : chacune garde sa fiche, sans limite de nombre.
+  // La fiche du compte (users/{uid}.profile) indique seulement laquelle est l'« actuelle ».
+  // Seule la propriétaire peut les lire et les écrire (règles Firestore) ; l'appli ne les supprime jamais (seule la suppression du compte le fait).
+  const routineId = gen => 'r_' + String(gen || '').replace(/[^0-9A-Za-z]/g, '');
+  const _routinesCol = uid => db.collection('users').doc(uid).collection('routines');
+  function _routineDoc(p) {
+    const r = JSON.parse(JSON.stringify((p.skincare && p.skincare.routine) || p.routine || {}));
+    delete r.log;                                                             // journal de calcul : inutile pour la retrouver
+    const answers = JSON.parse(JSON.stringify((p.skincare && p.skincare.answers) || p.answers || {}));
+    delete answers.photoData;
+    return { generatedAt: generatedAt(p), ruleName: r.ruleName || '', routine: r, answers, routineEdits: p.routineEdits || {},
+             routineChoice: p.routineChoice || 'skincare', savedAt: p.savedAt || new Date().toISOString(),
+             updatedAt: firebase.firestore.FieldValue.serverTimestamp() };
+  }
+  /** Range la routine dans sa propre fiche. onlyIfMissing : seulement si elle n'y est pas encore (copie des routines existantes). */
+  async function archiveRoutine(uid, profileData, opts) {
+    const gen = generatedAt(profileData);
+    if (!db || !uid || !gen) return { ok: true, skipped: true };
+    try {
+      const ref = _routinesCol(uid).doc(routineId(gen));
+      if (opts && opts.onlyIfMissing) { const s = await ref.get(SERVER); if (s.exists) return { ok: true, exists: true }; }
+      await ref.set(_routineDoc(profileData), { merge: true });
+      return { ok: true };
+    } catch (e) { console.error('[FirestoreProfile] Routine NON rangée dans sa fiche :', e && e.message, e && e.code); return { ok: false, error: _err(e) }; }
+  }
+  /** « Photo » d'une routine telle qu'elle était affichée (produits vus), ajoutée à sa fiche quand elle devient ancienne. */
+  async function saveRoutineSnapshot(uid, entry) {
+    if (!db || !uid || !entry || !entry.generatedAt) return { ok: true, signedIn: false };
+    try {
+      await _routinesCol(uid).doc(routineId(entry.generatedAt)).set(JSON.parse(JSON.stringify({ generatedAt: entry.generatedAt, ruleName: entry.ruleName || '',
+        steps: entry.steps || null, archivedAt: entry.archivedAt || new Date().toISOString() })), { merge: true });
+      return { ok: true };
+    } catch (e) { console.error('[FirestoreProfile] saveRoutineSnapshot ÉCHOUÉ :', e && e.message, e && e.code); return { ok: false, error: _err(e) }; }
+  }
+  /** Toutes les routines du compte ([] si aucune) ; null si la lecture a échoué (on n'écrase alors rien). */
+  async function listRoutines(uid) {
+    if (!db || !uid) return null;
+    try { const s = await _routinesCol(uid).get(SERVER); return s.docs.map(d => d.data()); }
+    catch (e) { console.error('[FirestoreProfile] listRoutines ÉCHOUÉ :', e && e.message); return null; }
+  }
+
   // ─── Sauvegarder le profil sur Firestore ─────────────────────
   // Retourne { ok, signedIn, error } : l'appelant prévient l'utilisatrice et réessaie si l'écriture échoue (jamais d'échec silencieux).
   // La routine part en premier (c'est le plus important), l'analyse photo ensuite, à part.
@@ -68,9 +110,13 @@ const FirestoreProfile = (() => {
       const cloudGen = generatedAt(cur.exists && cur.data().profile);
       if (cloudGen && inGen < cloudGen) {
         console.warn('[FirestoreProfile] Routine plus ancienne que celle du compte : non envoyée (' + inGen + ' < ' + cloudGen + ')');
+        // Elle ne devient pas l'« actuelle », mais elle n'est pas perdue : rangée dans sa fiche si elle n'y est pas déjà
+        if (generatedAt(clean)) await archiveRoutine(uid, clean, { onlyIfMissing: true });
         return { ok: true, signedIn: true, stale: true };
       }
     }
+    // La routine est rangée dans SA fiche (jamais écrasée par une autre routine), puis la fiche du compte la marque « actuelle »
+    if (generatedAt(clean)) await archiveRoutine(uid, clean);
     let privOk = true, error = null;
     if (sa) {
       try { await _privateRef(uid).set({ data: sa, updatedAt: firebase.firestore.FieldValue.serverTimestamp() }); }
@@ -195,6 +241,6 @@ const FirestoreProfile = (() => {
     }
   }
 
-  return { init, save, load, loadStatus, light, generatedAt, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle, saveWish, deleteWish, loadWish, saveRoutineHistory, loadRoutineHistory };
+  return { init, save, load, loadStatus, light, generatedAt, routineId, archiveRoutine, saveRoutineSnapshot, listRoutines, saveJourney, loadJourney, saveCycle, loadCycle, deleteCycle, saveWish, deleteWish, loadWish, saveRoutineHistory, loadRoutineHistory };
 
 })();

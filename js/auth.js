@@ -130,7 +130,9 @@ const Auth = (() => {
           }
         } else {
           Object.keys(_ready).forEach(k => { if (_ready[k].settled) delete _ready[k]; });
+          const wasSignedIn = !!(AppState.user && AppState.user.uid);
           AppState.user = { uid: null, email: null, displayName: null, photoURL: null, isGuest: true };
+          if (wasSignedIn) _forgetAccountInMemory();
           console.log('[Auth] Mode guest');
           // Tenter de restaurer un profil guest
           if (typeof RoutineSaver !== 'undefined') RoutineSaver.restoreProfile();
@@ -157,6 +159,7 @@ const Auth = (() => {
         if (attempt === 0) _settleReady(user.uid, false);                     // rien ne s'enchaîne (pas de questionnaire)
         if (attempt === 0) showToast('On n’arrive pas à charger ton compte pour l’instant. Rien n’est perdu : on réessaie…', 'warning', 6000);
         if (attempt < 4) setTimeout(() => _loadCloudProfile(user, attempt + 1), [5000, 15000, 45000, 120000][attempt]);
+        else _showRetryBox();                                                 // essais automatiques finis : elle peut relancer elle-même
         return;
       }
       const cloudProfile = st.profile;
@@ -170,6 +173,11 @@ const Auth = (() => {
       const localNewer = cloudHas && localHas && (gen(loc) > gen(cloudProfile)
         // même routine, mais des changements faits ici n'ont pas encore pu partir sur le compte (ex. produits modifiés sans réseau)
         || (pending && gen(loc) === gen(cloudProfile) && String(loc.savedAt || '') > String(cloudProfile.savedAt || '')));
+      // Routine plus ANCIENNE restée sur cet appareil (jamais arrivée sur le compte) : elle ne redevient pas l'actuelle,
+      // mais elle est GARDÉE dans sa propre fiche du compte (rien ne se perd)
+      if (cloudHas && localHas && !localNewer && gen(loc) && gen(loc) !== gen(cloudProfile) && FirestoreProfile.archiveRoutine) {
+        FirestoreProfile.archiveRoutine(user.uid, loc, { onlyIfMissing: true });
+      }
       if (cloudHas && !localNewer && RoutineSaver.adoptCloud) {
         // Le compte a la routine la plus récente : elle devient celle de cet appareil (profil ET routine),
         // pour que « Ma routine » la trouve tout de suite. L'ancienne copie locale est mise de côté, pas effacée.
@@ -178,6 +186,8 @@ const Auth = (() => {
         try { const prev = localStorage.getItem(profKey); if (prev) localStorage.setItem(`glow_profile_prev_${user.uid}`, prev); } catch (e) {}
         localStorage.setItem(profKey, JSON.stringify(cloudProfile));
       }
+      // Routine actuelle du compte enregistrée avant le 18/12/2026 : COPIÉE dans sa propre fiche (users/{uid}/routines/…), rien n'est effacé
+      if (cloudHas && FirestoreProfile.archiveRoutine) FirestoreProfile.archiveRoutine(user.uid, cloudProfile, { onlyIfMissing: true });
       // Routine sur cet appareil mais pas sur le compte (cas des fiches trop lourdes), ou plus récente : on l'envoie sur le compte
       if (localHas && (!cloudHas || localNewer)) RoutineSaver.uploadLocal(user.uid);
       else if (RoutineSaver.retryPending) RoutineSaver.retryPending();
@@ -305,8 +315,53 @@ const Auth = (() => {
     }
   }
 
+  // ─── Compte qui ne se charge pas : message clair + bouton « Réessayer » (jamais de questionnaire à la place) ───
+  function _showRetryBox() {
+    if (typeof openModal !== 'function') return;
+    openModal(`
+      <button class="modal-close" onclick="closeModal()">×</button>
+      <div class="routine-resume-modal">
+        <div class="rr-icon">☁️</div>
+        <h2 class="rr-title">On n’arrive pas à charger ton compte</h2>
+        <p class="rr-sub">Rien n’est perdu : ta routine est gardée. Vérifie ta connexion internet, puis réessaie.</p>
+        <button class="btn-orange-cta rr-btn" onclick="Auth.retryAccountLoad()">Réessayer</button>
+      </div>`);
+  }
+  function retryAccountLoad() {
+    try { if (typeof closeModal === 'function') closeModal(); } catch (e) {}
+    const u = auth && auth.currentUser;
+    if (!u) return;
+    showToast('Chargement de ton compte…', 'info', 2500);
+    _loadCloudProfile(u, 4);                                                  // un essai tout de suite ; si raté, la boîte revient
+  }
+
+  // ─── Déconnexion : la mémoire de l'appli est vidée ───
+  // Avant : la routine, les réponses, l'analyse photo et les produits choisis restaient en mémoire. Si une autre personne
+  // se connectait ensuite sur le même appareil, ils pouvaient passer sur SON compte (vu à l'essai du 18/12/2026).
+  // Les copies rangées sur l'appareil restent au nom de chaque compte (glow_…_{uid}) : rien n'est effacé, rien n'est mélangé.
+  function _forgetAccountInMemory() {
+    try {
+      AppState.routine = {};
+      AppState.questionnaire = { answers: {}, completed: false, currentQ: 0, photoPreFill: {}, reused: {} };
+      AppState.face = {};
+      AppState.makeupQuiz = null;
+      AppState.routineChoice = null;
+      if (typeof RoutineEdit !== 'undefined' && RoutineEdit.forgetMemory) RoutineEdit.forgetMemory();
+      if (AppState.screen && AppState.screen !== 'home' && typeof showScreen === 'function') showScreen('home');
+    } catch (e) { console.error('[Auth] mémoire non vidée :', e && e.message); }
+  }
+
   async function signOut() {
     if (!auth) return;
+    // On ne se déconnecte qu'après avoir essayé d'envoyer ce qui attend encore d'arriver sur le compte
+    const uid = AppState.user && AppState.user.uid;
+    let pending = false;
+    try { pending = !!(uid && localStorage.getItem(`glow_cloud_pending_${uid}`)); } catch (e) {}
+    if (pending && typeof RoutineSaver !== 'undefined' && RoutineSaver.retryPending) {
+      try { await RoutineSaver.retryPending(); } catch (e) {}
+      try { pending = !!localStorage.getItem(`glow_cloud_pending_${uid}`); } catch (e) {}
+      if (pending && !confirm('Ta dernière routine n’est pas encore arrivée sur ton compte (connexion internet ?).\n\nElle reste gardée sur cet appareil et partira sur ton compte à ta prochaine connexion ici.\n\nTe déconnecter quand même ?')) return;
+    }
     try {
       await auth.signOut();
       showToast('Déconnectée', 'info');
@@ -728,7 +783,7 @@ const Auth = (() => {
     } catch (e) { console.warn('[Auth] Analytics non initialisé:', e.message); }
   }
 
-  return { _labTap, init, signInWithGoogle, signInWithApple, deleteAccount, signInWithEmail, signOut, openAuthModal, continueFlow, submitEmail, submitLogin, submitRegister, submitReset, openProfileMenu, openJourneyAuthModal, journeyGoogle, journeyApple, submitJourney, startJourneyGuest, openRequiredAuthModal, _getFlowCallback, enableAnalytics };
+  return { _labTap, retryAccountLoad, init, signInWithGoogle, signInWithApple, deleteAccount, signInWithEmail, signOut, openAuthModal, continueFlow, submitEmail, submitLogin, submitRegister, submitReset, openProfileMenu, openJourneyAuthModal, journeyGoogle, journeyApple, submitJourney, startJourneyGuest, openRequiredAuthModal, _getFlowCallback, enableAnalytics };
 
 })();
 

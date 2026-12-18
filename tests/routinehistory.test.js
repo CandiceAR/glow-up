@@ -1,4 +1,4 @@
-/* tests/routinehistory.test.js — « Mes routines » : l'ancienne routine est rangée (datée, 3 gardées) et TOUT change quand on génère une nouvelle routine. */
+/* tests/routinehistory.test.js — « Mes routines » : l'ancienne routine est rangée (datée, TOUTES gardées, chacune dans sa fiche) et TOUT change quand on génère une nouvelle routine. */
 'use strict';
 const fs = require('fs'), vm = require('vm');
 const { ROOT, check, done, path } = require('./helpers.js');
@@ -9,18 +9,25 @@ const RV = require(path.join(ROOT, 'lib', 'routineVerdict.js')), RA = require(pa
 const strip = h => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/\s+/g, ' ');
 const cloud = {};
 let failWrites = false;
+const readFail = { sub: false };
 const deepMerge = (t, s) => { Object.keys(s).forEach(k => { if (s[k] && typeof s[k] === 'object' && !Array.isArray(s[k]) && t[k] && typeof t[k] === 'object' && !Array.isArray(t[k])) deepMerge(t[k], s[k]); else t[k] = s[k]; }); return t; };
 const undef = (o, p, out) => { if (o === undefined) out.push(p); else if (o && typeof o === 'object') Object.keys(o).forEach(k => undef(o[k], p + '.' + k, out)); return out; };
 
 function makeApp(uid, ls) {
   const holder = { innerHTML: '' }, store = ls || {}, logs = [];
-  const db = { collection: () => ({ doc: id => ({
+  // Fausse base : fiche du compte cloud[uid], fiches rangées à part cloud['uid/routines/id'] (sous-dossier listable)
+  const mkRef = key => ({
     set: async (d, o) => {
       if (failWrites) { const e = new Error('permission-denied'); e.code = 'permission-denied'; throw e; }
       const u = undef(d, '', []); if (u.length) throw new Error('Unsupported field value: undefined ' + u[0]);
-      cloud[id] = o && o.merge ? deepMerge(cloud[id] || {}, JSON.parse(JSON.stringify(d))) : JSON.parse(JSON.stringify(d));
+      cloud[key] = o && o.merge ? deepMerge(cloud[key] || {}, JSON.parse(JSON.stringify(d))) : JSON.parse(JSON.stringify(d));
     },
-    get: async () => ({ exists: !!cloud[id], data: () => JSON.parse(JSON.stringify(cloud[id] || {})) }) }) }) };
+    get: async () => ({ exists: !!cloud[key], metadata: { hasPendingWrites: false }, data: () => JSON.parse(JSON.stringify(cloud[key] || {})) }),
+    collection: sub => ({ doc: sid => mkRef(key + '/' + sub + '/' + sid),
+      get: async () => { if (readFail.sub) throw Object.assign(new Error('réseau'), { code: 'unavailable' }); const pre = key + '/' + sub + '/';
+        return { docs: Object.keys(cloud).filter(k => k.startsWith(pre) && !k.slice(pre.length).includes('/')).map(k => ({ id: k.slice(pre.length), data: () => JSON.parse(JSON.stringify(cloud[k])) })) }; } })
+  });
+  const db = { collection: () => ({ doc: id => mkRef(id) }) };
   const ctx = { console: { log() {}, warn() {}, info() {}, error: (...a) => logs.push(a.join(' ')) },
     location: { search: '', href: '', origin: '', hostname: 'localhost' }, navigator: { userAgent: 'test' }, AbortController, setTimeout, clearTimeout, JSON, Promise,
     RequestedActives: RA, RoutineVerdict: RV, AppState: null, logs, toasts: [],
@@ -35,7 +42,7 @@ function makeApp(uid, ls) {
     .forEach(f => vm.runInContext(read(f), ctx, { filename: f }));
   vm.runInContext('globalThis.RE=RulesEngine;globalThis.RR=RoutineRenderer;globalThis.SP=ScanProduct;globalThis.RS=RoutineSaver;globalThis.REd=RoutineEdit;globalThis.FP=FirestoreProfile;globalThis.PF=Profil;', ctx);
   ctx.FP.init(db);
-  ctx.showScreen = name => { ctx.AppState.screen = name; if (name === 'results') { ctx.RR.renderResults(); ctx.RS.save(); } };   // comme js/app.js
+  ctx.showScreen = name => { ctx.AppState.screen = name; if (name === 'results') { ctx.RR.renderResults(); } };   // comme js/app.js (afficher n'enregistre rien)
   return ctx;
 }
 const ANS = { skinType: 'normale', ageGroup: '30-40', complexes: ['rides'], concerns: ['rides'], objectives: 'anti-age', budget: 'medium', oiliness: 'normale', sensitivity: 'normale', labels: [] };
@@ -98,29 +105,41 @@ const wait = ms => new Promise(r => setTimeout(r, ms));
   check('… copie du compte : choix remplacé par « annulé », sans trace de l’ancien produit', ed && ed.reset === true && ed.custom === null && ed.id === null, JSON.stringify(ed));
   check('la nouvelle routine porte sa date de génération', c.AppState.routine.generatedAt === '2026-12-02T09:00:00.000Z' && cloudOf('h1').profile.routine.generatedAt === '2026-12-02T09:00:00.000Z');
 
-  console.log('\n── On en garde 3 ; la plus ancienne s’efface ──');
+  console.log('\n── Toutes les routines sont gardées, chacune dans sa fiche (plus de limite de 3) ──');
   await generate(c, 'seedC', '2026-12-03T09:00:00.000Z');
   await generate(c, 'seedD', '2026-12-04T09:00:00.000Z');
   await generate(c, 'seedE', '2026-12-05T09:00:00.000Z'); await wait(10);
   const h4 = c.RH.list();
-  check('5 routines générées → 4 anciennes générées, mais seulement les 3 dernières sont gardées, la plus récente d’abord', h4.length === 3 && h4.map(e => e.generatedAt.slice(0, 10)).join() === '2026-12-04,2026-12-03,2026-12-02', h4.map(e => e.generatedAt.slice(0, 10)).join());
-  check('la plus ancienne (20 novembre) est effacée', !h4.some(e => e.generatedAt.startsWith('2026-11-20')));
-  check('l’historique est aussi enregistré sur le compte (un tableau de 3, remplacé en entier)', Array.isArray(cloudOf('h1').routineHistory) && cloudOf('h1').routineHistory.length === 3 && !JSON.stringify(cloudOf('h1').routineHistory).includes('2026-11-20'));
+  check('5 routines générées → les 4 anciennes sont TOUTES gardées, la plus récente d’abord', h4.length === 4 && h4.map(e => e.generatedAt.slice(0, 10)).join() === '2026-12-04,2026-12-03,2026-12-02,2026-11-20', h4.map(e => e.generatedAt.slice(0, 10)).join());
+  check('la plus ancienne (20 novembre) n’est PAS effacée', h4.some(e => e.generatedAt.startsWith('2026-11-20')));
+  const fiches = Object.keys(cloud).filter(k => k.startsWith('h1/routines/'));
+  check('sur le compte : chaque routine a SA fiche (5 fiches pour 5 routines)', fiches.length === 5, fiches.join(' '));
+  check('… la fiche de la 1re routine est intacte, avec ses produits tels qu’elle les voyait', (() => { const f = cloud['h1/routines/r_20261120T100000000Z']; return f && f.routine && f.routine.ruleApplied && f.steps && f.steps.matin.some(s => s.name === 'Crème que j’ai ajoutée'); })());
+  check('… l’ancien tableau limité à 3 n’est plus écrit (fiche du compte qui ne grossit pas)', cloudOf('h1').routineHistory === undefined);
+  check('… la fiche du compte indique la routine actuelle', cloudOf('h1').profile.routine.generatedAt === '2026-12-05T09:00:00.000Z');
 
   console.log('\n── Mon profil : onglet « Mes routines » ──');
   c.PF.setTab('routines'); c.PF.render();
   const html = c.holder.innerHTML.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ');
-  check('l’onglet affiche la routine actuelle (datée) et les anciennes, avec leurs dates en français', /Actuelle/.test(html) && /Routine du 5 décembre 2026/.test(html) && /Routine du 4 décembre 2026/.test(html) && /Routine du 3 décembre 2026/.test(html) && /Routine du 2 décembre 2026/.test(html), html.slice(0, 300));
-  check('… avec les produits de chaque ancienne routine et la règle des 3 routines', /Mes anciennes routines/.test(html) && /Matin/.test(html) && /Soir/.test(html) && /3 dernières anciennes routines/.test(html));
+  check('l’onglet affiche la routine actuelle (datée) et TOUTES les anciennes, avec leurs dates en français', /Actuelle/.test(html) && /Routine du 5 décembre 2026/.test(html) && /Routine du 4 décembre 2026/.test(html) && /Routine du 3 décembre 2026/.test(html) && /Routine du 2 décembre 2026/.test(html) && /Routine du 20 novembre 2026/.test(html), html.slice(0, 300));
+  check('… avec les produits de chaque ancienne routine, et « toutes tes routines » (plus de règle des 3)', /Mes anciennes routines/.test(html) && /Matin/.test(html) && /Soir/.test(html) && /garde toutes tes routines/.test(html) && !/3 dernières/.test(html));
 
   console.log('\n── Autre appareil / reconnexion ──');
-  const c2 = await user('h1'); await c2.RH.syncFromCloud('h1');
-  check('autre appareil (stockage vide) : l’historique revient depuis le compte', c2.RH.list().length === 3 && c2.RH.list()[0].generatedAt.startsWith('2026-12-04'));
-  const c3 = await user('h1'); c3.localStorage.setItem('glow_routine_history_v1_h1', JSON.stringify(c.RH.list()));
-  c3.FirestoreProfile = c3.FirestoreProfile; const real = c3.FP.loadRoutineHistory; c3.FP.loadRoutineHistory = async () => null;
-  await c3.RH.syncFromCloud('h1');
-  check('lecture du compte en échec : l’historique local n’est pas écrasé', c3.RH.list().length === 3);
-  c3.FP.loadRoutineHistory = real;
+  const c2 = await user('h1'); c2.AppState.routine = { ruleApplied: 'x', generatedAt: '2026-12-05T09:00:00.000Z' }; await c2.RH.syncFromCloud('h1');
+  check('autre appareil (stockage vide) : toutes les anciennes routines reviennent depuis le compte', c2.RH.list().length === 4 && c2.RH.list()[0].generatedAt.startsWith('2026-12-04') && c2.RH.list()[3].generatedAt.startsWith('2026-11-20'));
+  const c3 = await user('h1'); c3.localStorage.setItem('glow_routine_history_v1_h1', JSON.stringify(c.RH.all()));
+  readFail.sub = true; await c3.RH.syncFromCloud('h1'); readFail.sub = false;
+  check('lecture du compte en échec : l’historique local n’est pas écrasé', c3.RH.all().length === c.RH.all().length && c3.RH.all().length >= 4);
+
+  console.log('\n── Anciens comptes : l’ancien historique (tableau de 3) est COPIÉ dans des fiches, sans rien effacer ──');
+  const legacy = [1, 2, 3].map(i => ({ id: 'rh_old' + i, generatedAt: '2026-10-0' + i + 'T08:00:00.000Z', archivedAt: '2026-11-01T08:00:00.000Z', ruleName: 'Ancienne ' + i, steps: { matin: [{ label: 'Nettoyant', brand: 'B', name: 'Gel ' + i }], soir: [] } }));
+  cloud['h7'] = { profile: { completed: true }, routineHistory: JSON.parse(JSON.stringify(legacy)) };
+  const c7 = await user('h7'); await c7.RH.syncFromCloud('h7');
+  check('les 3 anciennes routines ont maintenant chacune leur fiche', [1, 2, 3].every(i => { const f = cloud['h7/routines/r_2026100' + i + 'T080000000Z']; return f && f.steps && f.steps.matin[0].name === 'Gel ' + i; }));
+  check('… et l’ancien tableau est toujours là, intact', JSON.stringify(cloud['h7'].routineHistory) === JSON.stringify(legacy));
+  check('… elles s’affichent dans « Mes routines »', c7.RH.list().length === 3);
+  await c7.RH.syncFromCloud('h7');
+  check('… une 2e connexion ne crée pas de doublon', Object.keys(cloud).filter(k => k.startsWith('h7/routines/')).length === 3);
 
   console.log('\n── Invitée (sans compte) et première routine ──');
   const g = await user(null);

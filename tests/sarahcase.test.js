@@ -13,7 +13,9 @@
 const fs = require('fs'), vm = require('vm'), cp = require('child_process');
 const { ROOT, check, done, path } = require('./helpers.js');
 const readNow = f => fs.readFileSync(path.join(ROOT, f), 'utf8');
-const readMain = f => { try { return cp.execSync('git show main:' + f, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }); } catch (e) { return null; } };
+// « AVANT » = la version en ligne avant toute correction (16/12/2026, a8393b4), pour prouver que chaque test attrape bien le défaut
+const BEFORE = 'a8393b4';
+const readMain = f => { try { return cp.execSync('git show ' + BEFORE + ':' + f, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'], maxBuffer: 1 << 26 }); } catch (e) { return null; } };
 
 const LIMIT = 1048576;                                     // limite Firestore : 1 Mio par document
 const clone = o => JSON.parse(JSON.stringify(o));
@@ -36,10 +38,12 @@ function makePhone(cloud, name) {
   const store = {};
   const localStorage = { getItem: k => (k in store ? store[k] : null), setItem: (k, v) => { store[k] = String(v); }, removeItem: k => { delete store[k]; }, clear: () => { for (const k in store) delete store[k]; } };
   const sessionStorage = { _s: {}, getItem(k) { return this._s[k] || null; }, setItem(k, v) { this._s[k] = v; }, removeItem(k) { delete this._s[k]; } };
-  const toasts = [], screens = [], timers = [];
+  const toasts = [], screens = [], timers = [], modals = [], confirms = [];
   let authCb = null, me = null;
   const docApi = p => ({
-    collection: c => ({ doc: id => docApi(p + '/' + c + '/' + id) }),
+    collection: c => ({ doc: id => docApi(p + '/' + c + '/' + id),
+      get: async () => { if (cloud.failReads) throw Object.assign(new Error('réseau coupé'), { code: 'unavailable' }); const pre = p + '/' + c + '/';
+        return { docs: Object.keys(cloud.docs).filter(k => k.startsWith(pre) && !k.slice(pre.length).includes('/')).map(k => ({ id: k.slice(pre.length), data: () => clone(cloud.docs[k]) })) }; } }),
     async set(data, opt) {
       cloud.writes++;
       if (cloud.failWrites) throw Object.assign(new Error('réseau coupé'), { code: 'unavailable' });
@@ -73,14 +77,15 @@ function makePhone(cloud, name) {
   const ctx = {
     console: { log() {}, warn() {}, error() {} }, localStorage, sessionStorage, firebase, JSON, Date, Math, Promise, Object, Array, String,
     setTimeout: (fn, ms) => { timers.push({ fn, ms }); return timers.length; }, clearTimeout: () => {},
-    showToast: (m, t) => toasts.push({ m, t }), closeModal() {}, openModal() {}, updateAuthUI() {}, apiUrl: x => x,
+    showToast: (m, t) => toasts.push({ m, t }), closeModal() {}, openModal: h => modals.push(h), updateAuthUI() {}, apiUrl: x => x,
+    confirm: m => { confirms.push(m); return !!ctx.__confirmAnswer; },
     showScreen: n => { screens.push(n); ctx.AppState.screen = n; }
   };
   ctx.window = ctx; ctx.globalThis = ctx;
   ctx.AppState = { screen: 'home', user: { uid: null, isGuest: true }, questionnaire: { answers: {}, completed: false }, routine: {}, face: {} };
   vm.createContext(ctx);
   return {
-    name, ctx, store, toasts, screens, timers,
+    name, ctx, store, toasts, screens, timers, modals, confirms,
     boot(read) {
       for (const [f, g] of [['js/firestoreProfile.js', 'FirestoreProfile'], ['js/routineSaver.js', 'RoutineSaver'], ['js/routineHistory.js', 'RoutineHistory'], ['js/auth.js', 'Auth']])
         vm.runInContext(read(f) + `\n;globalThis.${g} = ${g};`, ctx, { filename: f });
@@ -189,7 +194,7 @@ const docKo = c => Math.round(JSON.stringify(c.docs['users/' + UID] || {}).lengt
   for (let i = 0; i < 12; i++) await ph6.runTimers(1e9);
   const tries = c6.writes;
   for (let i = 0; i < 12; i++) await ph6.runTimers(1e9);
-  check('panne qui dure : les nouveaux essais s’arrêtent après quelques échecs (' + tries + ' envois en tout), jamais en boucle', tries <= 12 && c6.writes === tries && ph6.timers.length === 0);
+  check('panne qui dure : les nouveaux essais s’arrêtent après quelques échecs (' + tries + ' écritures en tout, 5 essais), jamais en boucle', tries <= 20 && c6.writes === tries && ph6.timers.length === 0);
   check('… message clair : la routine reste sur le téléphone, nouvel essai à la prochaine ouverture', ph6.toasts.some(t => /prochaine ouverture/.test(t.m)));
   check('… elle reste marquée « à envoyer » pour la prochaine ouverture', !!ph6.store['glow_cloud_pending_' + UID] && JSON.parse(ph6.store['glow_routine_' + UID]).routine.ruleApplied === 'R7');
   check('… l’analyse photo n’est retirée de la fiche que si son nouvel enregistrement est confirmé', !c6.docs['users/' + UID + '/private/skinAnalysis']);
@@ -299,5 +304,77 @@ const docKo = c => Math.round(JSON.stringify(c.docs['users/' + UID] || {}).lengt
   off.boot(readNow); await off.login(UID); await off.runTimers(1e9);
   check('routine plus récente faite sur cet appareil sans réseau : elle part sur le compte à la connexion', cloudRoutine(c13).ruleApplied === 'R11' && off.ctx.AppState.routine.ruleApplied === 'R11');
 
-  done('Cas réel : routine restée dans le navigateur (partie 1)');
+
+  // ════════════ PARTIE 2 (18/12/2026) : un test par point ════════════
+  const fiche = (c, gen) => c.docs['users/' + UID + '/routines/r_' + gen.replace(/[^0-9A-Za-z]/g, '')];
+
+  console.log('\n── Partie 2 · Chaque routine a sa propre fiche ──');
+  const r1 = makeCloud(), p1 = makePhone(r1, 'téléphone'); p1.boot(readNow); await p1.login(UID);
+  p1.ctx.AppState.routine = { ruleApplied: 'R5', ruleName: 'Routine R5', generatedAt: T1, matin: [{ step: 'cleanser', label: 'Nettoyant' }], soir: [] };
+  p1.ctx.AppState.questionnaire = { answers: { skinType: 'mixte' }, completed: true };
+  await p1.ctx.RoutineSaver.save(); await settle();
+  check('une routine enregistrée a sa propre fiche sur le compte', !!fiche(r1, T1) && fiche(r1, T1).routine.ruleApplied === 'R5' && fiche(r1, T1).answers.skinType === 'mixte');
+  p1.ctx.AppState.routine = { ruleApplied: 'R9', ruleName: 'Routine R9', generatedAt: T2, matin: [], soir: [] };
+  await p1.ctx.RoutineSaver.save(); await settle();
+  check('une nouvelle routine a SA fiche, la première reste intacte (rien n’est écrasé)', !!fiche(r1, T2) && fiche(r1, T1).routine.ruleApplied === 'R5' && fiche(r1, T2).routine.ruleApplied === 'R9');
+  check('… la fiche du compte indique la routine actuelle', cloudRoutine(r1).generatedAt === T2);
+
+  const r2 = makeCloud(); withCloud(r2, mkProfile('R5', T1, T1));
+  const p2 = makePhone(r2, 'compte d’avant le 18/12'); p2.boot(readNow); await p2.login(UID);
+  check('routine existante (enregistrée avant) : COPIÉE dans sa fiche à la connexion, sans toucher la fiche du compte', !!fiche(r2, T1) && fiche(r2, T1).routine.ruleApplied === 'R5' && cloudRoutine(r2).ruleApplied === 'R5' && cloudRoutine(r2).generatedAt === T1);
+
+  const r3 = makeCloud(); withCloud(r3, mkProfile('R9', T2, T2));
+  const p3 = makePhone(r3, 'vieux téléphone'); p3.store['glow_routine_' + UID] = JSON.stringify(mkProfile('R5', T1, T1)); p3.store['glow_cloud_pending_' + UID] = T1;
+  p3.boot(readNow); await p3.login(UID); await p3.runTimers(1e9);
+  check('routine plus ancienne jamais arrivée sur le compte : elle ne devient pas l’actuelle, mais elle est GARDÉE dans sa fiche', cloudRoutine(r3).ruleApplied === 'R9' && !!fiche(r3, T1) && fiche(r3, T1).routine.ruleApplied === 'R5');
+
+  console.log('\n── Partie 2 · Afficher la routine n’enregistre rien ──');
+  const appJs = readNow('js/app.js');
+  const resBlock = appJs.slice(appJs.indexOf("if (name === 'results') {"), appJs.indexOf("if (name === 'products')"));
+  check('l’écran Routine affiche sans enregistrer (plus de RoutineSaver.save() à l’affichage)', /renderResults\(\)/.test(resBlock) && !/RoutineSaver\.save\(\)/.test(resBlock));
+  if (readMain('js/app.js')) { const old = readMain('js/app.js'); const ob = old.slice(old.indexOf("if (name === 'results') {"), old.indexOf("if (name === 'products')")); check('AVANT : l’affichage enregistrait (c’était le défaut)', /RoutineSaver\.save\(\)/.test(ob)); }
+
+  console.log('\n── Partie 2 · Déconnexion : la mémoire est vidée, rien ne passe d’un compte à l’autre ──');
+  const r4 = makeCloud(); withCloud(r4, mkProfile('R5', T1, T1));
+  const shared = makePhone(r4, 'appareil partagé'); shared.boot(readNow); await shared.login(UID); await shared.runTimers(1e9);
+  check('départ : Sarah voit sa routine sur cet appareil', shared.ctx.AppState.routine.ruleApplied === 'R5');
+  await shared.ctx.Auth.signOut(); await settle();
+  check('déconnexion : sa routine, ses réponses et son analyse ne sont plus en mémoire', !shared.ctx.AppState.routine.ruleApplied && !shared.ctx.AppState.questionnaire.completed && Object.keys(shared.ctx.AppState.questionnaire.answers).length === 0 && !shared.ctx.AppState.face.skinAnalysis);
+  check('… sa copie rangée sur l’appareil, à son nom, est gardée (rien n’est effacé)', JSON.parse(shared.store['glow_routine_' + UID]).routine.ruleApplied === 'R5');
+  await shared.login('autre_compte'); await shared.runTimers(1e9);
+  check('une autre personne se connecte ensuite : elle ne voit PAS la routine de Sarah', !(shared.ctx.AppState.routine && shared.ctx.AppState.routine.ruleApplied));
+  shared.ctx.AppState.routine = { ruleApplied: 'R11', ruleName: 'Routine R11', generatedAt: T3, matin: [], soir: [] };
+  shared.ctx.RoutineHistory.beginNewRoutine(); await shared.ctx.RoutineSaver.save(); await settle();
+  const otherAcc = r4.docs['users/autre_compte'] || {};
+  check('… et rien de Sarah ne passe sur son compte (ni routine, ni historique)', !JSON.stringify(otherAcc).includes('R5') && !Object.keys(r4.docs).some(k => k.startsWith('users/autre_compte/routines/') && JSON.stringify(r4.docs[k]).includes('R5')));
+  if (readMain('js/auth.js')) {
+    const r4b = makeCloud(); withCloud(r4b, mkProfile('R5', T1, T1));
+    const sh0 = makePhone(r4b, 'appareil partagé (avant)'); sh0.boot(readMain); await sh0.login(UID); await sh0.runTimers(1e9);
+    await sh0.ctx.Auth.signOut(); await settle();
+    check('AVANT : après déconnexion, la routine de Sarah restait en mémoire (c’était le défaut)', sh0.ctx.AppState.routine && sh0.ctx.AppState.routine.ruleApplied === 'R5');
+  }
+
+  const r5 = makeCloud(), p5 = makePhone(r5, 'déconnexion sans réseau'); seed(r5, p5); p5.boot(readNow);
+  r5.failWrites = true; await p5.login(UID);
+  p5.ctx.__confirmAnswer = false; await p5.ctx.Auth.signOut(); await settle();
+  check('déconnexion alors que la routine n’est pas encore sur le compte : on prévient et on demande', p5.confirms.length === 1 && /pas encore arrivée sur ton compte/.test(p5.confirms[0]));
+  check('… si elle répond « non », elle reste connectée', p5.ctx.AppState.user.uid === UID);
+  r5.failWrites = false; await p5.ctx.Auth.signOut(); await settle();
+  check('… réseau revenu : la routine part sur le compte AVANT la déconnexion, sans question', !!cloudRoutine(r5) && p5.confirms.length === 1 && !p5.ctx.AppState.user.uid);
+
+  console.log('\n── Partie 2 · Lecture ratée / chargement / compte neuf : trois cas distincts, bouton « Réessayer » ──');
+  const r6 = makeCloud(); withCloud(r6, mkProfile('R5', T1, T1));
+  const p6 = makePhone(r6, 'réseau en panne'); p6.boot(readNow); r6.failReads = true; await p6.login(UID);
+  for (let i = 0; i < 6; i++) await p6.runTimers(1e9);
+  check('lecture ratée à chaque essai : une fenêtre « On n’arrive pas à charger ton compte » avec un bouton Réessayer', p6.modals.some(h => /charger ton compte/.test(h) && /Réessayer/.test(h) && /retryAccountLoad/.test(h)));
+  check('… jamais de questionnaire à la place', !p6.screens.includes('questionnaire'));
+  r6.failReads = false; p6.ctx.Auth.retryAccountLoad(); await settle();
+  check('« Réessayer » une fois le réseau revenu : la routine du compte revient', p6.ctx.AppState.routine.ruleApplied === 'R5' && p6.toasts.some(t => /Ton compte est chargé/.test(t.m)));
+
+  console.log('\n── Partie 2 · Règles Firestore ──');
+  const rules2 = readNow('firestore.rules');
+  check('les fiches de routine ne sont lisibles et modifiables que par leur propriétaire, et jamais supprimables depuis l’appli', /match \/routines\/\{routineId\}\s*\{\s*allow read, create, update: if signedIn\(\) && request\.auth\.uid == userId;\s*\}/.test(rules2) && !/match \/routines\/\{routineId\}[^}]*delete/.test(rules2));
+  check('la suppression du compte efface aussi toutes ses fiches de routine', /for \(const sub of \['private', 'routines'\]\)/.test(readNow('lib/accountDelete.js')));
+
+  done('Routines perdues : cas réel (partie 1) + partie 2');
 })();

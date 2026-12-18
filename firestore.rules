@@ -33,6 +33,12 @@ service cloud.firestore {
       match /private/{docId} {
         allow read, write: if signedIn() && request.auth.uid == userId;
       }
+
+      // AJOUT (18/12/2026) — Chaque routine dans sa propre fiche (users/{uid}/routines/{id}) : seule sa propriétaire peut les lire,
+      // les créer et les modifier. Personne ne peut les supprimer depuis l'appli (seule la suppression du compte, côté serveur, le fait).
+      match /routines/{routineId} {
+        allow read, create, update: if signedIn() && request.auth.uid == userId;
+      }
     }
 
     // AJOUT — Produits ajoutés à la main et produits d'une analyse de routine (pour enrichir le catalogue).

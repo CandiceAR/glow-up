@@ -70,6 +70,8 @@ const RoutineEdit = (() => {
     _normalizeAll();
     try { localStorage.setItem(_lsKey(), JSON.stringify(_ov)); } catch (e) { console.error('[RoutineEdit] écriture locale impossible :', e && e.message); }
   }
+  // Déconnexion : on oublie les choix gardés en mémoire (ils restent rangés sur l'appareil au nom du compte)
+  function forgetMemory() { _ov = null; }
   function migrateGuestToUser(uid) {
     if (!uid) return;
     try {
@@ -331,7 +333,7 @@ const RoutineEdit = (() => {
   }
 
   return { open, close, setMoment, pick, back, search, choose, useCustom, reset, resetAll,
-           resolve, hasChoice, isRemoved, remove, setChoice, exportAll, importAll, migrateGuestToUser };
+           resolve, hasChoice, isRemoved, remove, setChoice, exportAll, importAll, migrateGuestToUser, forgetMemory };
 })();
 
 if (typeof window !== 'undefined') window.RoutineEdit = RoutineEdit;

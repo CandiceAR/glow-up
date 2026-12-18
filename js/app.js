@@ -193,8 +193,10 @@ function showScreen(name) {
   if (name === 'shop')          { renderNeedChips(); renderShopBrandSelect(); renderShop(); }
   if (name === 'tryon')         TryOn.initTryOnScreen();
   if (name === 'results') {
+    // Afficher la routine n'enregistre RIEN (partie 2 des routines perdues) : un appareil ou un onglet resté ouvert
+    // ne réécrit plus le compte en la regardant. Chaque action qui crée ou modifie la routine l'enregistre elle-même
+    // (questionnaire, produit scanné ajouté, « Modifier ma routine », Mon profil, « Refaire mon analyse »).
     RoutineRenderer.renderResults();
-    if (typeof RoutineSaver !== 'undefined') RoutineSaver.save();
   }
   if (name === 'products')      renderRecommendedProducts();
   if (name === 'questionnaire') Questionnaire.render();

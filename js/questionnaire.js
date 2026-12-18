@@ -1834,7 +1834,7 @@ const Questionnaire = (() => {
     // Enregistrer les produits saisis manuellement (enrichissement catalogue)
     if (typeof CurrentRoutine !== 'undefined') CurrentRoutine.saveManual();
 
-    // Nouvelle routine : l'ancienne est rangée dans « Mes routines » (avec sa date, 3 gardées), et TOUS les choix précédents sont effacés : tout change, y compris les produits enregistrés.
+    // Nouvelle routine : l'ancienne est rangée dans « Mes routines » (avec sa date, toutes gardées), et TOUS les choix précédents sont effacés : tout change, y compris les produits enregistrés.
     try { if (typeof RoutineHistory !== 'undefined') RoutineHistory.beginNewRoutine(); } catch (e) { console.error('[Questionnaire] historique des routines :', e && e.message); }
     const { routine, log } = RulesEngine.evaluate(answers);
     AppState.routine = { ...routine, log, generatedAt: new Date().toISOString() };
