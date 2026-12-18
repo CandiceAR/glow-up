@@ -49,16 +49,21 @@ function makePhone(cloud, name) {
       if (JSON.stringify(next).length > LIMIT) { cloud.refused.push(p); throw Object.assign(new Error('Document exceeds maximum size'), { code: 'invalid-argument' }); }
       cloud.docs[p] = next;
     },
-    async get() {
+    async get(opts) {
       if (cloud.gate) await cloud.gate;                      // lecture lente (réseau) : le test choisit quand elle répond
       if (cloud.failReads) throw Object.assign(new Error('réseau coupé'), { code: 'unavailable' });
       const owner = p.split('/')[1];
       if (!me || me !== owner) throw Object.assign(new Error('refusé'), { code: 'permission-denied' });
-      const d = cloud.docs[p]; return { exists: !!d, data: () => clone(d || {}) };
+      const d = cloud.docs[p];
+      // Piège réel de Firebase (vu le 18/12/2026 sur un vrai navigateur) : lecture pendant l'écriture de l'e-mail à la connexion
+      // → version locale seulement (e-mail et nom), sans la routine, MÊME en lecture « serveur ». Il disparaît une fois l'écriture finie.
+      if (cloud.trap && d && p.split('/').length === 2) return { exists: true, metadata: { hasPendingWrites: true }, data: () => ({ email: d.email || '', displayName: d.displayName || '' }) };
+      return { exists: !!d, metadata: { hasPendingWrites: false }, data: () => clone(d || {}) };
     },
     async delete() { delete cloud.docs[p]; }
   });
-  const db = { collection: c => ({ doc: id => docApi(c + '/' + id), where: () => ({ limit: () => ({ get: async () => ({ empty: true, docs: [] }) }) }), add: async () => {} }) };
+  const db = { waitForPendingWrites: async () => { cloud.trap = false; },     // l'écriture de l'e-mail est finie
+    collection: c => ({ doc: id => docApi(c + '/' + id), where: () => ({ limit: () => ({ get: async () => ({ empty: true, docs: [] }) }) }), add: async () => {} }) };
   const firestoreFn = () => db; firestoreFn.FieldValue = { serverTimestamp: () => TS, delete: () => DEL };
   const fakeAuth = { currentUser: null, setPersistence: () => ({ catch() {} }), onAuthStateChanged: cb => { authCb = cb; },
     signOut: async () => { me = null; fakeAuth.currentUser = null; authCb(null); },
@@ -230,6 +235,17 @@ const docKo = c => Math.round(JSON.stringify(c.docs['users/' + UID] || {}).lengt
     check('AVANT (version en ligne) : le questionnaire se lance alors que la routine est sur le compte — c’est le défaut vu à l’essai', d0.screens.includes('questionnaire'));
     open0(); await settle();
   }
+  console.log('\n── Piège Firebase à la connexion : la fiche lue pendant l’écriture de l’e-mail paraît vide ──');
+  if (readMain('js/firestoreProfile.js')) {
+    const ct0 = makeCloud(), dt0 = makePhone(ct0, 'ordinateur (avant)'); withCloud(ct0, mkProfile('R5', T1, T1)); ct0.trap = true; dt0.boot(readMain);
+    await dt0.login(UID); await dt0.runTimers(1e9); await dt0.runTimers(1e9);
+    check('AVANT (version en ligne) : le compte paraît vide → questionnaire lancé tout seul — c’est le défaut reproduit sur un vrai navigateur', dt0.screens.includes('questionnaire') && !(dt0.ctx.AppState.routine && dt0.ctx.AppState.routine.ruleApplied));
+  }
+  const ct = makeCloud(), dt = makePhone(ct, 'ordinateur'); withCloud(ct, mkProfile('R5', T1, T1)); ct.trap = true; dt.boot(readNow);
+  await dt.login(UID); await dt.runTimers(1e9); await dt.runTimers(1e9);
+  check('APRÈS : la fiche est lue sur le serveur → la routine du compte s’affiche, pas de questionnaire', dt.ctx.AppState.routine.ruleApplied === 'R5' && !dt.screens.includes('questionnaire'));
+  check('… et la routine du compte n’a pas bougé', cloudRoutine(ct).ruleApplied === 'R5' && cloudRoutine(ct).generatedAt === T1);
+
   const c8 = makeCloud(), pc = makePhone(c8, 'ordinateur'); withCloud(c8, mkProfile('R5', T1, T1)); pc.boot(readNow);
   let open8; c8.gate = new Promise(r => { open8 = r; });
   await pc.loginFromMyRoutine(UID); await settle();

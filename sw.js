@@ -1,4 +1,4 @@
-const CACHE_NAME = 'glowup-v320';
+const CACHE_NAME = 'glowup-v321';
 
 const STATIC_ASSETS = [
   '/',

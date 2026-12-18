@@ -26,6 +26,24 @@ const FirestoreProfile = (() => {
   }
   const _privateRef = uid => db.collection('users').doc(uid).collection('private').doc('skinAnalysis');
   const _err = e => (e && (e.code || e.message)) || 'erreur';
+  // Lecture de la fiche du compte, sans le piège de Firebase vu à l'essai du 18/12/2026 :
+  // juste après la connexion, l'appli écrit l'e-mail sur la fiche ; une lecture faite PENDANT cette écriture
+  // (même « sur le serveur ») renvoie seulement l'e-mail et le nom, sans la routine → le compte paraissait vide
+  // → questionnaire relancé. Donc : lecture sur le serveur ; si une écriture de cet appareil est en cours,
+  // on attend qu'elle soit finie puis on relit. Sans réseau : échec franc (→ « on réessaie »), jamais un compte vide par erreur.
+  const SERVER = { source: 'server' };
+  async function _readUser(uid) {
+    const ref = db.collection('users').doc(uid);
+    let doc = await ref.get(SERVER);
+    if (doc && doc.metadata && doc.metadata.hasPendingWrites) {
+      let t; const timeout = new Promise((_, rej) => { t = setTimeout(() => rej(Object.assign(new Error('écriture en attente'), { code: 'unavailable' })), 10000); });
+      try { await Promise.race([db.waitForPendingWrites ? db.waitForPendingWrites() : new Promise(r => setTimeout(r, 1500)), timeout]); }
+      finally { clearTimeout(t); }
+      doc = await ref.get(SERVER);
+      if (doc && doc.metadata && doc.metadata.hasPendingWrites) throw Object.assign(new Error('écriture en attente'), { code: 'unavailable' });
+    }
+    return doc;
+  }
   // Date de création de la routine (posée quand le questionnaire la génère ; gardée quand on la modifie)
   const generatedAt = p => String((p && ((p.skincare && p.skincare.routine && p.skincare.routine.generatedAt) || (p.routine && p.routine.generatedAt))) || '');
 
@@ -45,7 +63,7 @@ const FirestoreProfile = (() => {
     const inGen = generatedAt(clean) || String((opts && opts.baseGen) || '');   // profil seul : routine affichée sur l'appareil
     if (inGen) {
       let cur;
-      try { cur = await db.collection('users').doc(uid).get(); }
+      try { cur = await _readUser(uid); }
       catch (e) { console.error('[FirestoreProfile] Lecture avant écriture ÉCHOUÉE :', e && e.message); return { ok: false, signedIn: true, error: _err(e) }; }
       const cloudGen = generatedAt(cur.exists && cur.data().profile);
       if (cloudGen && inGen < cloudGen) {
@@ -80,12 +98,12 @@ const FirestoreProfile = (() => {
   async function loadStatus(uid) {
     if (!db || !uid) return { ok: false, error: 'non-connectee' };
     let doc;
-    try { doc = await db.collection('users').doc(uid).get(); }
+    try { doc = await _readUser(uid); }
     catch (e) { console.warn('[FirestoreProfile] Erreur load:', e && e.message); return { ok: false, error: _err(e) }; }
     const profile = (doc.exists && doc.data().profile) ? doc.data().profile : null;
     if (profile) {
       // L'analyse photo rangée à part est remise avec le profil (une ancienne analyse restée dans la fiche est allégée)
-      try { const p = await _privateRef(uid).get(); if (p.exists && p.data().data) profile.skinAnalysis = p.data().data; }
+      try { const p = await _privateRef(uid).get(SERVER); if (p.exists && p.data().data) profile.skinAnalysis = p.data().data; }
       catch (e) { console.warn('[FirestoreProfile] analyse photo non relue :', e && e.message); }
       if (profile.skinAnalysis) profile.skinAnalysis = light(profile.skinAnalysis);
       console.log('[FirestoreProfile] Profil chargé depuis Firestore ✓');
@@ -104,7 +122,7 @@ const FirestoreProfile = (() => {
   }
   async function loadCycle(uid) {
     if (!db || !uid) return null;
-    try { const doc = await db.collection('users').doc(uid).get(); return (doc.exists && doc.data().cycle) ? doc.data().cycle : null; }
+    try { const doc = await _readUser(uid); return (doc.exists && doc.data().cycle) ? doc.data().cycle : null; }
     catch (e) { console.error('[FirestoreProfile] loadCycle ÉCHOUÉ :', e && e.message); return null; }
   }
   async function deleteCycle(uid) {
@@ -124,7 +142,7 @@ const FirestoreProfile = (() => {
   // tableau ([] si rien) ; null si la lecture a échoué (on n'écrase alors rien)
   async function loadRoutineHistory(uid) {
     if (!db || !uid) return null;
-    try { const doc = await db.collection('users').doc(uid).get(); return (doc.exists && Array.isArray(doc.data().routineHistory)) ? doc.data().routineHistory : []; }
+    try { const doc = await _readUser(uid); return (doc.exists && Array.isArray(doc.data().routineHistory)) ? doc.data().routineHistory : []; }
     catch (e) { console.error('[FirestoreProfile] loadRoutineHistory ÉCHOUÉ :', e && e.message); return null; }
   }
 
@@ -142,7 +160,7 @@ const FirestoreProfile = (() => {
   // { id: item } (vide si rien) ; null si la lecture a échoué (on n'écrase alors rien)
   async function loadWish(uid) {
     if (!db || !uid) return null;
-    try { const doc = await db.collection('users').doc(uid).get(); return (doc.exists && doc.data().wishlist) ? doc.data().wishlist : {}; }
+    try { const doc = await _readUser(uid); return (doc.exists && doc.data().wishlist) ? doc.data().wishlist : {}; }
     catch (e) { console.error('[FirestoreProfile] loadWish ÉCHOUÉ :', e && e.message); return null; }
   }
 
@@ -169,7 +187,7 @@ const FirestoreProfile = (() => {
   async function loadJourney(uid) {
     if (!db || !uid) return null;
     try {
-      const doc = await db.collection('users').doc(uid).get();
+      const doc = await _readUser(uid);
       return (doc.exists && doc.data().skinJourney) ? doc.data().skinJourney : null;
     } catch (e) {
       console.warn('[FirestoreProfile] Erreur loadJourney:', e.message);
